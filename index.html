@@ -184,6 +184,10 @@ textarea{border:0;border-left:3px solid var(--bluetop);padding:8px 14px}
 .hrow .hn{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}.hrow .hn i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 .hrow .hb{display:flex;gap:4px}.hrow .hb button{min-height:34px;min-width:46px;border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:17px;font-weight:700;font-size:13px;cursor:pointer}
 .hrow .hb button[aria-pressed=true]{background:var(--c);color:#fff}
+/* hoy: montaña */
+.dhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:10px 30px;align-items:end;margin-top:10px}
+.dnum p{margin:6px 0 0;font-size:15px}.dmtn svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.dhero{grid-template-columns:minmax(0,1fr)}}
 /* paleta: un color por área, todo sobre el crema */
 :root{--paper:transparent;--bluesoft:color-mix(in srgb,var(--bluetop) 32%,transparent)}
 :root[data-area]:not([data-area='']){--mist:color-mix(in srgb,var(--bluetop) 70%,var(--blue));--stone:color-mix(in srgb,var(--blue) 55%,var(--bg))}
@@ -803,6 +807,38 @@ function convBody(series){const F=S.cf||{};const all=items('conv');
 function hourPicker(g,P){const H=(P[g]&&!Array.isArray(P[g]))?P[g]:{};const cap=Math.round(blockLen(g)/60);const used=ACTS2.reduce((t,a)=>t+(Number(H[a[0]])||0),0);
   return `<div class="pg"><p><b>${g==='m'?'Mañana libre':'Tarde libre'}</b> · llevas <b style="color:var(--ink)">${used} de ${cap} h</b></p><div class="hpick">${ACTS2.map(a=>{const v=Number(H[a[0]])||0;const C=ACOL[a[3]];
     return `<div class="hrow" style="--c:${C.m};--cd:${C.d}"><span class="hn"><i></i>${esc(a[1])}</span><span class="hb">${[1,2,3].filter(n=>n<=Math.max(cap,1)).map(n=>`<button data-act="hplan" data-g="${g}" data-k="${a[0]}" data-v="${n}" aria-pressed="${v===n}">${n} h</button>`).join('')}</span></div>`}).join('')}</div></div>`}
+/* Hoy: montaña del día con curvas de nivel */
+function dayMountain(ST,day){const small=innerWidth<640;const W=900,H=430,base=392,top=58,cx=470,wl=360,wr=330;const hy=h=>base-(base-top)*h;
+  const xl=h=>cx-wl*Math.pow(1-h,0.78)*(1+0.09*Math.sin(h*7.5)+0.04*Math.sin(h*19)),xr=h=>cx+wr*Math.pow(1-h,0.72)*(1+0.08*Math.sin(h*6+1.2)+0.035*Math.sin(h*17+2));
+  const steps=ST.filter(s=>!s.pick||s.id);const wt=s=>s.toggle?30:(s.id||0);const tot=steps.reduce((a,s)=>a+wt(s),0)||1;
+  let acc=0;const bands=steps.map(s=>{const h0=acc/tot;acc+=wt(s);return {s,h0,h1:acc/tot,pc:s.pick?0:stepPct(s,day)/100}});
+  const P=dayProgress(today())/100;const N=40;
+  const side=(f,h0,h1)=>{const pts=[];for(let i=0;i<=N;i++){const h=h0+(h1-h0)*i/N;pts.push([f(h),hy(h)])}return pts};
+  const poly=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'Z';
+  let g='';
+  bands.forEach((b,i)=>{const A=ACOL[b.s.area];const L=side(xl,b.h0,b.h1),R=side(xr,b.h0,b.h1).reverse();
+    g+=`<linearGradient id="mg${i}" x1="0" x2="1"><stop offset="0" stop-color="${A.m}"/><stop offset="1" stop-color="${A.l}"/></linearGradient>`;
+    g+=`<path d="${poly([...L,...R])}" fill="${A.l}" fill-opacity="${b.s.pick?0.12:0.26}"/>`;
+    if(b.pc>0){g+=`<clipPath id="mc${i}"><path d="${poly([...L,...R])}"/></clipPath><rect clip-path="url(#mc${i})" x="0" y="${hy(b.h1)-1}" width="${(xl((b.h0+b.h1)/2)+(xr((b.h0+b.h1)/2)-xl((b.h0+b.h1)/2))*b.pc).toFixed(1)}" height="${(hy(b.h0)-hy(b.h1)+2).toFixed(1)}" fill="url(#mg${i})" fill-opacity=".9"/>`}
+    g+=`<path d="M ${xl(b.h1).toFixed(1)} ${hy(b.h1).toFixed(1)} L ${xr(b.h1).toFixed(1)} ${hy(b.h1).toFixed(1)}" stroke="${A.d}" stroke-width="1" stroke-opacity=".55"/>`});
+  // curvas de nivel cada 10 %
+  for(let q=1;q<10;q++){const h=q/10;g+=`<path d="M ${xl(h).toFixed(1)} ${hy(h).toFixed(1)} L ${xr(h).toFixed(1)} ${hy(h).toFixed(1)}" stroke="var(--ink)" stroke-opacity=".22" stroke-width=".8" stroke-dasharray="2 4"/><text x="${(xl(h)-10).toFixed(1)}" y="${(hy(h)+4).toFixed(1)}" text-anchor="end" font-size="${small?22:12}" fill="var(--soft)">${q*10}</text>`}
+  const outline=[...side(xl,0,1),...side(xr,0,1).reverse()];g+=`<path d="${poly(outline)}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  g+=`<line x1="${cx-wl-40}" x2="${cx+wr+40}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
+  // sendero en zigzag
+  const tr=[];const Z=9;for(let i=0;i<=Z*8;i++){const h=i/(Z*8);const ph=(i%8)/8;const zig=(Math.floor(i/8)%2?1-ph:ph);const x=xl(h)+(xr(h)-xl(h))*(0.22+0.56*zig);tr.push([x,hy(h)])}
+  const k=Math.round(P*(tr.length-1));const pl=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  g+=`<path d="${pl(tr.slice(k))}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 6" opacity=".55"/>`;
+  if(k>0)g+=`<path d="${pl(tr.slice(0,k+1))}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>`;
+  // cima y personita
+  const sx=xl(1),sy=hy(1);g+=`<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy-46}" stroke="var(--ink)" stroke-width="2"/><path d="M ${sx} ${sy-46} L ${sx+34} ${sy-38} L ${sx} ${sy-29} Z" fill="${P>=1?ACOL.hoy.m:'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="${sx+42}" y="${sy-30}" font-size="15" font-weight="800" fill="var(--ink)">100%</text>`;
+  const [px,py]=tr[k];g+=`<g transform="translate(${(px-11).toFixed(1)} ${(py-50).toFixed(1)})" color="var(--ink)">${FIG(50).replace('<svg ','<svg x="0" y="0" ')}</g>`;
+  // rótulos de franjas a la derecha
+  if(small)return `<svg viewBox="50 0 820 ${H}" role="img" aria-label="Montaña del día: vas en ${Math.round(P*100)}%">${g}</svg>`;
+  let ly=-1e9;const labs=bands.map(b=>({b,y:hy((b.h0+b.h1)/2)})).sort((a,b)=>b.y-a.y);
+  labs.forEach(o=>{const b=o.b;let y=o.y;if(ly>-1e9&&ly-y<17)y=ly-17;ly=y;const xe=xr((b.h0+b.h1)/2);const A=ACOL[b.s.area];
+    g+=`<path d="M ${(xe+4).toFixed(1)} ${o.y.toFixed(1)} L ${cx+wr+36} ${y.toFixed(1)} L ${cx+wr+46} ${y.toFixed(1)}" fill="none" stroke="${A.m}" stroke-width="1"/><text x="${cx+wr+50}" y="${(y+4).toFixed(1)}" font-size="13" font-weight="700" fill="var(--ink)">${esc(b.s.pick?'Por elegir':b.s.s)} <tspan fill="${A.d}">${Math.round(b.pc*100)}%</tspan></text>`});
+  return `<svg viewBox="0 0 ${W+80} ${H}" role="img" aria-label="Montaña del día: vas en ${Math.round(P*100)}%">${g}</svg>`}
 /* Hoy en escritorio: cada franja con su panel al lado, a la misma altura */
 function hoyBands(ST,day,P,sal,chip,panelFor){const W=900,mx=24,fs=19;const t=today();
   const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:[['mf','Mañana · fija',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · fija',1]];
@@ -884,7 +920,8 @@ function vHoy(){
    <div class="btns">${[[5,'+5 min'],[10,'+10 min'],[15,'+15 min'],[30,'+30 min'],[45,'+45 min'],[60,'+1 h']].map(([v,n])=>`<button class="btn ghost small" data-act="mins"${act} data-v="${v}">${n}</button>`).join('')}<button class="btn red small" data-act="minsfull"${act}>Completo</button>${sm?`<button class="link" data-act="minszero"${act}>Reiniciar</button>`:''}</div></div>`;return p};
   const ss=ST.find(s=>s.k===(S.step||(cur>=0?ST[cur].k:ST[0].k)))||ST[0];const panel=panelFor(ss);
   const tasks=items('tarea').filter(x=>!x.done&&(!x.date||x.date<=t)).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
-  return `<div class="big red" style="margin-top:14px;color:${ACOL.hoy.d}">${dayProgress(t)}%</div>
+  const nx=ST.find(x=>!x.pick&&stepPct(x,day)<100);const pk=ST.some(x=>x.pick);
+  return `<div class="dhero"><div class="dnum"><div class="big red" style="color:${ACOL.hoy.d}">${dayProgress(t)}%</div><p class="muted">${dayProgress(t)>=100?"Llegaste a la cima.":nx?"Siguiente paso: <strong style=\"color:var(--ink)\">"+esc(nx.n)+"</strong>":""}${pk?"<br>Aún tienes horas libres por elegir.":""}</p></div><div class="dmtn">${dayMountain(ST,day)}</div></div>
   ${small?`${plan}<div class="grid2" style="margin-top:6px"><div class="path">${svg}${hits}</div><div>${panel}</div></div>`:hoyBands(ST,day,P,sal,chip,panelFor)}
   <div class="grid2">
   <section>${sec(1,'Tareas para hoy')}<form class="form" data-form="tarea" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><div><label for="qt">Nueva tarea</label><input id="qt" name="title" required placeholder="Ej: escanear rollo 12"></div><button class="btn">Agregar</button></form>
