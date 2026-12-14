@@ -185,7 +185,7 @@ textarea{border:0;border-left:3px solid var(--bluetop);padding:8px 14px}
 .hrow .hb{display:flex;gap:4px}.hrow .hb button{min-height:34px;min-width:46px;border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:17px;font-weight:700;font-size:13px;cursor:pointer}
 .hrow .hb button[aria-pressed=true]{background:var(--c);color:#fff}
 /* hoy: montaña */
-.dhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:10px 30px;align-items:end;margin-top:10px}
+.dhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:10px 30px;align-items:center;margin-top:10px}
 .dnum p{margin:6px 0 0;font-size:15px}.dmtn svg{display:block;width:100%;height:auto}
 @media(max-width:760px){.dhero{grid-template-columns:minmax(0,1fr)}}
 /* paleta: un color por área, todo sobre el crema */
@@ -403,7 +403,7 @@ nav a[data-nav=hoy]::before{background:#ec8a1c}nav a[data-nav=habitos]::before{b
 /* ---------- datos fijos ---------- */
 const HABITS=[
 {k:'ej',n:'Ejercicio'},{k:'med',n:'Meditación'},{k:'esc',n:'Escritura de la mañana'},{k:'foto',n:'Fotografía / Arte'},{k:'jardin',n:'Jardín'},{k:'escb',n:'Escritura'},
-{k:'est',n:'Lectura'},{k:'emp',n:'Trabajo'},{k:'arq',n:'Arquitectura'},{k:'yoga',n:'Yoga'},{k:'lit',n:'Literatura'}];
+{k:'est',n:'Lectura'},{k:'emp',n:'Trabajo'},{k:'arq',n:'Página web arquitectura + IA'},{k:'yoga',n:'Yoga'},{k:'lit',n:'Literatura'}];
 const FRANJAS={m:'Mañana · fija',d:'Día · flexible',n:'Noche · fija'};
 const STEPS=[
 {k:'ej',f:'m',n:'Ejercicio',s:'Ejercicio',ideal:30,min:15},
@@ -420,7 +420,7 @@ const STEPS=[
 {k:'lit',f:'n',n:'Literatura',s:'Literatura',ideal:30,min:10}];
 const ACTS={m:[['ref','Buscar referentes','foto','arte'],['leer','Leer teoría y fotolibros','est','lectura'],['conv','Buscar convocatorias','foto','arte'],['apl','Aplicar a convocatorias','foto','arte'],['edit','Escanear y editar','foto','arte'],['salida','Salir a tomar fotos · todo el día','foto','arte'],['trabm','Trabajo','emp','finanzas']],
   t:[['trabt','Trabajo','emp','finanzas'],['emp','Buscar trabajo','emp','finanzas'],['arq','Proyecto de arquitectura','emp','finanzas'],['neg','Modelo de negocio digital','emp','finanzas']]};
-const ACTS2=[['foto','Fotografía / Arte','foto','arte','Fotografía'],['jardin','Jardín','jardin','jardin','Jardín'],['escb','Escritura','escb','lectura','Escritura'],['lect','Lectura','est','lectura','Lectura'],['trab','Trabajo','emp','finanzas','Trabajo'],['arq','Arquitectura','arq','finanzas','Arquitectura']];
+const ACTS2=[['foto','Fotografía / Arte','foto','arte','Fotografía'],['jardin','Jardín','jardin','jardin','Jardín'],['escb','Escritura','escb','lectura','Escritura'],['lect','Lectura','est','lectura','Lectura'],['trab','Trabajo','emp','finanzas','Trabajo'],['arq','Página web arquitectura + IA','arq','finanzas','Web arq + IA']];
 const isOldPlan=P=>Array.isArray(P.m)||Array.isArray(P.t);
 const blockLen=g=>{const v=(S.conf||{})['b'+g];return v===undefined?180:Number(v)||0};
 function stepsFor(date){const day=dayOf(date),mins=day.mins||{};
@@ -819,7 +819,7 @@ function dayMountain(ST,day){const small=innerWidth<640;const W=900,H=430,base=3
   bands.forEach((b,i)=>{const A=ACOL[b.s.area];const L=side(xl,b.h0,b.h1),R=side(xr,b.h0,b.h1).reverse();
     g+=`<linearGradient id="mg${i}" x1="0" x2="1"><stop offset="0" stop-color="${A.m}"/><stop offset="1" stop-color="${A.l}"/></linearGradient>`;
     g+=`<path d="${poly([...L,...R])}" fill="${A.l}" fill-opacity="${b.s.pick?0.12:0.26}"/>`;
-    if(b.pc>0){g+=`<clipPath id="mc${i}"><path d="${poly([...L,...R])}"/></clipPath><rect clip-path="url(#mc${i})" x="0" y="${hy(b.h1)-1}" width="${(xl((b.h0+b.h1)/2)+(xr((b.h0+b.h1)/2)-xl((b.h0+b.h1)/2))*b.pc).toFixed(1)}" height="${(hy(b.h0)-hy(b.h1)+2).toFixed(1)}" fill="url(#mg${i})" fill-opacity=".9"/>`}
+    if(b.pc>0){g+=`<clipPath id="mc${i}"><path d="${poly([...L,...R])}"/></clipPath><rect clip-path="url(#mc${i})" x="0" y="${hy(b.h1)-1}" width="${(b.pc>=1?W+80:xl(b.h0)+(xr(b.h0)-xl(b.h0))*b.pc).toFixed(1)}" height="${(hy(b.h0)-hy(b.h1)+2).toFixed(1)}" fill="url(#mg${i})" fill-opacity=".9"/>`}
     g+=`<path d="M ${xl(b.h1).toFixed(1)} ${hy(b.h1).toFixed(1)} L ${xr(b.h1).toFixed(1)} ${hy(b.h1).toFixed(1)}" stroke="${A.d}" stroke-width="1" stroke-opacity=".55"/>`});
   // curvas de nivel cada 10 %
   for(let q=1;q<10;q++){const h=q/10;g+=`<path d="M ${xl(h).toFixed(1)} ${hy(h).toFixed(1)} L ${xr(h).toFixed(1)} ${hy(h).toFixed(1)}" stroke="var(--ink)" stroke-opacity=".22" stroke-width=".8" stroke-dasharray="2 4"/><text x="${(xl(h)-10).toFixed(1)}" y="${(hy(h)+4).toFixed(1)}" text-anchor="end" font-size="${small?22:12}" fill="var(--soft)">${q*10}</text>`}
