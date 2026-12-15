@@ -105,7 +105,7 @@ Listo: lo que anotes en el celular aparece en el computador y al revés.
 | `bitacora_guardar` | Crear o cambiar cualquier documento | `{"llave":"…","coleccion":"items","datos":{"kind":"idea","title":"…","type":"Proyecto"}}` |
 | `bitacora_borrar` | Borrar un documento | `{"llave":"…","coleccion":"items","doc_id":"…"}` |
 
-- **Hábitos**: `ej` ejercicio, `med` meditación, `esc` escritura de la mañana, `foto` fotografía / arte, `jardin` jardín, `escb` escritura, `est` lectura, `emp` trabajo, `arq` página web arquitectura + IA, `yoga`, `lit` lectura de literatura. Valor: `"full"` completo, `"min"` mínimo, `""` desmarcar.
+- **Hábitos**: `ej` ejercicio, `med` meditación, `esc` escritura de la mañana, `foto` proyecto de fotografía / arte, `jardin` jardín, `escb` escritura libro, `est` lectura de investigación, `emp` búsqueda de trabajo, `arq` página web arquitectura + IA, `yoga`, `lit` lectura de literatura. Valor: `"full"` completo, `"min"` mínimo, `""` desmarcar.
 - **Categorías de gasto**: Mercado, Transporte, Hogar, Salud, Salidas y comida, Ropa, Regalos, Otro personal · Rollos, Revelado, Escaneo, Impresiones, Inscripciones, Equipo, Otro fotografía.
 
 **Atajos de iPhone (ej. «Anotar gasto»)**: *Pedir entrada* (número) → *Elegir de la lista* (categorías) → *Obtener contenido de URL* con la URL de `bitacora_gasto`, método POST, los dos encabezados y cuerpo JSON con `llave`, `monto` y `categoria`.

@@ -402,8 +402,8 @@ nav a[data-nav=hoy]::before{background:#ec8a1c}nav a[data-nav=habitos]::before{b
 {
 /* ---------- datos fijos ---------- */
 const HABITS=[
-{k:'ej',n:'Ejercicio'},{k:'med',n:'Meditación'},{k:'esc',n:'Escritura de la mañana'},{k:'foto',n:'Fotografía / Arte'},{k:'jardin',n:'Jardín'},{k:'escb',n:'Escritura'},
-{k:'est',n:'Lectura'},{k:'emp',n:'Trabajo'},{k:'arq',n:'Página web arquitectura + IA'},{k:'yoga',n:'Yoga'},{k:'lit',n:'Lectura de literatura'}];
+{k:'ej',n:'Ejercicio'},{k:'med',n:'Meditación'},{k:'esc',n:'Escritura de la mañana'},{k:'foto',n:'Proyecto de fotografía / arte'},{k:'jardin',n:'Jardín'},{k:'escb',n:'Escritura libro'},
+{k:'est',n:'Lectura de investigación'},{k:'emp',n:'Búsqueda de trabajo'},{k:'arq',n:'Página web arquitectura + IA'},{k:'yoga',n:'Yoga'},{k:'lit',n:'Lectura de literatura'}];
 const FRANJAS={m:'Mañana · fija',d:'Día · flexible',n:'Noche · fija'};
 const STEPS=[
 {k:'ej',f:'m',n:'Ejercicio',s:'Ejercicio',ideal:30,min:15},
@@ -420,7 +420,7 @@ const STEPS=[
 {k:'lit',f:'n',n:'Lectura de literatura',s:'Lectura de literatura',ideal:30,min:10}];
 const ACTS={m:[['ref','Buscar referentes','foto','arte'],['leer','Leer teoría y fotolibros','est','lectura'],['conv','Buscar convocatorias','foto','arte'],['apl','Aplicar a convocatorias','foto','arte'],['edit','Escanear y editar','foto','arte'],['salida','Salir a tomar fotos · todo el día','foto','arte'],['trabm','Trabajo','emp','finanzas']],
   t:[['trabt','Trabajo','emp','finanzas'],['emp','Buscar trabajo','emp','finanzas'],['arq','Proyecto de arquitectura','emp','finanzas'],['neg','Modelo de negocio digital','emp','finanzas']]};
-const ACTS2=[['foto','Fotografía / Arte','foto','arte','Fotografía'],['jardin','Jardín','jardin','jardin','Jardín'],['escb','Escritura','escb','lectura','Escritura'],['lect','Lectura','est','lectura','Lectura'],['trab','Trabajo','emp','finanzas','Trabajo'],['arq','Página web arquitectura + IA','arq','finanzas','Web arq + IA']];
+const ACTS2=[['foto','Proyecto de fotografía / arte','foto','arte','Proyecto foto/arte'],['jardin','Jardín','jardin','jardin','Jardín'],['escb','Escritura libro','escb','lectura','Escritura libro'],['lect','Lectura de investigación','est','lectura','Investigación'],['trab','Búsqueda de trabajo','emp','finanzas','Búsqueda trabajo'],['arq','Página web arquitectura + IA','arq','finanzas','Web arq + IA']];
 const isOldPlan=P=>Array.isArray(P.m)||Array.isArray(P.t);
 const blockLen=g=>{const v=(S.conf||{})['b'+g];return v===undefined?180:Number(v)||0};
 function stepsFor(date){const day=dayOf(date),mins=day.mins||{};
@@ -838,7 +838,7 @@ function dayMountain(ST,day){const small=innerWidth<640;const W=900,H=430,base=3
   let ly=-1e9;const labs=bands.map(b=>({b,y:hy((b.h0+b.h1)/2)})).sort((a,b)=>b.y-a.y);
   labs.forEach(o=>{const b=o.b;let y=o.y;if(ly>-1e9&&ly-y<17)y=ly-17;ly=y;const xe=xr((b.h0+b.h1)/2);const A=ACOL[b.s.area];
     g+=`<path d="M ${(xe+4).toFixed(1)} ${o.y.toFixed(1)} L ${cx+wr+36} ${y.toFixed(1)} L ${cx+wr+46} ${y.toFixed(1)}" fill="none" stroke="${A.m}" stroke-width="1"/><text x="${cx+wr+50}" y="${(y+4).toFixed(1)}" font-size="13" font-weight="700" fill="var(--ink)">${esc(b.s.pick?'Por elegir':b.s.s)} <tspan fill="${A.d}">${Math.round(b.pc*100)}%</tspan></text>`});
-  return `<svg viewBox="0 0 ${W+80} ${H}" role="img" aria-label="Montaña del día: vas en ${Math.round(P*100)}%">${g}</svg>`}
+  return `<svg viewBox="0 0 ${W+190} ${H}" role="img" aria-label="Montaña del día: vas en ${Math.round(P*100)}%">${g}</svg>`}
 /* Hoy en escritorio: cada franja con su panel al lado, a la misma altura */
 function hoyBands(ST,day,P,sal,chip,panelFor){const W=900,mx=24,fs=19;const t=today();
   const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:[['mf','Mañana · fija',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · fija',1]];
