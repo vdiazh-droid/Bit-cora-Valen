@@ -182,7 +182,7 @@ textarea{border:0;border-left:3px solid var(--bluetop);padding:8px 14px}
 .hpick{display:flex;flex-direction:column}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
 .hrow .hn{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}.hrow .hn i{width:12px;height:12px;border-radius:50%;background:var(--c)}
-.hrow .hb{display:flex;gap:4px}.hrow .hb button{min-height:34px;min-width:46px;border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:17px;font-weight:700;font-size:13px;cursor:pointer}
+.hrow .hb{display:flex;gap:8px;align-items:center}.hrow .hb b{min-width:38px;text-align:center;font-size:15px}.hrow.on .hb b{color:var(--cd)}.hrow .hb button:disabled{opacity:.3;cursor:default}.hrow .hb button{min-height:34px;min-width:38px;font-size:18px;border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:17px;font-weight:700;font-size:13px;cursor:pointer}
 .hrow .hb button[aria-pressed=true]{background:var(--c);color:#fff}
 /* hoy: montaña */
 .dhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:10px 30px;align-items:center;margin-top:10px}
@@ -804,9 +804,9 @@ function convBody(series){const F=S.cf||{};const all=items('conv');
    <div class="cfr"><label class="fx" style="border:0;padding:0"><input type="checkbox" data-act="cclosed"${F.closed?' checked':''}><span>Mostrar las que ya cerraron</span><span></span></label>${up.length?`<button class="btn ghost small" data-act="icsall">📅 ${up.length===1?'Agregar la abierta':'Agregar las '+up.length+' abiertas'} al Calendario</button>`:''}</div></div>
   ${list.length?`<div class="scroll"><table class="ctable"><thead><tr><th>Cierre</th><th>Convocatoria</th><th>Tipo</th><th>Costo</th><th>Premio</th><th>Proyecto</th><th>Estado</th><th></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`:'<div class="empty">No hay convocatorias con estos filtros.</div>'}
   ${D?'':`<details><summary>Agregar una convocatoria a mano</summary>${form(null)}</details>`}`}
-function hourPicker(g,P){const H=(P[g]&&!Array.isArray(P[g]))?P[g]:{};const cap=Math.round(blockLen(g)/60);const used=ACTS2.reduce((t,a)=>t+(Number(H[a[0]])||0),0);
-  return `<div class="pg"><p><b>${g==='m'?'Mañana libre':'Tarde libre'}</b> · llevas <b style="color:var(--ink)">${used} de ${cap} h</b></p><div class="hpick">${ACTS2.map(a=>{const v=Number(H[a[0]])||0;const C=ACOL[a[3]];
-    return `<div class="hrow" style="--c:${C.m};--cd:${C.d}"><span class="hn"><i></i>${esc(a[1])}</span><span class="hb">${[1,2,3].filter(n=>n<=Math.max(cap,1)).map(n=>`<button data-act="hplan" data-g="${g}" data-k="${a[0]}" data-v="${n}" aria-pressed="${v===n}">${n} h</button>`).join('')}</span></div>`}).join('')}</div></div>`}
+function hourPicker(g,P){const H=(P[g]&&!Array.isArray(P[g]))?P[g]:{};const min=Math.round(blockLen(g)/60);const used=ACTS2.reduce((t,a)=>t+(Number(H[a[0]])||0),0);
+  return `<div class="pg"><p><b>${g==='m'?'Mañana libre':'Tarde libre'}</b> · llevas <b style="color:var(--ink)">${used} h</b> · ${used>=min?'✓ cumple el mínimo de '+min+' h':'mínimo '+min+' h'}</p><div class="hpick">${ACTS2.map(a=>{const v=Number(H[a[0]])||0;const C=ACOL[a[3]];
+    return `<div class="hrow${v?' on':''}" style="--c:${C.m};--cd:${C.d}"><span class="hn"><i></i>${esc(a[1])}</span><span class="hb"><button data-act="hplan" data-g="${g}" data-k="${a[0]}" data-d="-1" aria-label="Quitar una hora a ${esc(a[1])}"${v?'':' disabled'}>−</button><b>${v?v+' h':'—'}</b><button data-act="hplan" data-g="${g}" data-k="${a[0]}" data-d="1" aria-label="Sumar una hora a ${esc(a[1])}">+</button></span></div>`}).join('')}</div></div>`}
 /* Hoy: montaña del día con curvas de nivel */
 function dayMountain(ST,day){const small=innerWidth<640;const W=900,H=430,base=392,top=58,cx=470,wl=360,wr=330;const hy=h=>base-(base-top)*h;
   const xl=h=>cx-wl*Math.pow(1-h,0.78)*(1+0.09*Math.sin(h*7.5)+0.04*Math.sin(h*19)),xr=h=>cx+wr*Math.pow(1-h,0.72)*(1+0.08*Math.sin(h*6+1.2)+0.035*Math.sin(h*17+2));
@@ -927,7 +927,7 @@ function vHoy(){
   <section>${sec(1,'Tareas para hoy')}<form class="form" data-form="tarea" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><div><label for="qt">Nueva tarea</label><input id="qt" name="title" required placeholder="Ej: escanear rollo 12"></div><button class="btn">Agregar</button></form>
   ${tasks.length?tasks.map(taskCard).join(''):'<div class="empty">No hay tareas pendientes para hoy.</div>'}</section>
   <section>${sec(2,'Registro del día')}<textarea id="nota" data-date="${t}" aria-label="Registro del día" placeholder="Qué hice y qué sigue mañana. Dos líneas bastan.">${esc(day.nota||'')}</textarea></section></div>
-  <details><summary>Duración de los bloques libres</summary><p class="muted" style="font-size:14px">Las franjas fijas no se tocan. Si un día cambia tu rutina (por ejemplo, cuando consigas trabajo), ajusta aquí cuánto dura cada bloque libre. Se guarda al salir del campo.</p>
+  <details><summary>Mínimo de horas de los bloques libres</summary><p class="muted" style="font-size:14px">Las franjas fijas no se tocan. Si un día cambia tu rutina (por ejemplo, cuando consigas trabajo), ajusta aquí el mínimo de cada bloque libre (puedes pasarte cuanto quieras). Se guarda al salir del campo.</p>
   <div class="row"><div><label>Mañana creativa (min)</label><input type="number" min="0" step="15" data-act="blen" data-g="m" value="${bm}"></div><div><label>Tarde de trabajo (min)</label><input type="number" min="0" step="15" data-act="blen" data-g="t" value="${bt}"></div></div></details>`;
 }
 
@@ -1304,9 +1304,7 @@ document.addEventListener('click',e=>{
   else if(a==='step'){S.step=b.dataset.k;render(true);if(innerWidth<860){const el=app.querySelector('.steppanel');if(el)el.scrollIntoView({block:'center'})}}
   else if(a==='mins'||a==='minsfull'||a==='minszero'){const day=dayOf(t);const AS=activeSteps();const cur=AS.findIndex(s=>!s.pick&&stepPct(s,day)<100);const k=b.dataset.k||S.step||(cur>=0?AS[cur].k:AS[0].k);const s=AS.find(x=>x.k===k);if(!s||s.pick)return;const m=Number((day.mins||{})[k])||0;
     setMins(t,k,a==='minsfull'?Math.max(m,s.id):a==='minszero'?0:m+Number(b.dataset.v))}
-  else if(a==='hplan'){const g=b.dataset.g,k=b.dataset.k,v=Number(b.dataset.v);editDay(t,day=>{let P=day.plan;if(!P||isOldPlan(P))P={m:{},t:{}};const H={...(P[g]||{})};if(H[k]===v)delete H[k];else H[k]=v;
-    const cap=Math.round(blockLen(g)/60);const tot=()=>Object.values(H).reduce((x,y)=>x+y,0);while(tot()>cap){const o=Object.keys(H).filter(x=>x!==k).sort((x,y)=>H[y]-H[x])[0];if(!o){H[k]=cap;break}H[o]-=1;if(!H[o])delete H[o]}
-    P={...P,[g]:H};day.plan=P});S.step=null}
+  else if(a==='hplan'){const g=b.dataset.g,k=b.dataset.k,d=Number(b.dataset.d);editDay(t,day=>{let P=day.plan;if(!P||isOldPlan(P))P={m:{},t:{}};const H={...(P[g]||{})};const v=Math.max(0,Math.min(12,(Number(H[k])||0)+d));if(v)H[k]=v;else delete H[k];P={...P,[g]:H};day.plan=P});S.step=null}
   else if(a==='plan'){const g=b.dataset.g,k=b.dataset.k;editDay(t,day=>{const P=day.plan||{m:[],t:[]};let L=[...(P[g]||[])];if(L.includes(k))L=L.filter(x=>x!==k);else if(k==='salida')L=['salida'];else{L=L.filter(x=>x!=='salida');L.push(k);if(L.length>2)L.shift()}P[g]=L;day.plan=P});S.step=null}
   else if(a==='togstep'){const k=b.dataset.k||'cel';editDay(t,day=>{if(day[k])delete day[k];else day[k]='full'})}
   else if(a==='tab'){S.tab=b.dataset.tab;S.askDel=null;S.serie=null;render(true);window.scrollTo(0,0)}
