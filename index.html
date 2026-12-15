@@ -403,6 +403,20 @@ nav a[data-nav=hoy]::before{background:#ec8a1c}nav a[data-nav=habitos]::before{b
 .gbar.open{-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
 .gtoday{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red);z-index:1}
 @media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav a{padding:0 7px;font-size:13px;flex:none}header{gap:4px}.cfg{grid-template-columns:minmax(0,1fr) 110px auto}.scard{grid-template-columns:64px minmax(0,1fr) auto}.scard .cov{width:64px;height:64px}.slab{font-size:13px}}
+.nv-wk{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.nv-wk.cur{background:var(--bluesoft)}
+.nv-wk .ch{font-size:14px}.nv-wk small{color:var(--soft);font-size:13px}
+.nv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.nv-d{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);height:46px;font:inherit;font-size:12px;padding:3px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left}
+.nv-d b{align-self:flex-end;font-size:13px;font-variant-numeric:tabular-nums}
+.nv-d.off{opacity:.45}.nv-d.miss{background:var(--line);color:var(--soft)}.nv-d.part{background:color-mix(in srgb,var(--ochre) 45%,var(--paper))}.nv-d.ok{background:var(--red);border-color:var(--red);color:#fff}
+.nv-d.hoy{outline:2px solid var(--ink);outline-offset:-2px}.nv-d.sel{outline:3px solid var(--blue2);outline-offset:-3px}
+.nv-wt{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}.nv-wt small{display:block}
+.nv-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.nv-week div{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--paper));padding:10px 12px;font-size:14px}
+.nv-week div b{display:block;font-size:12px;letter-spacing:.1em}
+.nv-week div.td{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:700px){.nv-wk{grid-template-columns:1fr auto;gap:8px 12px}.nv-days{grid-column:1/-1;grid-row:2}.nv-week{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){#rig{transition:transform .08s linear}.slab,.btrack i,.meter i{transition:width .3s}}
 </style>
 </head>
@@ -417,6 +431,7 @@ nav a[data-nav=hoy]::before{background:#ec8a1c}nav a[data-nav=habitos]::before{b
 <a href="#arte" data-nav="arte">Arte</a>
 <a href="#lectura" data-nav="lectura">Lectura</a>
 <a href="#finanzas" data-nav="finanzas">Finanzas</a>
+<a href="#novela" data-nav="novela">Novela</a>
 </nav>
 </header>
 <div id="status" class="status" hidden></div>
@@ -506,12 +521,12 @@ const short=n=>n>=1e6?'$'+(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:
 const toNum=v=>Number(String(v??'').replace(/[^\d]/g,''))||0;
 const hm=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min';
 const FIG=(h=34)=>`<svg width="${Math.round(h*.45)}" height="${h}" viewBox="0 0 18 40" aria-hidden="true"><circle cx="9" cy="4.5" r="3.6" fill="currentColor"/><path d="M5 10h8l1.6 14h-2.4l-1 15h-2.4l-.8-12-.8 12H4.8l-1-15H1.4z" fill="currentColor"/></svg>`;
-const S={db:null,assets:null,logs:{},items:[],gastos:[],cfg:null,fmes:{},plan:null,conf:null,tab:null,month:today().slice(0,7),fmonth:today().slice(0,7),askDel:null,serie:null,pfilter:'',lightbox:null,pending:false,ideaT:'Proyecto',ideaF:'',fview:null,sel:'hoy',ry:-20,step:null,refBy:'medios',refOpen:null,arte:null,cOpen:null,lview:null,bOpen:null};
+const S={db:null,assets:null,logs:{},items:[],gastos:[],cfg:null,fmes:{},plan:null,conf:null,tab:null,month:today().slice(0,7),fmonth:today().slice(0,7),askDel:null,serie:null,pfilter:'',lightbox:null,pending:false,ideaT:'Proyecto',ideaF:'',fview:null,sel:'hoy',ry:-20,step:null,refBy:'medios',refOpen:null,arte:null,cOpen:null,lview:null,bOpen:null,nov:{},nday:null};
 const app=document.getElementById('app'),statusEl=document.getElementById('status'),lb=document.getElementById('lb');
 const say=t=>{statusEl.hidden=!t;statusEl.textContent=t||''};
 let chain=Promise.resolve();
 const write=fn=>{chain=chain.then(fn).catch(e=>say(e&&e.code==='quota_exceeded'?'Se llenó el espacio de la base de datos. Borra elementos viejos para seguir agregando.':'No se pudo guardar el último cambio. Revisa tu conexión e inténtalo de nuevo.'));return chain};
-const VIEWS=['inicio','hoy','habitos','arte','lectura','finanzas'];
+const VIEWS=['inicio','hoy','habitos','arte','lectura','finanzas','novela'];
 const view=()=>{const h=location.hash.slice(1)==='fotografia'?'arte':location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'};
 const dayOf=date=>((S.logs[date.slice(0,7)]||{}).days||{})[date]||{};
 function streak(k){let d=new Date();if(!dayOf(iso(d))[k])d.setDate(d.getDate()-1);let n=0;while(dayOf(iso(d))[k]){n++;d.setDate(d.getDate()-1)}return n}
@@ -1322,6 +1337,42 @@ function vFin(){
   <div class="row" style="margin-top:16px;max-width:560px"><div><label>Meta de ahorro mensual</label><input data-act="cfgn" data-f="ahorro" inputmode="numeric" value="${esc(ahorro.toLocaleString('es-CO'))}"></div><div><label>Apartado mensual para arte</label><input data-act="cfgn" data-f="arte" inputmode="numeric" value="${esc(arte.toLocaleString('es-CO'))}"></div></div></details>`;
 }
 
+/* ---------- novela: La llamarada ---------- */
+const NV_START=new Date(2026,11,14),NV_NW=17,NV_DAY=800,NV_TOTAL=60000;
+const NV_OFF=new Set(['2026-12-14','2026-12-15','2026-12-24','2026-12-25','2026-12-31','2027-01-01']);
+const NV_WEEKS=[['Arranque: Prólogo','1 La camioneta (inicio)'],['1 La camioneta','2 La navidad'],['3 La niña Elena'],['4 La seria','El enganche físico'],['5 Domingos','Interludio 1'],['6 La casa','7 La perra'],['Dejar el trabajo','Interludio 2'],['8 El jardín de los pecados'],['9 Laura','10 La ciclovía'],['Las drogas','11 La corazonada'],['12 La alfombra','13 El cuarto de invitados'],['Interludio 3','Interludio 4','14 Que alguien la sacuda'],['15 La llamarada'],['15 La llamarada (fin)','16 Los primeros comentarios'],['Epílogo','Colchón'],['Colchón: lo que quedó corto'],['Cierre del borrador']];
+const NV_SEM=[[1,'LUN','Escritura libro · 2 h · 800 palabras','var(--red)'],[2,'MAR','Escritura libro · 2 h · 800 palabras','var(--red)'],[3,'MIÉ','Escritura libro · 2 h · 800 palabras','var(--red)'],[4,'JUE','Escritura libro · 2 h · 800 palabras','var(--red)'],[5,'VIE','Escritura libro · 2 h · 800 palabras','var(--red)'],[6,'SÁB','Libre del libro','var(--stone)'],[0,'DOM','Revisión con Claude · 1 h','var(--ochre)']];
+const nvDate=(w,i)=>{const d=new Date(NV_START);d.setDate(d.getDate()+w*7+i);return d};
+const nvEnd=nvDate(NV_NW,0);
+const nvPlan=d=>{const wd=d.getDay(),k=iso(d);if(d<NV_START||d>=nvEnd||wd===0||wd===6||NV_OFF.has(k))return 0;return k<'2026-12-21'?500:NV_DAY};
+const nvW=k=>Math.max(0,Number((S.nov[k]||{}).palabras)||0);
+function saveNov(k,val){if(!need())return;if(val)S.nov[k]=val;else delete S.nov[k];write(()=>val?S.db.doc('novela/'+k).set(val):S.db.doc('novela/'+k).delete());render(true)}
+function vNovela(){
+  const t=today(),td=parse(t);let tot=0;for(const k in S.nov)tot+=nvW(k);
+  let st=0,d=parse(t);if(!nvW(iso(d)))d.setDate(d.getDate()-1);while(nvW(iso(d))>0){st++;d.setDate(d.getDate()-1)}
+  let left=0;for(let x=new Date(Math.max(td,NV_START));x<nvEnd;x.setDate(x.getDate()+1))if(nvPlan(x))left++;
+  const need_=Math.ceil(Math.max(0,NV_TOTAL-tot)/Math.max(1,left));
+  const wi=Math.floor((td-NV_START)/864e5/7);const cw=wi>=0&&wi<NV_NW?wi:-1;
+  const sel=S.nday||t,sd=parse(sel),sv=S.nov[sel]||{};
+  let cum=0,cg=0;
+  const rows=NV_WEEKS.map((ch,w)=>{let wt=0,wg=0,cells='';
+    for(let i=0;i<7;i++){const x=nvDate(w,i),k=iso(x),n=nvW(k),p=nvPlan(x);wt+=n;wg+=p;
+      const c=n&&n>=(p||NV_DAY)?'ok':n?'part':!p?'off':k<t?'miss':'';
+      cells+=`<button class="nv-d ${c}${k===t?' hoy':''}${k===sel?' sel':''}" data-act="nday" data-v="${k}" aria-label="${DIAS[x.getDay()]} ${fmt(k)}: ${n} palabras"><span>${DIAS[x.getDay()].slice(0,3)} ${x.getDate()}</span><b>${n?n.toLocaleString('es-CO'):''}</b></button>`}
+    cum+=wt;cg+=wg;
+    return `<div class="nv-wk${w===cw?' cur':''}"><div><b>Semana ${w+1}</b> <small>${fmt(iso(nvDate(w,0)))} – ${fmt(iso(nvDate(w,6)))}</small><div class="ch">${ch.map(esc).join(' · ')}</div></div><div class="nv-days">${cells}</div><div class="nv-wt"><b>${wt.toLocaleString('es-CO')}</b> / ${wg.toLocaleString('es-CO')}<div class="meter" style="height:6px;margin:4px 0"><i style="width:${Math.min(100,wt/Math.max(1,wg)*100)}%"></i></div><small class="muted">Total ${cum.toLocaleString('es-CO')} / ${cg.toLocaleString('es-CO')}</small></div></div>`}).join('');
+  const wd=td.getDay();
+  return `<p class="kicker">Novela</p><h2 style="margin-top:2px">La llamarada</h2>
+  <p class="muted" style="max-width:62ch">Primer borrador del 16 de diciembre al 9 de abril: 800 palabras por mañana, de lunes a viernes. Libro terminado a comienzos de agosto de 2027. <a href="https://claude.ai/artifact/KDCYefVCzwhffsobKe73aa" target="_blank" rel="noopener">Portada de la novela</a> · <a href="https://claude.ai/artifact/AkHpH56HRZFFXYc9Z4G13b" target="_blank" rel="noopener">Documento</a></p>
+  <div class="kpis"><div class="kpi red"><div class="v">${tot.toLocaleString('es-CO')}</div><div class="k">palabras del borrador</div></div><div class="kpi"><div class="v">${Math.round(tot/NV_TOTAL*100)} %</div><div class="k">de 60.000</div></div><div class="kpi"><div class="v">${st} ${st===1?'día':'días'}</div><div class="k">de racha</div></div><div class="kpi"><div class="v">${need_.toLocaleString('es-CO')}</div><div class="k">diarias para llegar a tiempo</div></div></div>
+  ${cw>=0?`<div class="alert"><b>${cw+1}</b><span>Esta semana escribes: <strong>${NV_WEEKS[cw].map(esc).join(' · ')}</strong></span></div>`:''}
+  <div class="grid2" style="margin-top:24px"><section>${sec(1,'Tu semana')}<div class="nv-week">${NV_SEM.map(x=>`<div class="${x[0]===wd?'td':''}" style="--c:${x[3]}"><b>${x[1]}</b>${esc(x[2])}</div>`).join('')}</div>
+  <p class="muted" style="font-size:14px;margin-top:12px"><b>Las 2 horas:</b> 10 min releer la última página, 90 min escribir sin corregir, 20 min cerrar suave: anota tus palabras y deja escrita la primera frase de mañana.</p></section>
+  <section>${sec(2,'Anotar palabras')}<form class="form" data-form="novela"><div class="row"><div><label>Día</label><input name="date" type="date" value="${esc(sel)}" data-act="ndate"></div><div><label>Palabras</label><input name="palabras" inputmode="numeric" value="${nvW(sel)||''}" placeholder="${nvPlan(sd)||'Día libre'}"></div></div><div><label>Qué descubriste (opcional)</label><textarea name="nota" maxlength="500">${esc(sv.nota||'')}</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red">Guardar</button>${S.nov[sel]?`<button type="button" class="btn ghost" data-act="ndel" data-v="${esc(sel)}">Borrar el día</button>`:''}</div></form></section></div>
+  ${sec(3,'El borrador, semana por semana')}<p class="muted" style="font-size:14px">Toca un día para anotarlo. Rojo: meta cumplida; ocre: por debajo; gris: sin escribir. Días apagados sin meta: sábados, domingos, 24, 25 y 31 de diciembre y 1 de enero. Semanas 15 a 17: colchón.</p>
+  <div style="border-top:2px solid var(--ink)">${rows}</div>`;
+}
+
 function render(force){
   const v=view();document.documentElement.dataset.area=v==='inicio'?'':v;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1329,7 +1380,7 @@ function render(force){
   if(!force&&(S.drag||(f&&app.contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&f.type!=='range'))){S.pending=true;return}
   S.pending=false;
   const open=[...app.querySelectorAll('details[open] summary')].map(s=>s.textContent);
-  app.innerHTML=v==='hoy'?vHoy():v==='habitos'?vHabitos():v==='arte'?vFoto():v==='lectura'?vLectura():v==='finanzas'?vFin():vInicio();
+  app.innerHTML=v==='hoy'?vHoy():v==='habitos'?vHabitos():v==='arte'?vFoto():v==='lectura'?vLectura():v==='finanzas'?vFin():v==='novela'?vNovela():vInicio();
   if(v==='inicio')mountField();
   app.querySelectorAll('details summary').forEach(s=>{if(open.includes(s.textContent))s.parentElement.open=true});
   const lf=S.lightbox&&byId(S.lightbox);
@@ -1386,6 +1437,8 @@ document.addEventListener('click',e=>{
   else if(a==='hplan'){const g=b.dataset.g,k=b.dataset.k,d=Number(b.dataset.d);const dte=b.dataset.date||t;editDay(dte,day=>{let P=day.plan;if(!P||isOldPlan(P))P=planDe(dte);if(isOldPlan(P))P={m:{},t:{}};const H={...(P[g]||{})};const v=Math.max(0,Math.min(12,(Number(H[k])||0)+d));if(v)H[k]=v;else delete H[k];P={...P,[g]:H};day.plan=P});S.step=null}
   else if(a==='plan'){const g=b.dataset.g,k=b.dataset.k;editDay(t,day=>{const P=day.plan||{m:[],t:[]};let L=[...(P[g]||[])];if(L.includes(k))L=L.filter(x=>x!==k);else if(k==='salida')L=['salida'];else{L=L.filter(x=>x!=='salida');L.push(k);if(L.length>2)L.shift()}P[g]=L;day.plan=P});S.step=null}
   else if(a==='togstep'){const k=b.dataset.k||'cel';editDay(t,day=>{if(day[k])delete day[k];else day[k]='full'})}
+  else if(a==='nday'){S.nday=b.dataset.v;render(true);const el=app.querySelector('[data-form=novela]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(a==='ndel'){saveNov(b.dataset.v,null)}
   else if(a==='tab'){S.tab=b.dataset.tab;S.askDel=null;S.serie=null;render(true);window.scrollTo(0,0)}
   else if(a==='home'){S.tab=null;S.serie=null;render(true);window.scrollTo(0,0)}
   else if(a==='fgo'){S.fview=b.dataset.v;render(true);if(b.dataset.add){const el=document.getElementById('addg');if(el)el.scrollIntoView()}else window.scrollTo(0,0)}
@@ -1425,6 +1478,7 @@ document.addEventListener('change',e=>{
   else if(a==='ingreso')saveMes(S.fmonth,{ingreso:toNum(el.value)});
   else if(a==='cclosed'){S.cf={...(S.cf||{}),closed:el.checked};render(true)}
   else if(a==='whora'){const c=structuredClone(S.conf||{});c['h'+el.dataset.g]=el.value;saveConf(c)}
+  else if(a==='ndate'){if(el.value){S.nday=el.value;render(true)}}
   else if(a==='hmeta'){const c=structuredClone(S.conf||{});c.meta={...(c.meta||{}),[el.dataset.k]:Math.max(0,Math.min(100,Number(el.value)||0))};saveConf(c)}
   else if(a==='blen'){const c=structuredClone(S.conf||{});c['b'+el.dataset.g]=Math.max(0,Number(el.value)||0);saveConf(c)}
   else if(a==='ideal'){const c=structuredClone(S.conf||{});c.ideal={...(c.ideal||{}),[el.dataset.k]:Math.max(0,Number(el.value)||0)};saveConf(c)}
@@ -1443,6 +1497,7 @@ document.addEventListener('submit',e=>{
     if(file)uploadOne(file).then(r=>{data.cover=r||'';addItem(data)});else addItem(data);return}
   if(kind==='compra'){if(!fd.title||!need())return;const file=f.querySelector('input[type=file]')?.files?.[0];const l=compras();const data={kind:'compra',title:fd.title,price:toNum(fd.price),saved:toNum(fd.saved),url:safeUrl(fd.url)||'',note:fd.note||'',img:'',done:false,rank:l.length?Math.max(...l.map(x=>x.rank||0))+1:0};f.reset();
     if(file)uploadOne(file).then(r=>{data.img=r||'';addItem(data)});else addItem(data);return}
+  if(kind==='novela'){const k=/^\d{4}-\d{2}-\d{2}$/.test(fd.date)?fd.date:today();const n=toNum(fd.palabras),nota=(fd.nota||'').slice(0,500);saveNov(k,n||nota?{palabras:n,nota}:null);return}
   if(kind==='gasto'){const amount=toNum(fd.amount);if(!amount)return;addGasto({amount,cat:fd.cat,area:areaOf(fd.cat),date:fd.date||today(),note:fd.note||''});f.reset();return}
   if(kind==='fijo'){const amount=toNum(fd.amount);if(!fd.title)return;const c=structuredClone(cfg());c.fijos=[...(c.fijos||[]),{id:'f'+Date.now().toString(36),name:fd.title,amount}];saveCfg(c);return}
   if(!fd.title)return;const data={kind,title:fd.title};
@@ -1476,6 +1531,7 @@ render(true);
   db.doc('fin/config').onSnapshot(d=>{S.cfg=d.exists?d.data():null;ok('cfg')(d);render()},fail);
   db.doc('arte/linea').onSnapshot(d=>{S.arte=d.exists?d.data():null;ok('arte')(d);render()},fail);
   db.doc('conf/dia').onSnapshot(d=>{S.conf=d.exists?d.data():null;ok('conf')(d);render()},fail);
+  db.collection('novela').onSnapshot(s=>{const N={};s.docs.forEach(d=>{N[d.id]=d.data()||{}});S.nov=N;render()},fail);
 })();
 }
 </script>
