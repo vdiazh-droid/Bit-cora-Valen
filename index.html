@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
+<meta name="app-version" content="2026-12-18-1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -216,6 +217,16 @@ textarea{border:0;border-left:3px solid var(--bluetop);padding:8px 14px}
 .wtr p{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}
 @media(max-width:600px){.wtr{grid-template-columns:minmax(0,1fr) 46px}.wtr .wb{grid-column:1/-1;grid-row:2}}
 .wcal{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px;font-size:14px;color:var(--soft)}.wcal input{width:auto;min-height:36px;padding:4px 2px}
+/* aspectos: bienestar, productividad, pasión */
+.hcat{border-left:5px solid var(--k);padding:2px 0 2px 12px;margin:10px 0}.hcn{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--k);margin:0 0 2px}
+.wcatg{border-left:5px solid var(--k);padding:4px 0 4px 14px;margin:14px 0}.wch{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.wch b{color:var(--k);font-size:13px;letter-spacing:.16em;text-transform:uppercase}.wch span{font-weight:800}
+.focus{margin:30px 0 0;border-top:2px solid var(--ink);padding-top:12px}
+.fgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px 36px;align-items:center}.fgrid svg{display:block;width:100%;height:auto;max-width:320px}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}.fgrid svg{margin:0 auto}}
+.fcat{border-left:5px solid var(--k);padding:6px 0 6px 14px;margin:0 0 12px}.fcat .fh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.fcat .fh b{color:var(--k);font-size:13px;letter-spacing:.16em;text-transform:uppercase}.fcat .fh span{font-size:13.5px;color:var(--soft)}
+.fbar{height:10px;background:color-mix(in srgb,var(--kl) 50%,transparent);margin:6px 0}.fbar i{display:block;height:100%;background:var(--k)}
+.fitems{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}.fitems span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k);margin-right:6px;vertical-align:middle}
 /* paleta: un color por área, todo sobre el crema */
 :root{--paper:transparent;--bluesoft:color-mix(in srgb,var(--bluetop) 32%,transparent)}
 :root[data-area]:not([data-area='']){--mist:color-mix(in srgb,var(--bluetop) 70%,var(--blue));--stone:color-mix(in srgb,var(--blue) 55%,var(--bg))}
@@ -439,14 +450,23 @@ nav a[data-nav=hoy]::before{background:#ec8a1c}nav a[data-nav=habitos]::before{b
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script>
-<script src="store.js"></script>
+<script src="config.js?v=2026-12-18-1"></script>
+<script src="store.js?v=2026-12-18-1"></script>
+<script>
+/* Actualización automática: si hay una versión publicada más nueva, recarga la página */
+(function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
+  async function check(){if(busy||!cur||!/^https?:/.test(location.protocol))return;busy=true;
+    try{const r=await fetch(location.pathname+'?nv='+Date.now(),{cache:'no-store'});const h=await r.text();const m=h.match(/name="app-version" content="([^"]+)"/);
+      if(m&&m[1]!==cur){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){busy=false;return}location.reload()}}catch(_){}busy=false}
+  window.addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,15*60*1000)})();
+</script>
 <script>
 {
 /* ---------- datos fijos ---------- */
 const HABITS=[
-{k:'ej',n:'Ejercicio'},{k:'med',n:'Meditación'},{k:'esc',n:'Escritura de la mañana'},{k:'foto',n:'Proyecto de fotografía / arte'},{k:'jardin',n:'Jardín'},{k:'escb',n:'Escritura libro'},
-{k:'est',n:'Lectura de investigación'},{k:'emp',n:'Búsqueda de trabajo'},{k:'arq',n:'Página web arquitectura + IA'},{k:'yoga',n:'Yoga'},{k:'lit',n:'Lectura de literatura'}];
+{k:'ej',n:'Ejercicio'},{k:'med',n:'Meditación'},{k:'esc',n:'Escritura de la mañana'},{k:'lit',n:'Lectura de literatura'},
+{k:'emp',n:'Búsqueda de trabajo'},{k:'jardin',n:'Jardín'},{k:'arq',n:'Página web arquitectura + IA'},
+{k:'foto',n:'Proyecto de fotografía / arte'},{k:'escb',n:'Escritura libro'},{k:'est',n:'Lectura de investigación'}];
 const FRANJAS={m:'Mañana · fija',d:'Día · flexible',n:'Noche · fija'};
 const STEPS=[
 {k:'ej',f:'m',n:'Ejercicio',s:'Ejercicio',ideal:30,min:15},
@@ -463,7 +483,7 @@ const STEPS=[
 {k:'lit',f:'n',n:'Lectura de literatura',s:'Lectura de literatura',ideal:30,min:10}];
 const ACTS={m:[['ref','Buscar referentes','foto','arte'],['leer','Leer teoría y fotolibros','est','lectura'],['conv','Buscar convocatorias','foto','arte'],['apl','Aplicar a convocatorias','foto','arte'],['edit','Escanear y editar','foto','arte'],['salida','Salir a tomar fotos · todo el día','foto','arte'],['trabm','Trabajo','emp','finanzas']],
   t:[['trabt','Trabajo','emp','finanzas'],['emp','Buscar trabajo','emp','finanzas'],['arq','Proyecto de arquitectura','emp','finanzas'],['neg','Modelo de negocio digital','emp','finanzas']]};
-const ACTS2=[['foto','Proyecto de fotografía / arte','foto','arte','Proyecto foto/arte'],['jardin','Jardín','jardin','jardin','Jardín'],['escb','Escritura libro','escb','lectura','Escritura libro'],['lect','Lectura de investigación','est','lectura','Investigación'],['trab','Búsqueda de trabajo','emp','finanzas','Búsqueda trabajo'],['arq','Página web arquitectura + IA','arq','finanzas','Web arq + IA']];
+const ACTS2=[['trab','Búsqueda de trabajo','emp','finanzas','Búsqueda trabajo'],['jardin','Jardín','jardin','jardin','Jardín'],['arq','Página web arquitectura + IA','arq','finanzas','Web arq + IA'],['foto','Proyecto de fotografía / arte','foto','arte','Proyecto foto/arte'],['escb','Escritura libro','escb','lectura','Escritura libro'],['lect','Lectura de investigación','est','lectura','Investigación']];
 const isOldPlan=P=>Array.isArray(P.m)||Array.isArray(P.t);
 const blockLen=g=>{const v=(S.conf||{})['b'+g];return v===undefined?180:Number(v)||0};
 function stepsFor(date){const day=dayOf(date),mins=day.mins||{};
@@ -472,7 +492,7 @@ function stepsFor(date){const day=dayOf(date),mins=day.mins||{};
   STEPS.filter(s=>s.f==='m'&&!['estir','cel'].includes(s.k)).forEach(s=>out.push(fx(s,'mf')));
   const sal=Array.isArray(P.m)&&P.m.includes('salida');
   if(!isOldPlan(P)){const nb=(g,len,label)=>{if(!len)return;const H=P[g]||{};let used=0;Object.keys(H).map(k=>ACTS2.find(a=>a[0]===k)).filter(Boolean).forEach(a=>{const h=Number(H[a[0]])||0;if(!h)return;used+=h*60;out.push({k:g+'_'+a[0],n:a[1],s:a[4],grp:g,id:h*60,min:30,fixed:false,area:a[3],h:a[2]})});const rest=len-used;if(rest>0)out.push({k:'pick_'+g,n:label,s:label,grp:g,pick:true,id:rest,fixed:false,area:'hoy'})};
-    nb('m',blockLen('m'),'Mañana libre');nb('t',blockLen('t'),'Tarde libre');STEPS.filter(s=>s.f==='n').forEach(s=>out.push(fx(s,'nf')));return out}
+    nb('m',blockLen('m'),'Mañana libre');nb('t',blockLen('t'),'Tarde libre');STEPS.filter(s=>s.f==='n'&&s.k!=='yoga').forEach(s=>out.push(fx(s,'nf')));return out}
   const blk=(g,len,label)=>{if(!len)return;const sel=(P[g]||[]).filter(k=>ACTS[g].some(a=>a[0]===k));if(!sel.length){out.push({k:'pick_'+g,n:label,s:label,grp:g,pick:true,id:len,fixed:false,area:g==='m'?'arte':'finanzas'});return}
     sel.forEach(k=>{const a=ACTS[g].find(x=>x[0]===k);out.push({k,n:a[1].replace(' · todo el día',''),s:({ref:'Referentes',leer:'Leer',conv:'Convocatorias',apl:'Aplicar',edit:'Editar',salida:'Tomar fotos',emp:'Buscar trabajo',arq:'Arquitectura',neg:'Negocio digital',trabm:'Trabajo',trabt:'Trabajo'})[k]||a[1],grp:g,id:k==='salida'?blockLen('m')+blockLen('t'):Math.round(len/sel.length),min:45,fixed:false,area:a[3],h:a[2]})})};
   blk('m',blockLen('m'),'Mañana creativa');if(!sal)blk('t',blockLen('t'),'Tarde de trabajo');
@@ -683,6 +703,7 @@ function vInicio(){
    <section><p class="kicker" style="margin:0 0 8px">Día a día</p><div class="htop" role="img" aria-label="Cumplimiento por día y por área">${dayRows.map((a,i)=>`<div class="${i===D-1?'now':''}" title="${esc(fmt(dsr[i]))}: ${Math.round(avg(a)*100)}%">${H.map((c,j)=>a[j]?`<i style="height:${a[j]/H.length*100}%;background:${ACOL[c.id].m}"></i>`:'').join('')}</div>`).join('')}</div><p class="muted" style="font-size:14px;margin:6px 0 0">Promedio diario: <strong>${Math.round(dmean*100)}%</strong> · cada color es un área</p></section>
    <section><p class="kicker" style="margin:0 0 8px">Por área</p><div class="hside">${rows.map(r=>`<button data-act="hgo" data-area="${r.c.id}" style="--a:${ACOL[r.c.id].m};--al:${ACOL[r.c.id].l};--ad:${ACOL[r.c.id].d}"><span class="nm"><b>${pad(r.i+1)}</b> ${esc(r.c.n)}</span><span class="bar"><i style="width:${Math.max(1,r.p*100)}%"></i></span><span class="v">${Math.round(r.p*100)}%<em class="${r.delta>0?'up':r.delta<0?'dn':''}">${r.delta>0?'▲ '+r.delta:r.delta<0?'▼ '+(-r.delta):'='}</em></span></button>`).join('')}</div></section>
   </div>
+  ${focusBlock(today().slice(0,7),'Foco por aspecto · este mes')}
   <div class="hindex">${H.map((c,i)=>`<section style="--a:${ACOL[c.id].m};--ad:${ACOL[c.id].d}"><button class="hh" data-act="hgo" data-area="${c.id}"><b>${pad(i+1)}</b> ${esc(c.n)}<span>${esc(areaInfo(c.id).st)}</span></button><div>${c.items.map(([k,n])=>`<button data-act="hgo" data-area="${c.id}" data-sub="${esc(k)}">${esc(n)}</button>`).join('')}</div></section>`).join('')}</div>`;
 }
 function fieldTargets(L,t,still){const out=[];
@@ -848,8 +869,8 @@ function convBody(series){const F=S.cf||{};const all=items('conv');
   ${list.length?`<div class="scroll"><table class="ctable"><thead><tr><th>Cierre</th><th>Convocatoria</th><th>Tipo</th><th>Costo</th><th>Premio</th><th>Proyecto</th><th>Estado</th><th></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`:'<div class="empty">No hay convocatorias con estos filtros.</div>'}
   ${D?'':`<details><summary>Agregar una convocatoria a mano</summary>${form(null)}</details>`}`}
 function hourPicker(g,P,date){const dd=date?` data-date="${date}"`:'';const H=(P[g]&&!Array.isArray(P[g]))?P[g]:{};const min=Math.round(blockLen(g)/60);const used=ACTS2.reduce((t,a)=>t+(Number(H[a[0]])||0),0);
-  return `<div class="pg"><p><b>${g==='m'?'Mañana libre':'Tarde libre'}</b> · llevas <b style="color:var(--ink)">${used} h</b> · ${used>=min?'✓ cumple el mínimo de '+min+' h':'mínimo '+min+' h'}</p><div class="hpick">${ACTS2.map(a=>{const v=Number(H[a[0]])||0;const C=ACOL[a[3]];
-    return `<div class="hrow${v?' on':''}" style="--c:${C.m};--cd:${C.d}"><span class="hn"><i></i>${esc(a[1])}</span><span class="hb"><button data-act="hplan"${dd} data-g="${g}" data-k="${a[0]}" data-d="-1" aria-label="Quitar una hora a ${esc(a[1])}"${v?'':' disabled'}>−</button><b>${v?v+' h':'—'}</b><button data-act="hplan"${dd} data-g="${g}" data-k="${a[0]}" data-d="1" aria-label="Sumar una hora a ${esc(a[1])}">+</button></span></div>`}).join('')}</div></div>`}
+  return `<div class="pg"><p><b>${g==='m'?'Mañana libre':'Tarde libre'}</b> · llevas <b style="color:var(--ink)">${used} h</b> · ${used>=min?'✓ cumple el mínimo de '+min+' h':'mínimo '+min+' h'}</p><div class="hpick">${CATS.filter(c=>c.k!=='bien').map(cat=>`<div class="hcat" style="--k:${cat.c}"><span class="hcn">${cat.n}</span>${ACTS2.filter(a=>cat.h.includes(a[2])).map(a=>{const v=Number(H[a[0]])||0;const C=ACOL[a[3]];
+    return `<div class="hrow${v?' on':''}" style="--c:${C.m};--cd:${C.d}"><span class="hn"><i></i>${esc(a[1])}</span><span class="hb"><button data-act="hplan"${dd} data-g="${g}" data-k="${a[0]}" data-d="-1" aria-label="Quitar una hora a ${esc(a[1])}"${v?'':' disabled'}>−</button><b>${v?v+' h':'—'}</b><button data-act="hplan"${dd} data-g="${g}" data-k="${a[0]}" data-d="1" aria-label="Sumar una hora a ${esc(a[1])}">+</button></span></div>`}).join('')}</div>`).join('')}</div></div>`}
 /* Hoy: montaña del día con curvas de nivel */
 function dayMountain(ST,day){const small=innerWidth<640;const W=900,H=430,base=392,top=58,cx=470,wl=360,wr=330;const hy=h=>base-(base-top)*h;
   const xl=h=>cx-wl*Math.pow(1-h,0.78)*(1+0.09*Math.sin(h*7.5)+0.04*Math.sin(h*19)),xr=h=>cx+wr*Math.pow(1-h,0.72)*(1+0.08*Math.sin(h*6+1.2)+0.035*Math.sin(h*17+2));
@@ -909,7 +930,7 @@ const SEMANA_BASE={1:{m:{escb:2,jardin:1},t:{arq:3}},2:{m:{escb:2,jardin:1},t:{f
 const SEMANA_DESDE='2026-12-15';
 const semana=()=>(S.conf&&S.conf.semana)||SEMANA_BASE;
 function planDe(date){const d=dayOf(date);if(d.plan)return d.plan;if(date<SEMANA_DESDE)return {};const w=semana()[parse(date).getDay()]||{m:{},t:{}};return JSON.parse(JSON.stringify(w))}
-const ORDEN_PROY=['trab','jardin','foto','escb','arq'];
+const ORDEN_PROY=['trab','jardin','arq','foto','escb','lect'];
 const NOTAS_PROY=date=>({
   escb:date<'2027-03-03'?'La llamarada, primer borrador: 800 palabras por día, a la misma hora. El domingo es la revisión.':date<'2027-03-24'?'Reposo del manuscrito (3 al 23 de marzo): usa estas horas para leer, no abras el borrador.':date<'2027-05-05'?'Corrección de estructura: reordenar, cortar y escribir lo que falte.':date<'2027-06-02'?'Corrección de prosa: frase por frase, en voz alta.':'Lectores y pulido: corrige lo que se repita en los comentarios.',
   trab:date<'2027-03-01'?'Hasta febrero: cursos de MGA (DNP) y SECOP II, matrícula CPNAA, RUT, SIGEP II y registro en Talento No Palanca y el banco del DNP.':'Desde marzo: tu lista de 15 firmas y entidades, aplicar a cargos de apoyo a estructuración y preparar el CAPM.',
@@ -922,7 +943,9 @@ function vSemana(t){const W=semana();const dias=[1,2,3,4,5,6,0];const N=['Lun','
   return `<section class="wk">${sec(4,'Tu semana')}<p class="muted" style="margin:-4px 0 14px;font-size:15px">Así rotan tus proyectos en las mañanas y tardes libres. Cada día se llena solo con este plan; si un día quieres cambiarlo, usa los contadores de ese día o «Prepara mañana».</p>
    <div class="scroll"><div class="wgrid"><div></div>${dias.map((d,i)=>`<div class="wh${d===hoyD?' now':''}">${N[i]}</div>`).join('')}
     <div class="wl">Mañana</div>${dias.map(d=>cell(d,'m')).join('')}<div class="wl">Tarde</div>${dias.map(d=>cell(d,'t')).join('')}</div></div>
-   <div class="wtot">${ORDEN_PROY.map(k=>{const a=actOf(k);const C=ACOL[a[3]];return `<div class="wtr" style="--c:${C.m};--l:${C.l}"><span class="wn">${esc(a[1])}</span><span class="wb"><i style="width:${(tot[k]||0)/mx*100}%"></i></span><b>${tot[k]||0} h</b><p>${esc(NT[k]||'')}</p></div>`}).join('')}</div>
+   <div class="wtot">${(()=>{const fijo=Math.round(STEPS.filter(x=>['ej','med','esc','lit'].includes(x.k)).reduce((s_,x)=>s_+ideal(x),0)*7/60*10)/10;
+     return CATS.map(cat=>{const ks=ORDEN_PROY.filter(k=>cat.h.includes(actOf(k)[2]));const sum=cat.k==='bien'?fijo:ks.reduce((s_,k)=>s_+(tot[k]||0),0);
+      return `<div class="wcatg" style="--k:${cat.c}"><div class="wch"><b>${cat.n}</b><span>${String(sum).replace('.',',')} h a la semana</span></div>${cat.k==='bien'?`<p class="muted" style="font-size:13px;margin:4px 0 8px">Ejercicio, meditación, escritura de la mañana y lectura de literatura: tus franjas fijas de cada día.</p>`:ks.map(k=>{const a=actOf(k);const C=ACOL[a[3]];return `<div class="wtr" style="--c:${C.m};--l:${C.l}"><span class="wn">${esc(a[1])}</span><span class="wb"><i style="width:${(tot[k]||0)/mx*100}%"></i></span><b>${tot[k]||0} h</b><p>${esc(NT[k]||'')}</p></div>`}).join('')}</div>`}).join('')})()}</div>
    <div class="wcal"><span>Mañana libre desde</span><input type="time" data-act="whora" data-g="m" value="${esc((S.conf||{}).hm||'08:00')}"><span>Tarde libre desde</span><input type="time" data-act="whora" data-g="t" value="${esc((S.conf||{}).ht||'14:00')}"><button class="btn ghost small" data-act="icsweek">📅 Agregar mi semana al Calendario</button></div></section>`}
 function icsSemana(){const W=semana();const hmz=(S.conf||{}).hm||'08:00',htz=(S.conf||{}).ht||'14:00';const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const start=parse(today());while(start.getDay()!==1)start.setDate(start.getDate()+1);const ev=[];const BY=['SU','MO','TU','WE','TH','FR','SA'];
@@ -932,9 +955,29 @@ function icsSemana(){const W=semana();const hmz=(S.conf||{}).hm||'08:00',htz=(S.
       ev.push(['BEGIN:VEVENT','UID:semana-'+d+g+k+'@mi-bitacora','DTSTAMP:'+stamp,'DTSTART:'+f(s),'DTEND:'+f(e),'RRULE:FREQ=WEEKLY;BYDAY='+BY[d],'SUMMARY:'+a[1],'DESCRIPTION:'+(g==='m'?'Mañana libre':'Tarde libre')+' · Mi bitácora','END:VEVENT'].join('\r\n'));hh+=h})})});
   const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mi bitacora//ES','X-WR-CALNAME:Mi bitácora · Semana',...ev,'END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='mi-semana.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+/* Aspectos de la vida: bienestar, productividad y pasión */
+const CATS=[{k:'bien',n:'Bienestar',c:'#14958c',l:'#bfe5df',h:['ej','med','esc','lit']},{k:'prod',n:'Productividad',c:'#d08a12',l:'#f5dcab',h:['emp','jardin','arq']},{k:'pas',n:'Pasión',c:'#c42452',l:'#f3bfcd',h:['foto','escb','est']}];
+const catOfH=h=>CATS.find(c=>c.h.includes(h));
+const hOfMinKey=k=>{if(k.includes('_')){const a=ACTS2.find(x=>x[0]===k.split('_')[1]);return a?a[2]:null}return ({foto2:'foto'})[k]||k};
+function catStats(ym){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const t=today();const mp=monthPct(ym);
+  const out=CATS.map(c=>({...c,min:0,pct:Math.round(c.h.reduce((s,h)=>s+(mp[h]||0),0)/c.h.length)}));
+  for(let i=1;i<=n;i++){const d=ym+'-'+pad(i);if(d>t)break;const mins=dayOf(d).mins||{};for(const k in mins){const c=catOfH(hOfMinKey(k));if(c)out.find(o=>o.k===c.k).min+=Number(mins[k])||0}}
+  return out}
+function arcPath(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+function focusBlock(ym,titulo){const st=catStats(ym);const totMin=st.reduce((s,c)=>s+c.min,0)||1;const cx=150,cy=150;
+  let g='';st.forEach((c,i)=>{const r=58+i*30;g+=`<path d="${arcPath(cx,cy,r,-90,179.9)}" fill="none" stroke="${c.l}" stroke-width="20" stroke-linecap="butt" opacity=".55"/>`;
+    if(c.pct>0)g+=`<path d="${arcPath(cx,cy,r,-90,-90+Math.max(2,c.pct*2.7))}" fill="none" stroke="${c.c}" stroke-width="20" stroke-linecap="butt"/>`;
+    g+=`<text x="${cx-6}" y="${cy-r+5}" text-anchor="end" font-size="13" font-weight="800" fill="${c.c}">${c.pct}%</text>`});
+  [0,25,50,75,100].forEach(v=>{const a=(-90+v*2.7)*Math.PI/180;g+=`<line x1="${cx+40*Math.cos(a)}" y1="${cy+40*Math.sin(a)}" x2="${cx+138*Math.cos(a)}" y2="${cy+138*Math.sin(a)}" stroke="var(--ink)" stroke-opacity=".18" stroke-dasharray="2 3"/><text x="${cx+146*Math.cos(a)}" y="${cy+146*Math.sin(a)+4}" text-anchor="middle" font-size="11" fill="var(--soft)">${v}</text>`});
+  const nm=k=>{const h=HABITS.find(x=>x.k===k);return h?h.n:k};
+  return `<section class="focus"><p class="kicker" style="margin:0 0 6px">${esc(titulo||'Foco por aspecto')}</p>
+   <div class="fgrid"><svg viewBox="-22 -8 330 316" role="img" aria-label="Cumplimiento por aspecto de tu vida">${g}</svg>
+   <div class="flist">${st.map(c=>`<div class="fcat" style="--k:${c.c};--kl:${c.l}"><div class="fh"><b>${esc(c.n)}</b><span>${c.pct}% cumplido · ${hm(c.min)} · ${Math.round(c.min/totMin*100)}% de tu tiempo</span></div>
+     <div class="fbar"><i style="width:${Math.round(c.min/totMin*100)}%"></i></div><div class="fitems">${c.h.map(k=>`<span>${esc(nm(k))}</span>`).join('')}</div></div>`).join('')}</div></div>
+   <p class="muted" style="font-size:13px;margin:8px 0 0">El arco es cuánto cumpliste los hábitos de cada aspecto este mes; la barra, qué parte de tu tiempo registrado se fue a cada uno.</p></section>`}
 /* Hoy en escritorio: cada franja con su panel al lado, a la misma altura */
 function hoyBands(ST,day,P,sal,chip,panelFor){const W=900,mx=24,fs=19;const t=today();
-  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:[['mf','Mañana · fija',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · fija',1]];
+  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]];
   const bands=GL.map(([g,l,fx])=>({g,l,fx,steps:ST.map((s,i)=>({s,i})).filter(o=>o.s.grp===g)})).filter(b=>b.steps.length);
   const cur=ST.findIndex(s=>!s.pick&&stepPct(s,day)<100);let inX=null,inCol=null,html='';
   bands.forEach((b,bi)=>{const n=b.steps.length;const rOf=s=>s.fixed?Math.min(54,(W-2*mx)/n*0.3):Math.min(112,46+Math.sqrt(s.id||0)*3.9);
@@ -977,7 +1020,7 @@ function vHoy(){
   const t=today(),day=dayOf(t);const ST=stepsFor(t);const P=planDe(t);const sal=Array.isArray(P.m)&&P.m.includes('salida');
   const bm=blockLen('m'),bt=blockLen('t');const small=innerWidth<640;const W=small?600:900,m=small?16:24,mx=small?78:24;
   // filas: franjas fijas y libres, en zigzag
-  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:[['mf','Mañana · fija',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · fija',1]];
+  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]];
   const per=small?3:6;const rows=[];GL.forEach(([g,l,fx])=>{const L=ST.map((s,i)=>({s,i})).filter(o=>o.s.grp===g);for(let q=0;q<L.length;q+=per)rows.push({g,l:q?'':l,fx,steps:L.slice(q,q+per)})});
   const rOf=s=>s.fixed?Math.min(small?52:54,(W-2*m)/(rows.find(r=>r.steps.some(o=>o.s===s)).steps.length)*0.3):Math.min(small?96:112,(small?40:46)+Math.sqrt(s.id||0)*(small?3.4:3.9));
   let y=0;const pts=[];const heads=[];
@@ -1033,13 +1076,16 @@ function radarSvg(cur,prev){const A=ACOL.habitos,W=640,C=W/2,R=220,N=HABITS.leng
   let g=`<radialGradient id="rh"><stop offset="0" stop-color="${A.d}" stop-opacity=".85"/><stop offset=".6" stop-color="${A.m}" stop-opacity=".55"/><stop offset="1" stop-color="${A.l}" stop-opacity=".35"/></radialGradient>`;
   for(let q=1;q<=20;q++){const rr=R*q/20,major=q%5===0;g+=`<circle cx="${C}" cy="${C}" r="${rr}" fill="none" stroke="${major?A.d:A.m}" stroke-opacity="${major?0.45:0.16}" stroke-width="${major?1.1:0.7}"/>`}
   [25,50,75,100].forEach(v=>{g+=`<text x="${C+6}" y="${C+R*v/100-5}" font-size="13" fill="${A.d}" opacity=".7">${v}%</text>`});
+  const stp=360/N;CATS.forEach(cat=>{const ix=HABITS.map((h,i)=>cat.h.includes(h.k)?i:-1).filter(i=>i>=0);if(!ix.length)return;const a0=-90+(ix[0]-0.5)*stp+1.5,a1=-90+(ix[ix.length-1]+0.5)*stp-1.5;
+    const w0=a0*Math.PI/180,w1=a1*Math.PI/180;g+=`<path d="M ${C} ${C} L ${C+R*Math.cos(w0)} ${C+R*Math.sin(w0)} A ${R} ${R} 0 ${a1-a0>180?1:0} 1 ${C+R*Math.cos(w1)} ${C+R*Math.sin(w1)} Z" fill="${cat.c}" fill-opacity=".06"/>`;
+    g+=`<path d="${arcPath(C,C,R+12,a0,a1)}" fill="none" stroke="${cat.c}" stroke-width="9"/>`});
   HABITS.forEach((h,i)=>{const [x,y]=pt(i,100);g+=`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-opacity=".12"/>`});
   const PP=HABITS.map((h,i)=>pt(i,prev[h.k])),PC=HABITS.map((h,i)=>pt(i,cur[h.k])),PM=HABITS.map((h,i)=>pt(i,habMeta(h.k)));
   g+=`<path d="${smoothClosed(PP)}" fill="${A.l}" fill-opacity=".35" stroke="${A.l}" stroke-width="1.5"/>`;
   g+=`<path d="${smoothClosed(PC)}" fill="url(#rh)" stroke="${A.d}" stroke-width="2.2"/>`;
   g+=`<path d="${smoothClosed(PM)}" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="6 6"/>`;
   HABITS.forEach((h,i)=>{const [x,y]=PC[i];const ok=cur[h.k]>=habMeta(h.k)&&cur[h.k]>0;g+=`<circle cx="${x}" cy="${y}" r="5.5" fill="${ok?A.d:'var(--bg)'}" stroke="${A.d}" stroke-width="2"/>`;
-    const a=ang(i),lx=C+Math.cos(a)*(R+30),ly=C+Math.sin(a)*(R+30),anc=Math.abs(Math.cos(a))<0.2?'middle':Math.cos(a)>0?'start':'end';
+    const a=ang(i),lx=C+Math.cos(a)*(R+40),ly=C+Math.sin(a)*(R+40),anc=Math.abs(Math.cos(a))<0.2?'middle':Math.cos(a)>0?'start':'end';
     g+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="18" font-weight="700" fill="var(--ink)">${esc(h.n)}</text><text x="${lx}" y="${ly+21}" text-anchor="${anc}" font-size="16" font-weight="700" fill="${A.d}">${cur[h.k]}%<tspan fill="var(--soft)" font-weight="500"> · meta ${habMeta(h.k)}%</tspan></text>`});
   return `<svg viewBox="-175 -30 ${W+350} ${W+70}" role="img" aria-label="Radar de hábitos: este mes, mes anterior y metas">${g}</svg>`}
 function vHabitos(){
@@ -1054,7 +1100,9 @@ function vHabitos(){
   <p><i style="background:radial-gradient(circle,${ACOL.habitos.d},${ACOL.habitos.l})"></i><b>Este mes</b> · ${hit} de ${HABITS.length} hábitos en su meta</p>
   <p><i style="background:${ACOL.habitos.l};opacity:.6"></i><b>Mes anterior</b></p>
   <p><i style="border-top:1.5px dashed var(--ink);height:0;margin-top:8px"></i><b>Tu meta</b> para cada hábito</p>
+  ${CATS.map(c=>`<p><i style="background:${c.c};height:8px"></i><b style="color:${c.c}">${c.n}</b> · arco de afuera</p>`).join('')}
   <p class="muted" style="font-size:13px">Un punto lleno es un hábito que ya alcanzó su meta. Las metas se ajustan abajo, en «Metas de cada hábito».</p></div></div>
+  ${focusBlock(S.month)}
   <div class="slabs">${ranked.map(([h,p])=>{const isB=hasBest&&h===best[0];return `<div class="srow${isB?' best':''}"><span>${esc(h.n)}</span><div><div class="slab${isB?' red':''}${p?'':' zero'}" style="width:${Math.max(4,p)}%;margin-left:${isB?'6%':'0'}">${isB?`<span class="fig" style="color:var(--ink)">${FIG(34)}</span>`:''}${p}%</div></div></div>`}).join('')}</div>
   <details><summary>${pad(1)} · Constancia día a día</summary><div class="cols">${ds.map(x=>{const c=HABITS.filter(h=>dayOf(x)[h.k]).length;return `<div title="${Number(x.slice(8))}: ${c} hábitos"><i class="${x===t?'today':c?'':'zero'}" style="height:${Math.max(3,c/HABITS.length*100)}%${x>t?';opacity:.25':''}"></i><span>${Number(x.slice(8))}</span></div>`}).join('')}</div></details>
   <details><summary>${pad(2)} · Calendario para marcar</summary><div class="scroll" style="margin-top:10px"><div class="hgrid" style="--n:${n}"><div></div>${ds.map(x=>`<div class="dn${x===t?' today':''}">${Number(x.slice(8))}</div>`).join('')}<div class="dn">%</div>
