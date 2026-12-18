@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-18-4">
+<meta name="app-version" content="2026-12-18-5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -581,6 +581,96 @@ summary::after{font-family:var(--mono);font-weight:300;font-size:22px;color:var(
 .tnote{border-left-width:2px}.hlist .pg{margin:14px 0 8px}.hlist .pg>p{font-size:14px;color:var(--soft)}
 .nv-week div{border-left-width:2px;padding:8px 10px}
 @media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;overflow:visible;gap:0}nav a{padding:0 2px;font-size:10.5px;letter-spacing:.08em;min-height:34px;gap:5px}}
+/* ===== v4 · diagramación suiza: número enorme, título negro, dato gris; círculos negro = hecho, gris = pendiente, naranja = hoy ===== */
+:root{--bg:light-dark(#e6e3dc,#141414);--ink:light-dark(#161616,#ecebe7);--soft:light-dark(#86827a,#9a978f);--line:light-dark(#cbc6bc,#303030);--dot:light-dark(#d1ccc2,#2b2b2b);
+ --hot:#ff5a1f;--red:#ff5a1f;--red2:#d8461a;--red3:#ff5a1f;--redtop:#ff8a5c}
+:root[data-area]{--red:#ff5a1f;--red2:#d8461a;--red3:#ff5a1f}
+body{font-size:16px;line-height:1.5}
+.wrap{max-width:980px}
+header{border-bottom:0;padding:16px 0 10px}
+.brand b{font-size:15px;font-weight:800;letter-spacing:-.01em;text-transform:none}.brand span{font-family:inherit;font-size:12px;letter-spacing:0;color:var(--soft)}
+nav{gap:4px}
+nav a{font-family:inherit;font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none;min-height:34px;padding:0 12px;border-radius:999px;gap:7px;color:var(--soft)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg);box-shadow:none}
+h2{font-weight:800;letter-spacing:-.03em}
+.kicker{font-family:inherit;font-size:12.5px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--soft)}
+h3{font-family:inherit;font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;text-transform:none;border-top:0;padding-top:0;margin:64px 0 18px}
+h3 .n{display:none}
+label{font-family:inherit;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
+.btn,.btn.red{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.chips button,.pill,.hkey,.etapa,.inkc span,.inkl,.trio span,.hrow2 .mt,.hband .hh2,.pft,.inkleg a{font-family:inherit!important;letter-spacing:.01em!important}
+.chips button{text-transform:none;font-size:13.5px}
+.pill{text-transform:none;font-size:12px}
+.hkey{text-transform:none;font-size:13px;margin-top:14px}
+.hband .hh2{text-transform:none;font-size:14px;border-bottom-color:var(--line)}.hband .hh2 b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.hrow2 .mt{font-size:13px}.hrow2 .nm{font-size:18px}.hrow2 .pc{font-size:20px;font-weight:500}
+.hrow2 .bar2{height:6px}
+/* cabecera */
+.poster{display:block;margin:22px 0 8px;padding:0 0 26px;border-bottom:1px solid var(--line)}
+.ph{max-width:none}
+.pbig{font-weight:800;font-size:clamp(108px,19vw,196px);line-height:.78;letter-spacing:-.065em;margin:6px 0 22px -.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbig small{font-size:.34em;font-weight:700;letter-spacing:-.02em;margin-left:.06em;vertical-align:.04em}
+.pbig.hot{color:var(--hot)}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.prow b{font-size:clamp(26px,4vw,40px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.prow b small{font-size:.6em}
+.prow b.pr{color:var(--soft);text-align:right}.prow b.pr.hot{color:var(--hot)}
+.prow.sub{margin-top:6px}.prow.sub span{font-size:clamp(20px,3vw,30px);color:var(--soft);line-height:1.1;letter-spacing:-.01em}.prow.sub span:last-child{text-align:right}
+.pchart{margin:34px auto 0}
+.pft{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:20px;font-size:14px;text-transform:none;color:var(--soft)}.pft strong{color:var(--ink);font-weight:600}.pft em{color:var(--hot);font-style:normal}
+.pside,.pt,.pc{display:none}
+.note{font-size:15px;color:var(--soft);max-width:60ch;margin:18px 0 0}.note strong{color:var(--ink)}.note .hot,.hot{color:var(--hot)}
+/* tinta */
+.inkc b{font-weight:800;letter-spacing:-.06em}
+.inkl{font-size:12.5px;text-transform:none}.inkl b{font-weight:500}
+/* lista de cifras */
+.stats{border-top:1px solid var(--line)}
+.stat{display:grid;grid-template-columns:minmax(118px,180px) minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.stat b{font-size:clamp(46px,7vw,68px);font-weight:400;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}.stat b small{font-size:.45em;letter-spacing:0}
+.stat span{font-size:17px;font-weight:500;line-height:1.3}.stat span small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:2px}
+.stat i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.stat:hover span{color:var(--hot)}
+/* calendario de puntos */
+.dcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.4vw,12px);max-width:560px}
+.dcal .wd{font-size:12px;color:var(--soft);text-align:center}
+.dcal i{display:block;aspect-ratio:1;border-radius:50%;background:var(--dot)}
+.dcal i.ok{background:var(--ink)}.dcal i.part{background:color-mix(in srgb,var(--ink) 42%,var(--dot))}.dcal i.off{background:transparent;box-shadow:inset 0 0 0 1.2px var(--line)}
+.dcal i.today{background:var(--hot)}.dcal i.empty{visibility:hidden}
+.dleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:13px;color:var(--soft)}
+.dleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--dot)}
+.dleg i.ok{background:var(--ink)}.dleg i.part{background:color-mix(in srgb,var(--ink) 42%,var(--dot))}.dleg i.today,.dleg i.cur{background:var(--hot)}.dleg i.off{background:transparent;box-shadow:inset 0 0 0 1.2px var(--soft)}.dleg i.late{background:transparent;box-shadow:inset 0 0 0 2px var(--hot)}
+/* semana en anillos */
+.wrings{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:26px 0 0;max-width:640px}
+.wr{display:grid;justify-items:center;position:relative;text-align:center}
+.wr svg{width:100%;max-width:70px;display:block}
+.wr span{position:absolute;top:20%;left:0;right:0;font-size:10.5px;color:var(--soft);text-transform:uppercase}
+.wr b{position:absolute;top:38%;left:0;right:0;font-size:clamp(15px,2.6vw,20px);font-weight:600;line-height:1}
+.wr em{font-style:normal;font-size:12px;color:var(--soft);margin-top:4px}
+.wr.td span,.wr.td b{color:var(--hot)}.wr.fut{opacity:.55}
+@media(min-width:700px){.wr span{top:21%}.wr b{top:39%}}
+/* racha */
+.streak{margin:56px 0 0}
+.sbig{font-size:clamp(96px,16vw,160px);font-weight:400;letter-spacing:-.06em;line-height:.85;margin:10px 0 26px}.sbig span{font-size:.36em;font-weight:700;letter-spacing:-.03em;margin-left:.15em}
+.swk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:520px}
+.swk div{display:grid;justify-items:center;gap:8px}
+.swk i{width:100%;max-width:56px;aspect-ratio:1;border-radius:50%;background:var(--dot);display:grid;place-items:center}
+.swk i svg{width:46%}.swk i.ok{background:var(--ink)}.swk i.now{background:transparent;box-shadow:inset 0 0 0 2px var(--hot)}.swk i.off{background:transparent;box-shadow:inset 0 0 0 1.2px var(--soft)}.swk i.fut{opacity:.6}
+.swk span{font-size:12.5px;color:var(--soft)}.swk span.td{color:var(--ink);font-weight:700}
+.slead{font-size:clamp(19px,2.6vw,26px);line-height:1.2;letter-spacing:-.01em;max-width:24ch;margin:28px 0 0}
+/* matriz de entregables */
+.dmat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1.4vw,12px);max-width:640px}
+.dmat i{display:block;aspect-ratio:1;border-radius:50%;background:var(--dot)}
+.dmat i.ok{background:var(--ink)}.dmat i.cur{background:var(--hot)}.dmat i.late{background:transparent;box-shadow:inset 0 0 0 2px var(--hot)}
+.pchart.gantt{margin:0;min-width:0}
+.spr.cur{background:transparent}.spr{border-left-color:var(--line)}.spr.cur{border-left-color:var(--hot)}
+/* tarjetas y bloques */
+.tile .sq{display:none}.tile b{font-family:inherit;font-size:13px;font-weight:600;color:var(--soft)}.tile .nm{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.alert{border-left-color:var(--hot)}
+.etapa{font-family:inherit;text-transform:none;font-size:13.5px;letter-spacing:0}
+.revw textarea{min-height:90px}
+@media(max-width:600px){nav a{padding:0 6px;font-size:12px;min-height:32px}.stat{grid-template-columns:104px minmax(0,1fr);gap:14px}.dmat{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.svmono{font-family:"Inter Tight",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -603,8 +693,8 @@ summary::after{font-family:var(--mono);font-weight:300;font-size:22px;color:var(
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-18-4"></script>
-<script src="store.js?v=2026-12-18-4"></script>
+<script src="config.js?v=2026-12-18-5"></script>
+<script src="store.js?v=2026-12-18-5"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -1187,9 +1277,10 @@ function vTrabajo(){const t=today();const C=portChk();const req=SPRINTS.filter(s
     <td>${x.next?`${esc(fmt(x.next))}${seg?' <span class="pill hot">Seguir</span>':''}`:'—'}</td><td><select data-act="ifield" data-f="status" data-id="${esc(x.id)}" aria-label="Estado">${opts(APL_ST,x.status||'Por aplicar')}</select></td>
     <td class="acts">${safeUrl(x.url)?`<a class="ext" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">Abrir</a>`:''}${delBtn(x.id)}</td></tr>${x.notes?`<tr class="nt"><td colspan="6">${esc(x.notes)}</td></tr>`:''}`};
   const pc=Math.round(done/Math.max(1,tot)*100),nA=Math.max(0,dDiff(APLICAR,t));
-  return `${poster({l:pc+'<small style="display:inline;font-size:.4em;letter-spacing:0;margin-left:3px">%</small>',lk:`del portafolio · ${done} de ${tot} entregables`,t:'Portafolio y empleo',r:String(nA),rk:'días para aplicar · 1 de marzo',rh:nA<=14,
-    chart:ganttSvg(t),cw:1000,fl:spNow?`${spNow.cur?'Ahora':'Próximo'}: <strong>${esc(spNow.s.n)}</strong>${spNow.cur&&spNow.semT>1?` · semana ${spNow.sem} de ${spNow.semT}`:''}`:'',fr:`<strong>${env}</strong> ${env===1?'enviada':'enviadas'} · <strong>${ent}</strong> ${ent===1?'entrevista':'entrevistas'}`})}
-  ${sec(1,'Sprints del portafolio')}<p class="muted" style="font-size:14px;margin:-4px 0 12px">El sprint de hoy se resalta. Si uno pasa su fecha final con entregables sin marcar se pone en rojo; no se mueve solo: tú decides si lo corres.</p>
+  return `${poster({l:pc+PCT,lk:`${done} de ${tot} entregables`,t:'Portafolio',r:String(nA),rk:'días para aplicar · 1 de marzo',rh:nA<=14,
+    chart:dotsPort(t),cw:720,fl:spNow?`${spNow.cur?'Ahora':'Próximo'}: <strong>${esc(spNow.s.n)}</strong>${spNow.cur&&spNow.semT>1?` · semana ${spNow.sem} de ${spNow.semT}`:''}`:'',fr:`<strong>${env}</strong> ${env===1?'enviada':'enviadas'} · <strong>${ent}</strong> ${ent===1?'entrevista':'entrevistas'}`})}
+  ${sec(1,'Línea de tiempo')}<div class="pchart gantt">${ganttSvg(t)}</div>
+  ${sec(2,'Sprints del portafolio')}<p class="muted" style="font-size:14px;margin:-4px 0 12px">El sprint de hoy se resalta. Si uno pasa su fecha final con entregables sin marcar se pone en rojo; no se mueve solo: tú decides si lo corres.</p>
   <div class="sprints">${SPRINTS.map(card).join('')}</div>
   ${sec(2,'Aplicaciones a empleo')}
   ${L.length?`<div class="scroll"><table class="ctable"><thead><tr><th>Empresa o entidad</th><th>Contacto</th><th>Envío</th><th>Próximo seguimiento</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:'<div class="empty">Aún no hay aplicaciones. Desde el 1 de marzo, aquí llevas cada una.</div>'}
@@ -1305,10 +1396,10 @@ function vHoy(){
   const tasks=items('tarea').filter(x=>!x.done&&(!x.date||x.date<=t)).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
   const nx=ST.find(x=>!x.pick&&stepPct(x,day)<100);const pk=ST.some(x=>x.pick);
   const dd=parse(t),hrs=Object.values(day.mins||{}).reduce((a,v)=>a+(Number(v)||0),0)/60,spx=sprintDe(t),nA=Math.max(0,dDiff(APLICAR,t));
-  return `${poster({l:pad(dd.getDate()),lk:esc(cap(DIAS[dd.getDay()]))+' · '+esc(MESES[dd.getMonth()]),t:'Hoy',r:hFmt(hrs).replace(' h','<small style="display:inline;font-size:.4em;letter-spacing:0;margin:0 0 0 4px">h</small>'),rk:'registradas hoy',
+  return `${poster({l:dayProgress(t)+PCT,lh:true,lk:dd.getDate()+' de '+esc(MESES[dd.getMonth()])+' de '+dd.getFullYear(),t:esc(DIAS[dd.getDay()]),r:hFmt(hrs).replace(' h','<small style="display:inline;font-size:.4em;letter-spacing:0;margin:0 0 0 4px">h</small>'),rk:'registradas hoy',
     chart:dialSvg(ST,day,t),cw:600,sl:'Fijo · libre · libre · fijo',sr:'Reloj de 24 horas',
     fl:dayProgress(t)>=100?'<strong>Llegaste a la cima del día.</strong>':nx?`Siguiente: <strong>${esc(nx.n)}</strong>${pk?' · <em>aún hay horas por elegir</em>':''}`:'',
-    fr:spx?`${spx.cur?'Sprint':'Próximo'}: <strong>${esc(spx.s.n)}</strong> · <em>${nA} días</em> para aplicar`:''})}
+    fr:spx?`${spx.cur?'Sprint':'Próximo'}: <strong>${esc(spx.s.n)}</strong> · <em>${nA} días</em> para aplicar`:''})}${weekRings(t)}
   ${hoyList(ST,day,P,panelFor)}
   ${hoyLists(t,day)}
   ${vSemana(t)}
@@ -1354,9 +1445,10 @@ function vHabitos(){
   const ranked=HABITS.map(h=>[h,mp[h.k],streak(h.k)]);const best=[...ranked].sort((a,b)=>b[1]-a[1]||b[2]-a[2])[0];const hasBest=best[1]>0;
   const pv=monthPct(shiftM(S.month,-1));const hit=HABITS.filter(h=>mp[h.k]>=habMeta(h.k)&&mp[h.k]>0).length;
   const pvA=Math.round(HABITS.reduce((s,h)=>s+pv[h.k],0)/HABITS.length);
-  return `${mnav('mnav',S.month)}${poster({l:pad(m),lk:esc(MESES[m-1])+' '+y,t:'Hábitos',r:hit+'/'+HABITS.length,rk:'hábitos en su meta',chart:orbitSvg(mp),cw:640,
+  return `${mnav('mnav',S.month)}${poster({l:avg+PCT,lk:esc(cap(MESES[m-1]))+' '+y,t:'Hábitos',r:hit+'/'+HABITS.length,rk:'en su meta',chart:orbitSvg(mp),cw:620,
     sl:'Bienestar · Productividad · Pasión',sr:'Cada órbita: % de días cumplidos',fl:`Mes anterior <strong>${pvA}%</strong>${avg-pvA?` · <em>${avg>pvA?'▲':'▼'} ${Math.abs(avg-pvA)}</em>`:''}`,fr:hasBest?`Más firme: <strong>${esc(best[0].n)}</strong> · racha de ${best[2]} ${best[2]===1?'día':'días'}`:''})}
   <div class="hkey">${CATS.map(c=>`<span><i style="background:${c.c}"></i>${esc(c.n)}</span>`).join('')}<span><i style="width:2px;height:12px;border-radius:0;background:var(--ink)"></i>Meta</span><span><i style="background:none;border:1px solid var(--ink)"></i>Meta alcanzada</span></div>
+  ${streakBlock()}
   ${sec(1,'Marcar el mes')}<div class="scroll"><div class="hgrid" style="--n:${n}"><div></div>${ds.map(x=>`<div class="dn${x===t?' today':''}">${Number(x.slice(8))}</div>`).join('')}<div class="dn">%</div>
   ${HABITS.map(h=>`<div class="lab">${esc(h.n)}</div>${ds.map(x=>{const v=hv(dayOf(x),h.k);return `<button class="cell ${v||''}${x>t?' fut':''}${enPausa(x)?' pz':''}" data-act="tog" data-date="${x}" data-k="${h.k}" aria-label="${esc(h.n)}, ${Number(x.slice(8))}: ${v==='full'?'completo':v==='min'?'mínimo':'sin marcar'}"></button>`}).join('')}<div class="pct">${mp[h.k]}%</div>`).join('')}</div></div>
   <div class="legend"><span><i style="background:var(--blue);border-radius:50%;width:10px"></i>Completo</span><span><i style="background:linear-gradient(135deg,var(--blue) 50%,var(--line) 50%);border-radius:50%;width:10px"></i>Versión mínima</span><span>Toca un círculo para marcar</span></div>
@@ -1620,7 +1712,7 @@ function vFin(){
   if(!S.fview){
     const info=areaInfo('meta');
     const [fy,fm]=ym.split('-').map(Number);const usado=ingreso?Math.round((fijos+ahorro+arte+gp)/ingreso*100):0;
-    return `${mnav('fnav',ym)}${poster({l:pad(fm),lk:esc(MESES[fm-1])+' '+fy,t:'Finanzas',r:ingreso?usado+'<small style="display:inline;font-size:.4em;letter-spacing:0;margin-left:3px">%</small>':esc(short(gp+gf)),rk:ingreso?'del ingreso asignado o gastado':'gastados este mes',rh:usado>100,
+    return `${mnav('fnav',ym)}${poster({l:pad(fm),lk:esc(MESES[fm-1])+' '+fy,t:'Finanzas',r:ingreso?usado+PCT:esc(short(gp+gf)),rk:ingreso?'del ingreso asignado o gastado':'gastados este mes',rh:usado>100,
       chart:finSvg(split,ingreso,disp-gp),cw:ingreso?640:340,fl:ingreso?`Ingreso <strong>${esc(short(ingreso))}</strong>`:'',fr:`Gastos <strong>${esc(short(gp))}</strong>${gf?` · fotografía <strong>${esc(short(gf))}</strong>`:''}`})}
     ${ingreso?`<div class="legend" style="justify-content:center">${split.map(([n,v,col])=>`<span><i style="background:${col};border-radius:50%;width:10px"></i>${esc(n)} ${esc(short(v))}</span>`).join('')}</div>`:''}
     <div class="tiles">
@@ -1677,7 +1769,7 @@ function vNovela(){
     cum+=wt;cg+=wg;const w0=new Date(NV_START);w0.setDate(w0.getDate()+w*7);const w6=new Date(w0);w6.setDate(w6.getDate()+6);
     rows.push(`<div class="nv-wk${w===cw?' cur':''}"><div><b>Semana ${w+1}</b> <small>${fmt(iso(w0))} – ${fmt(iso(w6))}</small></div><div class="nv-days">${cells}</div><div class="nv-wt"><b>${wt.toLocaleString('es-CO')}</b> / ${wg.toLocaleString('es-CO')}<div class="meter" style="height:6px;margin:4px 0"><i style="width:${Math.min(100,wt/Math.max(1,wg)*100)}%"></i></div><small class="muted">Total ${cum.toLocaleString('es-CO')}</small></div></div>`)}
   const wd=td.getDay();
-  return `${poster({l:Math.round(tot/NV_TOTAL*100)+'<small style="display:inline;font-size:.4em;letter-spacing:0;margin-left:3px">%</small>',lk:`${tot.toLocaleString('es-CO')} de 60.000 palabras`,t:'La llamarada',r:String(st),rk:st===1?'día de racha':'días de racha',
+  return `${poster({l:Math.round(tot/NV_TOTAL*100)+PCT,lk:`${tot.toLocaleString('es-CO')} de 60.000 palabras`,t:'La llamarada',r:String(st),rk:st===1?'día de racha':'días de racha',
     chart:burnSvg(t,fin300,finReal),cw:1000,sl:'Primer borrador',sr:'Palabras acumuladas',fl:`Tu ritmo real: <strong>${ritmo?ritmo.toLocaleString('es-CO'):'—'}</strong> palabras por día`,fr:`Línea punteada: el plan de 300 por día`})}
   <p class="muted" style="max-width:66ch;font-size:14px">300 palabras o 15 minutos al día, de lunes a viernes. Lo que pase de eso es bonus. El viaje (25 de diciembre al 10 de enero) no cuenta. <a href="https://claude.ai/artifact/KDCYefVCzwhffsobKe73aa" target="_blank" rel="noopener">Portada de la novela</a> · <a href="https://claude.ai/artifact/AkHpH56HRZFFXYc9Z4G13b" target="_blank" rel="noopener">Documento</a></p>
   <div class="alert" style="background:var(--blue2)"><span>A este ritmo (300 palabras por día), el borrador de 60.000 palabras estaría para el <strong>${esc(nvFecha(fin300))}</strong>.${finReal?` Con tu ritmo real de ${ritmo.toLocaleString('es-CO')} palabras por día, para el <strong>${esc(nvFecha(finReal))}</strong>.`:''}</span></div>
@@ -1692,14 +1784,32 @@ function vNovela(){
 const SVGDEFS=`<defs><radialGradient id="pglow"><stop offset="0" stop-color="#fffaf3"/><stop offset=".1" stop-color="#ffd2b8"/><stop offset=".34" stop-color="#ff7a45" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
 <radialGradient id="psun"><stop offset="0" stop-color="#fff3ea"/><stop offset=".3" stop-color="#ffb08a" stop-opacity=".95"/><stop offset=".62" stop-color="#ff6a3d" stop-opacity=".32"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
 <pattern id="pht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="var(--navy)" fill-opacity=".55"/></pattern></defs>`;
-const glow=(x,y,s=1)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${46*s}" fill="url(#pglow)"/><line x1="${x-32*s}" x2="${x+32*s}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".9"/><line x1="${x}" x2="${x}" y1="${y-22*s}" y2="${y+22*s}" stroke="#fff" stroke-opacity=".75"/><circle cx="${x}" cy="${y}" r="${3.4*s}" fill="#fff"/></g>`;
+const glow=(x,y,s=1)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${15*s}" fill="var(--bg)" fill-opacity=".6" stroke="#ff5a1f" stroke-opacity=".45" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${7*s}" fill="#ff5a1f"/></g>`;const glowOld=(x,y,s=1)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${46*s}" fill="url(#pglow)"/><line x1="${x-32*s}" x2="${x+32*s}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".9"/><line x1="${x}" x2="${x}" y1="${y-22*s}" y2="${y+22*s}" stroke="#fff" stroke-opacity=".75"/><circle cx="${x}" cy="${y}" r="${3.4*s}" fill="#fff"/></g>`;
 const MON=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 const HSHORT={ej:'Ejercicio',lit:'Literatura',emp:'Portafolio',foto:'Arte',escb:'Libro'};
-function poster(o){return `<section class="poster" aria-label="${esc(o.aria||'Resumen')}">
-<div class="pc${o.lh?' hot':''}"><b>${o.l}</b><small>${o.lk||''}</small></div><p class="pt">${o.t}<span></span></p><div class="pc r${o.rh?' hot':''}"><b>${o.r}</b><small>${o.rk||''}</small></div>
+function poster(o){return `<section class="poster" aria-label="${esc(o.aria||'Resumen')}"><div class="ph"><div class="pbig${o.lh?' hot':''}">${o.l}</div>
+<div class="prow"><b>${o.t}</b><b class="pr${o.rh?' hot':''}">${o.r}</b></div><div class="prow sub"><span>${o.lk||''}</span><span>${o.rk||''}</span></div></div>
 ${o.co?`<p class="pco">${o.co}</p>`:''}<div class="pchart"${o.cw?` style="max-width:${o.cw}px"`:''}>${o.chart}</div>
-${o.sl?`<p class="pside l">${o.sl}</p>`:''}${o.sr?`<p class="pside r">${o.sr}</p>`:''}
-<div class="pft"><span>${o.fl||''}</span><span>${o.fr||''}</span></div></section>`}
+${(o.fl||o.fr)?`<div class="pft"><span>${o.fl||''}</span><span>${o.fr||''}</span></div>`:''}</section>`}
+const PCT='<small>%</small>';
+function dotCal(ym,fn){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const off=(new Date(y,m-1,1).getDay()+6)%7;const t=today();
+  let h=['L','M','M','J','V','S','D'].map(w=>`<span class="wd">${w}</span>`).join('')+'<i class="empty"></i>'.repeat(off);
+  for(let i=1;i<=n;i++){const k=ym+'-'+pad(i);const st=k>t?'fut':fn(k);h+=`<i class="${st}${k===t?' today':''}" title="${i} de ${esc(MESES[m-1])}"></i>`}
+  return `<div class="dcal">${h}</div>`}
+const okDay=k=>HABITS.filter(h=>hv(dayOf(k),h.k)).length;
+const inicioState=k=>{if(enPausa(k))return 'off';const c=okDay(k);return c>=3?'ok':c?'part':''};
+function weekRings(t){const d=parse(t);const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const r=25,C=2*Math.PI*r;
+  return `<div class="wrings" aria-label="Tu semana">${[...Array(7)].map((_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const k=iso(x);const p=k<=t&&!enPausa(k)?dayProgress(k):0;const td=k===t;
+    return `<div class="wr${td?' td':''}${k>t?' fut':''}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--dot)" stroke-width="6"/>${p?`<circle cx="32" cy="32" r="${r}" fill="none" stroke="${td?'var(--hot)':'var(--ink)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/>`:''}</svg><span>${DIAS[x.getDay()].slice(0,3)}</span><b>${x.getDate()}</b><em>${k<=t?p+'%':''}</em></div>`}).join('')}</div>`}
+function streakBlock(){const t=today();const ok=k=>okDay(k)>=3;let d=parse(t);if(!ok(t))d.setDate(d.getDate()-1);let n=0;
+  for(let g=0;g<500;g++){const k=iso(d);if(enPausa(k)){d.setDate(d.getDate()-1);continue}if(!ok(k))break;n++;d.setDate(d.getDate()-1)}
+  const mon=parse(t);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  const wk=[...Array(7)].map((_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const k=iso(x);const st=k>t?'fut':enPausa(k)?'off':ok(k)?'ok':k===t?'now':'';
+    return `<div><i class="${st}">${st==='ok'?'<svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i><span${k===t?' class="td"':''}>${'LMMJVSD'[i]}</span></div>`}).join('');
+  return `<section class="streak"><p class="kicker">Tu racha</p><div class="sbig">${n}<span>${n===1?'día':'días'}</span></div><div class="swk">${wk}</div><p class="slead">Un día cuenta cuando cumples al menos 3 de tus 5 hábitos. ${n?'Sigue así.':'Hoy puede ser el primero.'}</p></section>`}
+function dotsPort(t){const C=portChk();const sp=sprintDe(t);let h='';
+  SPRINTS.filter(s=>!s.opt&&s.e.length).forEach(s=>{const cur=sp&&sp.cur&&sp.s.k===s.k;const late=s.d1&&t>s.d1;s.e.forEach((e,i)=>{const ok=C[s.k+'-'+i];h+=`<i class="${ok?'ok':late?'late':cur?'cur':''}" title="${esc(s.n)}: ${esc(e)}"></i>`})});
+  return `<div class="dmat">${h}</div><div class="dleg"><span><i class="ok"></i>Hecho</span><span><i class="cur"></i>Sprint de ahora</span><span><i class="late"></i>Atrasado</span><span><i></i>Por hacer</span></div>`}
 const T=(x,y,s,o={})=>`<text x="${x}" y="${y}"${o.a?` text-anchor="${o.a}"`:''} font-size="${o.fs||13}"${o.m===false?'':' class="svmono"'} letter-spacing="${o.ls??1.6}" fill="${o.c||'var(--soft)'}"${o.w?` font-weight="${o.w}"`:''}>${s}</text>`;
 
 /* Inicio: anillo de tinta. La tinta se carga hacia los hábitos que más estás haciendo (últimos 30 días). */
@@ -1741,32 +1851,32 @@ function vInicio(){const t=today(),d=parse(t);const I=inkData();
     const tr=Math.abs(cx)<.3?'translate(-50%,'+(sy<0?'-100%':'0')+')':cx>0?'translate(0,-50%)':'translate(-100%,-50%)';const al=Math.abs(cx)<.3?'center':cx>0?'left':'right';
     return `<a class="inkl${i===I.low?' low':''}" href="#habitos" style="left:${x}%;top:${y}%;transform:${tr};text-align:${al}"><b>${Math.round(h.p*100)}%</b><i style="background:${h.cat.c}"></i>${esc(h.n)}${h.d?` <span style="color:${h.d>0?'var(--ink)':'var(--hot)'}">${h.d>0?'▲':'▼'}${Math.abs(h.d)}</span>`:''}</a>`};
   const chart=`<div class="inkbox${anim?' anim':''}" id="ink" role="img" aria-label="Anillo de tinta: ${I.H.map(h=>esc(h.n)+' '+Math.round(h.p*100)+'%').join(', ')}"><canvas></canvas>
-    <div class="inkc"><b>${Math.round(I.gen*100)}<sup>%</sup></b><span>Cómo voy · 30 días</span></div>${I.H.map(lab).join('')}</div>
+    <div class="inkc"><b>${Math.round(I.gen*100)}<sup>%</sup></b><span>Cómo voy · últimos 30 días</span></div>${I.H.map(lab).join('')}</div>
     <div class="inkleg">${I.H.map((h,i)=>`<a href="#habitos"${i===I.low?' class="low"':''}><i style="background:${h.cat.c}"></i>${esc(h.n)} <b>${Math.round(h.p*100)}%</b></a>`).join('')}</div>`;
   const st=catStats(t.slice(0,7));const dg=Math.round((I.gen-I.pgen)*100);
-  return `${poster({l:pad(d.getDate()),lk:`${esc(cap(DIAS[d.getDay()]))} · ${esc(MESES[d.getMonth()])}`,t:'Mi bitácora',r:String(nA),rk:'días para aplicar · 1 de marzo',rh:nA<=14,
-    chart,cw:760,sl:'Bienestar · Productividad · Pasión',sr:'La tinta se va hacia lo que más haces',
-    fl:sp?`${sp.cur?'Sprint':'Próximo sprint'}: <strong>${esc(sp.s.n)}</strong>`:'',fr:`<a href="#trabajo" style="color:inherit;text-decoration:none"><strong>${nEnv}</strong> ${nEnv===1?'aplicación':'aplicaciones'} · <strong>${nEnt}</strong> ${nEnt===1?'entrevista':'entrevistas'}</a>`})}
-  <p class="muted" style="text-align:center;font-size:14px;margin:4px auto 0;max-width:56ch">${dg?`${dg>0?'Subiste':'Bajaste'} <strong style="color:${dg>0?'var(--ink)':'var(--hot)'}">${Math.abs(dg)} ${Math.abs(dg)===1?'punto':'puntos'}</strong> frente a los 30 días anteriores. `:''}El sello naranja marca el hábito que está más lejos de su meta: <strong style="color:var(--hot)">${esc(I.H[I.low].n)}</strong>.</p>
-  <div class="trio">${st.map(c=>`<a href="#habitos" style="--k:${c.c}"><b>${c.pct}%</b><span><em>●</em> ${esc(c.n)} · ${esc(hm(c.min))}</span></a>`).join('')}</div>
+  return `${poster({l:String(d.getDate()),lh:true,t:esc(MESES[d.getMonth()]),r:esc(cap(DIAS[d.getDay()]).slice(0,3)),lk:String(d.getFullYear()),rk:'Mi bitácora',chart,cw:720})}
+  <p class="note">${dg?`${dg>0?'Subiste':'Bajaste'} <strong${dg>0?'':' class="hot"'}>${Math.abs(dg)} ${Math.abs(dg)===1?'punto':'puntos'}</strong> frente a los 30 días anteriores. `:''}El cuadro naranja marca el hábito más lejos de su meta: <strong class="hot">${esc(I.H[I.low].n)}</strong>.</p>
+  ${sec(1,'Por aspecto')}<div class="stats">${st.map(c=>`<a class="stat" href="#habitos"><b>${c.pct}${PCT}</b><span><i style="background:${c.c}"></i>${esc(c.n)}<small>${esc(c.h.map(k=>HSHORT[k]).join(' y '))} · ${esc(hm(c.min))} este mes</small></span></a>`).join('')}</div>
+  ${sec(2,'Constancia de '+MESES[d.getMonth()])}${dotCal(t.slice(0,7),inicioState)}<div class="dleg"><span><i class="ok"></i>3 o más hábitos</span><span><i class="part"></i>Algunos</span><span><i></i>Ninguno o por venir</span><span><i class="today"></i>Hoy</span><span><i class="off"></i>Pausa</span></div>
+  ${sec(3,'Rumbo al empleo')}<div class="stats"><a class="stat" href="#trabajo"><b${nA<=14?' class="hot"':''}>${nA}</b><span>días para aplicar<small>${sp?(sp.cur?'Sprint de ahora: ':'Próximo sprint: ')+esc(sp.s.n):''}</small></span></a><a class="stat" href="#trabajo"><b>${nEnv}</b><span>${nEnv===1?'aplicación enviada':'aplicaciones enviadas'}<small>${nEnt} ${nEnt===1?'entrevista':'entrevistas'}</small></span></a></div>
   <div class="below">${enPausaBlock()}</div>`}
 
 /* Hábitos: órbitas. Cada hábito da la vuelta según el % de días cumplidos; la raya es la meta. */
 function orbitSvg(mp){const W=720,C=360,N=HABITS.length;const R=i=>128+i*44;const av=Math.round(HABITS.reduce((s,h)=>s+mp[h.k],0)/N);
-  let g=SVGDEFS+`<circle cx="${C}" cy="${C}" r="118" fill="url(#psun)"/>`;
+  let g=SVGDEFS+`<circle cx="${C}" cy="${C}" r="44" fill="#ff5a1f"/>`;
   HABITS.forEach((h,i)=>{const r=R(i),k=catOfH(h.k),p=mp[h.k],m=habMeta(h.k),ok=p>=m&&p>0;
     g+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="${k.c}" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 8.6"/>`;
-    if(p>0)g+=`<path d="${arcPath(C,C,r,-90,-90+Math.min(359.5,p*3.6))}" fill="none" stroke="${k.c}" stroke-width="3.2" stroke-linecap="round"/>`;
+    if(p>0)g+=`<path d="${arcPath(C,C,r,-90,-90+Math.min(359.5,p*3.6))}" fill="none" stroke="${k.c}" stroke-width="9" stroke-linecap="round"/>`;
     const ma=(-90+m*3.6)*Math.PI/180;g+=`<line x1="${C+(r-10)*Math.cos(ma)}" y1="${C+(r-10)*Math.sin(ma)}" x2="${C+(r+10)*Math.cos(ma)}" y2="${C+(r+10)*Math.sin(ma)}" stroke="var(--ink)" stroke-width="1.6"/>`;
     const pa=(-90+p*3.6)*Math.PI/180,px=C+r*Math.cos(pa),py=C+r*Math.sin(pa);
     g+=`${ok?`<circle cx="${px}" cy="${py}" r="14" fill="none" stroke="${k.c}" stroke-width="1.3"/>`:''}<circle cx="${px}" cy="${py}" r="8" fill="${k.c}"/><circle cx="${px}" cy="${py}" r="2.6" fill="var(--bg)"/>`;
-    g+=`<path id="orb${i}" d="${arcPath(C,C,r+13,-86,200)}" fill="none"/><text font-size="12.5" class="svmono" letter-spacing="2.2" fill="var(--ink)"><textPath href="#orb${i}"><tspan font-weight="600">${esc((HSHORT[h.k]||h.n).toUpperCase())}</tspan><tspan fill="var(--soft)">  ${p}% · META ${m}%</tspan></textPath></text>`});
-  g+=`<text x="${C}" y="${C+22}" text-anchor="middle" font-size="76" font-weight="300" letter-spacing="-3" fill="var(--ink)">${av}<tspan font-size="28" dy="-34">%</tspan></text>${T(C,C+52,'ESTE MES',{a:'middle',fs:11.5,ls:2.4})}`;
+    g+=`<path id="orb${i}" d="${arcPath(C,C,r+13,-86,200)}" fill="none"/><text font-size="15" letter-spacing=".4" fill="var(--ink)"><textPath href="#orb${i}"><tspan font-weight="700">${esc(HSHORT[h.k]||h.n)}</tspan><tspan fill="var(--soft)">  ${p}% · meta ${m}%</tspan></textPath></text>`});
+  
   return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Órbitas de hábitos: ${HABITS.map(h=>esc(h.n)+' '+mp[h.k]+'% de meta '+habMeta(h.k)+'%').join(', ')}">${g}</svg>`}
 
 /* Hoy: reloj de 24 horas con las franjas del día */
 const BANDH={mf:[6,7.5,'Mañana fija'],m:[8,12,'Mañana libre'],t:[14,17,'Tarde libre'],nf:[21,22,'Noche'],d:[8,17,'Día']};
-function dialSvg(ST,day,t){const W=720,C=360,R=236,th=34;const ang=h=>-90+h*15;const rad=h=>ang(h)*Math.PI/180;const mins=day.mins||{};
+function dialSvg(ST,day,t){const W=720,C=360,R=236,th=40;const ang=h=>-90+h*15;const rad=h=>ang(h)*Math.PI/180;const mins=day.mins||{};
   let g=SVGDEFS+`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="var(--ink)" stroke-opacity=".14"/>`;
   g+=`<path d="${arcPath(C,C,R+th/2+10,ang(22.5),ang(29.5))}" fill="none" stroke="var(--navy)" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 6"/>${T(C+Math.cos(rad(2))*(R-th),C+Math.sin(rad(2))*(R-th)+4,'DORMIR',{a:'middle',fs:11})}`;
   for(let h=0;h<24;h++){const a=rad(h),r1=R+th/2+3,r2=r1+(h%6?5:11);g+=`<line x1="${C+r1*Math.cos(a)}" y1="${C+r1*Math.sin(a)}" x2="${C+r2*Math.cos(a)}" y2="${C+r2*Math.sin(a)}" stroke="var(--ink)" stroke-opacity="${h%6?.25:.6}"/>`;
@@ -1774,12 +1884,12 @@ function dialSvg(ST,day,t){const W=720,C=360,R=236,th=34;const ang=h=>-90+h*15;c
   Object.keys(BANDH).filter(k=>ST.some(s=>s.grp===k)).forEach(k=>{const [h0,h1,nm]=BANDH[k];const L=ST.filter(s=>s.grp===k);let got=0,tot=0;
     L.forEach(s=>{const id=s.toggle?30:s.id;if(!id)return;tot+=id;got+=s.toggle?(day[s.k]?30:0):Math.min(Number(mins[s.k])||0,id)});const p=tot?got/tot:0;
     const dom=L.filter(s=>!s.toggle).sort((a,b)=>(b.id||0)-(a.id||0))[0]||L[0];const K=catOfH(dom.pick?(dom.k==='pick_m'?'emp':'foto'):hOfMinKey(dom.k,t))||CATS[0];const A={l:K.l,m:K.c};
-    g+=`<path d="${arcPath(C,C,R,ang(h0)+.6,ang(h1)-.6)}" fill="none" stroke="${A.l}" stroke-width="${th}"/>`;
-    if(p>0)g+=`<path d="${arcPath(C,C,R,ang(h0)+.6,ang(h0)+.6+(ang(h1)-ang(h0)-1.2)*p)}" fill="none" stroke="${A.m}" stroke-width="${th}"/>`;
-    const am=rad((h0+h1)/2),lr=R-th/2-30,lx=C+lr*Math.cos(am),ly=C+lr*Math.sin(am),an=Math.abs(Math.cos(am))<.35?'middle':Math.cos(am)>0?'end':'start';
+    const q0=ang(h0)+4.2,q1=Math.max(q0+.1,ang(h1)-4.2);g+=`<path d="${arcPath(C,C,R,q0,q1)}" fill="none" stroke="${A.l}" stroke-width="${th}" stroke-linecap="round"/>`;
+    if(p>0)g+=`<path d="${arcPath(C,C,R,q0,q0+.1+(q1-q0-.1)*p)}" fill="none" stroke="${A.m}" stroke-width="${th}" stroke-linecap="round"/>`;
+    const am=rad((h0+h1)/2),lr=R-th/2-20,lx=C+lr*Math.cos(am),ly=C+lr*Math.sin(am),an=Math.abs(Math.cos(am))<.35?'middle':Math.cos(am)>0?'end':'start';
     g+=T(lx,ly-4,nm.toUpperCase(),{a:an,fs:11.5,ls:2})+`<text x="${lx}" y="${ly+20}" text-anchor="${an}" font-size="22" font-weight="400" fill="var(--ink)">${Math.round(p*100)}%</text>`});
   const now=new Date();const hn=now.getHours()+now.getMinutes()/60;if(t===today()){const a=rad(hn);g+=`<line x1="${C}" y1="${C}" x2="${C+(R-th/2-6)*Math.cos(a)}" y2="${C+(R-th/2-6)*Math.sin(a)}" stroke="var(--ink)" stroke-opacity=".3" stroke-dasharray="1 5" stroke-linecap="round"/>`+glow(C+R*Math.cos(a),C+R*Math.sin(a),.9)}
-  const dp=dayProgress(t);g+=`<text x="${C}" y="${C+30}" text-anchor="middle" font-size="104" font-weight="300" letter-spacing="-4" fill="var(--ink)">${dp}<tspan font-size="36" dy="-48">%</tspan></text>${T(C,C+62,'DEL DÍA',{a:'middle',fs:12,ls:2.6})}`;
+  const dp=dayProgress(t),nx=ST.find(x=>!x.pick&&stepPct(x,day)<100);g+=`<text x="${C}" y="${C+16}" text-anchor="middle" font-size="84" font-weight="700" letter-spacing="-4" fill="var(--hot)">${now.getHours()}:${pad(now.getMinutes())}</text>`+(nx?`<text x="${C}" y="${C+62}" text-anchor="middle" font-size="15" fill="var(--soft)">Siguiente</text><text x="${C}" y="${C+92}" text-anchor="middle" font-size="21" font-weight="600" fill="var(--ink)">${esc(nx.n.length>26?nx.n.slice(0,25)+'…':nx.n)}</text>`:`<text x="${C}" y="${C+66}" text-anchor="middle" font-size="22" fill="var(--ink)">Día completo</text>`);
   return `<svg viewBox="-20 -20 ${W+40} ${W+40}" role="img" aria-label="Reloj del día: ${dp}% cumplido">${g}</svg>`}
 
 /* Trabajo: línea de tiempo de los sprints hasta aplicar */
@@ -1797,7 +1907,7 @@ function ganttSvg(t){const small=innerWidth<640;const W=small?640:1000,fs=small?
 /* Novela: palabras acumuladas frente al plan y proyección hasta las 60.000 */
 function burnSvg(t,finA,finB){const small=innerWidth<640;const W=small?640:1000,H=small?440:380,l=small?64:70,r=24,tp=24,b=36;
   const end=parse(finB&&finB>finA?finB:finA);end.setDate(end.getDate()+10);const s0=NV_START;const X=d=>l+(W-l-r)*(d-s0)/(end-s0),Y=v=>tp+(H-tp-b)*(1-v/NV_TOTAL);
-  let g=SVGDEFS+`<linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".55"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".04"/></linearGradient>`;
+  let g=SVGDEFS+`<linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".45"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".03"/></linearGradient>`;
   [0,20000,40000,60000].forEach(v=>{g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ink)" stroke-opacity="${v===NV_TOTAL?.5:.12}"${v===NV_TOTAL?' stroke-dasharray="5 6"':''}/>`+T(l-10,Y(v)+4,(v/1000)+(v?'K':''),{a:'end',fs:small?15:12})});
   for(let m=new Date(s0.getFullYear(),s0.getMonth()+1,1);m<end;m.setMonth(m.getMonth()+1))g+=T(X(m),H-10,MON[m.getMonth()],{a:'middle',fs:small?14:11.5});
   let cp=0,ca=0,pp=`M ${X(s0)} ${Y(0)}`,pa=`M ${X(s0)} ${Y(0)}`,lastX=X(s0),lastY=Y(0);
@@ -1805,7 +1915,7 @@ function burnSvg(t,finA,finB){const small=innerWidth<640;const W=small?640:1000,
     if(iso(d)<=t){ca+=nvW(iso(d));lastX=X(d);lastY=Y(Math.min(ca,NV_TOTAL));pa+=` L ${lastX.toFixed(1)} ${lastY.toFixed(1)}`}}
   g+=`<path d="${pa} L ${lastX} ${Y(0)} Z" fill="url(#pbg)"/><path d="${pa} L ${lastX} ${Y(0)} Z" fill="url(#pht)" opacity=".5"/>`;
   g+=`<path d="${pp}" fill="none" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="4 5"/>`;
-  g+=`<path d="${pa}" fill="none" stroke="var(--navy)" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g+=`<path d="${pa}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>`;
   const fb=finB||finA;g+=`<line x1="${lastX}" y1="${lastY}" x2="${X(parse(fb))}" y2="${Y(NV_TOTAL)}" stroke="var(--hot)" stroke-width="1.4" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="${X(parse(fb))}" cy="${Y(NV_TOTAL)}" r="5" fill="var(--hot)"/>`;
   g+=T(X(parse(fb)),Y(NV_TOTAL)-14,'FIN · '+esc(fmt(fb)).toUpperCase(),{a:'end',fs:small?14:12,c:'var(--hot)'});
   g+=glow(lastX,lastY,.8)+T(W-r,H-b-12,'PLAN 300/DÍA - - -',{a:'end',fs:small?13:11});
@@ -1825,8 +1935,8 @@ function lectSvg(R,E,yr){const small=innerWidth<640;const W=small?640:1000,H=sma
   g+=`<line x1="${X(0)-20}" x2="${X(11)+20}" y1="${bot}" y2="${bot}" stroke="var(--ink)" stroke-opacity=".35"/>`;let top=null;
   for(let i=0;i<12;i++){const L=R.filter(b=>(b.finishedAt||'').startsWith(yr+'-'+pad(i+1)));g+=T(X(i),H-12,MON[i],{a:'middle',fs:small?13:11,c:i===cm?'var(--hot)':'var(--soft)'});
     if(!L.length)g+=`<circle cx="${X(i)}" cy="${bot-14}" r="1.6" fill="var(--ink)" fill-opacity=".3"/>`;
-    L.forEach((b,j)=>{g+=`<circle cx="${X(i)}" cy="${bot-16-j*sp}" r="${rr}" fill="var(--blue)"/>`});
-    if(i===cm){E.forEach((b,j)=>{g+=`<circle cx="${X(i)}" cy="${bot-16-(L.length+j)*sp}" r="${rr}" fill="none" stroke="var(--blue2)" stroke-width="1.4" stroke-dasharray="2 3"/>`});top=bot-16-Math.max(0,L.length+E.length-1)*sp}}
+    L.forEach((b,j)=>{g+=`<circle cx="${X(i)}" cy="${bot-16-j*sp}" r="${rr}" fill="var(--ink)"/>`});
+    if(i===cm){E.forEach((b,j)=>{g+=`<circle cx="${X(i)}" cy="${bot-16-(L.length+j)*sp}" r="${rr}" fill="none" stroke="var(--hot)" stroke-width="2"/>`});top=bot-16-Math.max(0,L.length+E.length-1)*sp}}
   if(top!==null)g+=glow(X(cm),top-34,.5);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Libros terminados por mes en ${yr}">${g}</svg>`}
 
