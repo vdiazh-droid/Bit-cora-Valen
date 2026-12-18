@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-18-5">
+<meta name="app-version" content="2026-12-18-6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -671,6 +671,29 @@ label{font-family:inherit;font-size:12.5px;font-weight:500;letter-spacing:0;text
 .revw textarea{min-height:90px}
 @media(max-width:600px){nav a{padding:0 6px;font-size:12px;min-height:32px}.stat{grid-template-columns:104px minmax(0,1fr);gap:14px}.dmat{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .svmono{font-family:"Inter Tight",system-ui,sans-serif}
+nav a[data-nav=plan]::before{background:var(--ink)}
+.ptipos{display:grid;gap:44px;text-align:left}
+.pth{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}.pth b{font-size:24px;font-weight:800;letter-spacing:-.02em}.pth span{color:var(--soft);font-size:15px}
+.pbar{position:relative;height:52px;margin:0 0 8px;border-bottom:1px solid var(--line)}
+.pbar .tk{position:absolute;bottom:-21px;transform:translateX(-50%);font-size:11.5px;color:var(--soft)}
+.pbar i{position:absolute;top:10px;height:32px;border-radius:999px}
+.pbar u{position:absolute;top:0;height:4px;border-radius:999px}
+.prows{margin-top:30px;border-top:1px solid var(--line)}
+.prow2{display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ph2{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
+.pn{font-size:16.5px;font-weight:500}.pn i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}.pn small{display:block;color:var(--soft);font-weight:400;font-size:13.5px;margin-left:17px}
+.pweeks{border-top:1px solid var(--line)}
+.pwk{display:grid;grid-template-columns:minmax(0,1.3fr) auto 112px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pwk.past{opacity:.4}.pwk.cur .pwl b{color:var(--hot)}
+.pwl b{display:block;font-size:17px;font-weight:700}.pwl span{font-size:14px;color:var(--soft)}.pwl em{color:var(--hot);font-style:normal}
+.pdots{display:grid;grid-template-columns:repeat(7,32px);gap:6px}
+.pdots i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:500;background:var(--dot);color:var(--ink)}
+.pdots i.lab{background:var(--ink);color:var(--bg)}.pdots i.sat{background:color-mix(in srgb,var(--ink) 42%,var(--dot));color:var(--bg)}.pdots i.sun{background:transparent;box-shadow:inset 0 0 0 1.2px var(--soft)}
+.pdots i.off{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--soft) 60%,transparent) 0 2px,transparent 2px 6px)}.pdots i.pre{opacity:.25;background:transparent;box-shadow:inset 0 0 0 1px var(--soft)}
+.pdots i.apl{background:var(--hot);color:#fff}.pdots i.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--hot)}
+.pwh{font-size:13px;color:var(--soft);text-align:right;line-height:1.5}.pwh b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.pwk{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px}.pdots{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(7,minmax(0,1fr))}.pdots i{width:100%;height:auto;aspect-ratio:1}.prow2{grid-template-columns:100px minmax(0,1fr);gap:10px}.pbar .tk:nth-of-type(even){display:none}}
+@media(max-width:600px){nav{grid-template-columns:repeat(5,auto)!important}}
 </style>
 </head>
 <body>
@@ -680,6 +703,7 @@ label{font-family:inherit;font-size:12.5px;font-weight:500;letter-spacing:0;text
 <nav aria-label="Secciones">
 <a href="#inicio" data-nav="inicio">Inicio</a>
 <a href="#hoy" data-nav="hoy">Hoy</a>
+<a href="#plan" data-nav="plan">Plan</a>
 <a href="#habitos" data-nav="habitos">Hábitos</a>
 <a href="#trabajo" data-nav="trabajo">Trabajo</a>
 <a href="#arte" data-nav="arte">Arte</a>
@@ -693,8 +717,8 @@ label{font-family:inherit;font-size:12.5px;font-weight:500;letter-spacing:0;text
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-18-5"></script>
-<script src="store.js?v=2026-12-18-5"></script>
+<script src="config.js?v=2026-12-18-6"></script>
+<script src="store.js?v=2026-12-18-6"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -812,7 +836,7 @@ const app=document.getElementById('app'),statusEl=document.getElementById('statu
 const say=t=>{statusEl.hidden=!t;statusEl.textContent=t||''};
 let chain=Promise.resolve();
 const write=fn=>{chain=chain.then(fn).catch(e=>say(e&&e.code==='quota_exceeded'?'Se llenó el espacio de la base de datos. Borra elementos viejos para seguir agregando.':'No se pudo guardar el último cambio. Revisa tu conexión e inténtalo de nuevo.'));return chain};
-const VIEWS=['inicio','hoy','habitos','trabajo','arte','lectura','finanzas','novela'];
+const VIEWS=['inicio','hoy','plan','habitos','trabajo','arte','lectura','finanzas','novela'];
 const view=()=>{const h=location.hash.slice(1)==='fotografia'?'arte':location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'};
 const dayOf=date=>((S.logs[date.slice(0,7)]||{}).days||{})[date]||{};
 function streak(k){let d=new Date();const ok=x=>hv(dayOf(iso(x)),k);if(!ok(d))d.setDate(d.getDate()-1);let n=0;for(let g=0;g<800;g++){const k2=iso(d);if(enPausa(k2)){d.setDate(d.getDate()-1);continue}if(!ok(d))break;n++;d.setDate(d.getDate()-1)}return n}
@@ -1951,6 +1975,61 @@ function finSvg(split,ingreso,libre){const W=640,C=320,R=200,th=40;let g=SVGDEFS
   g+=`<text x="${C}" y="${C+14}" text-anchor="middle" font-size="58" font-weight="300" letter-spacing="-2" fill="${libre<0?'var(--hot)':'var(--ink)'}">${esc(short(Math.abs(libre)))}</text>${T(C,C+46,libre<0?'TE PASASTE ESTE MES':'LIBRES PARA GASTOS',{a:'middle',fs:12,ls:2.4})}`;
   return `<svg viewBox="-110 -40 ${W+220} ${W+80}" role="img" aria-label="Reparto del ingreso del mes">${g}</svg>`}
 
+/* ---------- Plan: cómo se divide cada día de la etapa, semana a semana hasta aplicar ---------- */
+const PLAN_NOCHE=21;
+const hhmm=h=>Math.floor(h)+':'+pad(Math.round((h%1)*60));
+const catC=h=>(catOfH(h)||{c:'var(--soft)'}).c;
+function diaTipo(dw){const W=semana()[dw]||{m:{},t:{}};const B=[];
+  if(dw===0)return [{h0:10,h1:10.5,n:'Descanso: nada planeado',c:'var(--dot)',a:'Libre'},{h0:18,h1:18.5,n:'Revisión de la semana',c:'var(--ink)',a:'3 preguntas en Hábitos'}];
+  B.push({h0:6,h1:6.5,n:'Ejercicio',c:catC('ej'),a:'Bienestar · mínimo 15 min'});
+  if(dw>=1&&dw<=5)B.push({h0:6.5,h1:6.75,n:'Escritura del libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'});
+  B.push({h0:6,h1:7,n:'Primera hora sin celular',c:'var(--hot)',a:'Interruptor, no cuenta como hábito',line:true});
+  [['m',8],['t',14]].forEach(([g,h])=>{let x=h;ORDEN_PROY.filter(k=>Number((W[g]||{})[k])).forEach(k=>{const a=actOf(k),v=Number(W[g][k]);B.push({h0:x,h1:x+v,n:a[1],c:catC(a[2]),a:(catOfH(a[2])||{n:''}).n+' · '+hFmt(v)});x+=v})});
+  B.push({h0:PLAN_NOCHE,h1:PLAN_NOCHE+.5,n:'Lectura de literatura',c:catC('lit'),a:'Bienestar · mínimo 10 min'});
+  B.push({h0:PLAN_NOCHE+.5,h1:PLAN_NOCHE+2/3,n:'Cierre del día · prepara mañana',c:'var(--ink)',a:'10 min: lista de mañana'});
+  return B}
+function diaBar(B){const X=h=>(h-5.5)/17*100;
+  return `<div class="pbar">${[6,8,10,12,14,16,18,20,22].map(h=>`<span class="tk" style="left:${X(h)}%">${h}</span>`).join('')}
+   ${B.filter(b=>!b.line).map(b=>`<i style="left:${X(b.h0)}%;width:${Math.max(.9,X(b.h1)-X(b.h0))}%;background:${b.c}" title="${esc(b.n)}"></i>`).join('')}${B.filter(b=>b.line).map(b=>`<u style="left:${X(b.h0)}%;width:${X(b.h1)-X(b.h0)}%;background:${b.c}"></u>`).join('')}</div>`}
+function planIcs(){const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const BY=['SU','MO','TU','WE','TH','FR','SA'];const ev=[];
+  const first=dw=>{const d=parse(ETAPA2>today()?ETAPA2:today());while(d.getDay()!==dw)d.setDate(d.getDate()+1);return d};
+  const f=(d,h)=>iso(d).replace(/-/g,'')+'T'+pad(Math.floor(h))+pad(Math.round((h%1)*60))+'00';
+  const pz=[];pausas().forEach(p=>{for(let d=parse(p.desde);iso(d)<=p.hasta;d.setDate(d.getDate()+1))pz.push(new Date(d))});
+  [0,1,2,3,4,5,6].forEach(dw=>{const d0=first(dw);diaTipo(dw).forEach((b,i)=>{if(dw===0&&i===0)return;const ex=pz.filter(x=>x.getDay()===dw).map(x=>f(x,b.h0));
+    ev.push(['BEGIN:VEVENT','UID:plan-'+dw+'-'+i+'@mi-bitacora','DTSTAMP:'+stamp,'DTSTART:'+f(d0,b.h0),'DTEND:'+f(d0,b.h1),'RRULE:FREQ=WEEKLY;BYDAY='+BY[dw]+';UNTIL=20270301T235959',...(ex.length?['EXDATE:'+ex.join(',')]:[]),'SUMMARY:'+b.n,'DESCRIPTION:'+b.a+' · Mi bitácora','END:VEVENT'].join('\r\n'))})});
+  const ad=x=>x.replace(/-/g,'');const nx=x=>{const d=parse(x);d.setDate(d.getDate()+1);return iso(d).replace(/-/g,'')};
+  SPRINTS.filter(s=>s.d1).forEach(s=>ev.push(['BEGIN:VEVENT','UID:sprint-'+s.k+'@mi-bitacora','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ad(s.d0),'DTEND;VALUE=DATE:'+nx(s.d1),'SUMMARY:Sprint: '+s.n,'DESCRIPTION:'+s.e.join(' · '),'TRANSP:TRANSPARENT','END:VEVENT'].join('\r\n')));
+  pausas().forEach((p,i)=>ev.push(['BEGIN:VEVENT','UID:pausa-'+i+'@mi-bitacora','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ad(p.desde),'DTEND;VALUE=DATE:'+nx(p.hasta),'SUMMARY:'+(p.motivo||'Pausa'),'TRANSP:TRANSPARENT','END:VEVENT'].join('\r\n')));
+  ev.push(['BEGIN:VEVENT','UID:aplicar@mi-bitacora','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ad(APLICAR),'DTEND;VALUE=DATE:'+nx(APLICAR),'SUMMARY:Empiezo a aplicar a empleos','END:VEVENT'].join('\r\n'));
+  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mi bitacora//ES','X-WR-CALNAME:Mi bitácora · Plan',...ev,'END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='mi-plan.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function vPlan(){const t=today();const W=semana();const nA=Math.max(0,dDiff(APLICAR,t));
+  // días de trabajo que quedan (lunes a viernes, sin pausas)
+  let lab=0,hT=0,hA=0;for(let d=parse(t);iso(d)<APLICAR;d.setDate(d.getDate()+1)){const k=iso(d),dw=d.getDay();if(enPausa(k))continue;const w=W[dw]||{};
+    const s=g=>Object.entries(w[g]||{});[...s('m'),...s('t')].forEach(([k2,v])=>{const a=actOf(k2);if(!a)return;if(a[2]==='emp')hT+=Number(v)||0;else hA+=Number(v)||0});if(dw>=1&&dw<=5)lab++}
+  const tipos=[[1,'Lunes a viernes','Trabajo en la mañana, arte en la tarde'],[6,'Sábado','Línea A en la mañana, tarde libre'],[0,'Domingo','Descanso y revisión']];
+  const tipoHtml=([dw,n,sub])=>{const B=diaTipo(dw).sort((a,b)=>a.h0-b.h0);return `<section class="ptipo"><div class="pth"><b>${n}</b><span>${sub}</span></div>${diaBar(B)}
+    <div class="prows">${B.map(b=>`<div class="prow2"><span class="ph2">${hhmm(b.h0)} – ${hhmm(b.h1)}</span><span class="pn"><i style="background:${b.c}"></i>${esc(b.n)}<small>${esc(b.a)}</small></span></div>`).join('')}</div></section>`};
+  // semanas
+  const mon=parse(ETAPA2);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const end=parse(APLICAR);end.setDate(end.getDate()+6);const rows=[];
+  for(let w=new Date(mon);w<=end;w.setDate(w.getDate()+7)){const days=[...Array(7)].map((_,i)=>{const x=new Date(w);x.setDate(w.getDate()+i);return x});const ks=days.map(iso);
+    const sp=[...new Set(ks.map(k=>{const s=sprintDe(k);return s&&s.cur?s.s.n:''}).filter(Boolean))];const pz=ks.some(enPausa);const late=SPRINTS.filter(s=>s.d1&&ks.includes(s.d1)).map(s=>s.n);
+    let th=0,ah=0;ks.forEach((k,i)=>{if(enPausa(k)||k<ETAPA2)return;const ww=W[days[i].getDay()]||{};[...Object.entries(ww.m||{}),...Object.entries(ww.t||{})].forEach(([k2,v])=>{const a=actOf(k2);if(!a)return;if(a[2]==='emp')th+=Number(v)||0;else ah+=Number(v)||0})});
+    const cur=ks.includes(t),past=ks[6]<t;
+    const dot=(k,i)=>{const dw=days[i].getDay();const c=k===APLICAR?'apl':k<ETAPA2?'pre':enPausa(k)?'off':dw===0?'sun':dw===6?'sat':'lab';return `<i class="${c}${k===t?' today':''}" title="${esc(fmt(k))}">${days[i].getDate()}</i>`};
+    rows.push(`<div class="pwk${cur?' cur':''}${past?' past':''}"><div class="pwl"><b>${days[0].getDate()} ${esc(MON[days[0].getMonth()].toLowerCase())} – ${days[6].getDate()} ${esc(MON[days[6].getMonth()].toLowerCase())}</b><span>${ks.includes(APLICAR)?'<em>Empiezas a aplicar</em>':pz&&!sp.length?'Viaje · pausa':sp.length?esc(sp.join(' → ')):'Aplicaciones'}${late.length?` · <em>cierra ${esc(late.join(', '))}</em>`:''}</span></div>
+      <div class="pdots">${ks.map(dot).join('')}</div><div class="pwh">${th||ah?`<b>${hFmt(th)}</b> trabajo<br><b>${hFmt(ah)}</b> arte`:'—'}</div></div>`)}
+  const fin=nvFin(t,Math.max(0,NV_TOTAL-Object.keys(S.nov||{}).reduce((s,k)=>s+nvW(k),0)),NV_DAY);
+  return `${poster({l:String(nA),lh:nA<=14,t:'Plan',r:String(lab),lk:'días para aplicar · 1 de marzo',rk:'días de trabajo',chart:`<div class="ptipos">${tipos.map(tipoHtml).join('')}</div>`,cw:980,
+     fl:`Quedan <strong>${hFmt(hT)}</strong> de portafolio y <strong>${hFmt(hA)}</strong> de arte antes de aplicar`,fr:`<button class="btn small" data-act="icsplan">Pasar todo a mi calendario</button>`})}
+  <p class="note">El botón descarga un archivo .ics: en el iPhone ábrelo y elige «Agregar todo». Trae los bloques de cada tipo de día hasta el 1 de marzo (sin los días de viaje), los sprints, la pausa y el día de aplicar. Si cambias la semana tipo en Hoy, vuelve a descargarlo.</p>
+  ${sec(1,'Metas de la etapa')}<div class="stats">
+   ${HABITS.map(h=>`<a class="stat" href="#habitos"><b>${habMeta(h.k)}${PCT}</b><span><i style="background:${catC(h.k)}"></i>${esc(h.n)}<small>de los días del mes · cuenta desde ${esc(hm(HMIN[h.k]))}</small></span></a>`).join('')}
+   <a class="stat" href="#trabajo"><b>${SPRINTS.filter(s=>!s.opt).reduce((a,s)=>a+s.e.length,0)}</b><span>entregables del portafolio<small>listos antes del 28 de febrero, en ${SPRINTS.filter(s=>s.d1&&!s.opt).length} sprints</small></span></a>
+   <a class="stat" href="#novela"><b>300</b><span>palabras de lunes a viernes<small>o 15 minutos · borrador para el ${esc(nvFecha(fin))}</small></span></a></div>
+  ${sec(2,'Semana a semana')}<div class="dleg" style="margin:0 0 14px"><span><i class="ok"></i>Lunes a viernes</span><span><i class="part"></i>Sábado</span><span><i class="off"></i>Domingo</span><span><i style="background:repeating-linear-gradient(45deg,var(--soft) 0 2px,transparent 2px 5px)"></i>Viaje</span><span><i class="today"></i>Hoy</span></div>
+  <div class="pweeks">${rows.join('')}</div>`}
+
 function render(force){
   const v=view();document.documentElement.dataset.area=v==='inicio'?'':v;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1958,7 +2037,7 @@ function render(force){
   if(!force&&(S.drag||(f&&app.contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&f.type!=='range'))){S.pending=true;return}
   S.pending=false;
   const open=[...app.querySelectorAll('details[open] summary')].map(s=>s.textContent);
-  app.innerHTML=v==='hoy'?vHoy():v==='habitos'?vHabitos():v==='arte'?vFoto():v==='lectura'?vLectura():v==='finanzas'?vFin():v==='novela'?vNovela():v==='trabajo'?vTrabajo():vInicio();
+  app.innerHTML=v==='hoy'?vHoy():v==='habitos'?vHabitos():v==='arte'?vFoto():v==='lectura'?vLectura():v==='finanzas'?vFin():v==='novela'?vNovela():v==='trabajo'?vTrabajo():v==='plan'?vPlan():vInicio();
   if(v==='inicio')mountInk();
   app.querySelectorAll('details summary').forEach(s=>{if(open.includes(s.textContent))s.parentElement.open=true});
   const lf=S.lightbox&&byId(S.lightbox);
@@ -2012,6 +2091,7 @@ document.addEventListener('click',e=>{
   else if(a==='tchk'){const it=byId(id);if(it){patch(id,it.done?{done:false,doneAt:''}:{done:true,doneAt:new Date().toISOString()});render(true)}}
   else if(a==='tact'){S.tact={...(S.tact||{}),[b.dataset.date]:b.dataset.k};b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
   else if(a==='icsweek'){icsSemana()}
+  else if(a==='icsplan'){planIcs()}
   else if(a==='pzdel'){const c=structuredClone(S.conf||{});const P=pausas().slice();P.splice(Number(b.dataset.i),1);c.pausas=P;saveConf(c)}
   else if(a==='hplan'){const g=b.dataset.g,k=b.dataset.k,d=Number(b.dataset.d);const dte=b.dataset.date||t;editDay(dte,day=>{let P=day.plan;if(!P||isOldPlan(P))P=planDe(dte);if(isOldPlan(P))P={m:{},t:{}};const H={...(P[g]||{})};const v=Math.max(0,Math.min(12,(Number(H[k])||0)+d*(dte>=ETAPA2?0.5:1)));if(v)H[k]=v;else delete H[k];P={...P,[g]:H};day.plan=P});S.step=null}
   else if(a==='plan'){const g=b.dataset.g,k=b.dataset.k;editDay(t,day=>{const P=day.plan||{m:[],t:[]};let L=[...(P[g]||[])];if(L.includes(k))L=L.filter(x=>x!==k);else if(k==='salida')L=['salida'];else{L=L.filter(x=>x!=='salida');L.push(k);if(L.length>2)L.shift()}P[g]=L;day.plan=P});S.step=null}
