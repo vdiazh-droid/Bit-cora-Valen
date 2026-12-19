@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-18-6">
+<meta name="app-version" content="2026-12-19-1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -717,8 +717,8 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-18-6"></script>
-<script src="store.js?v=2026-12-18-6"></script>
+<script src="config.js?v=2026-12-19-1"></script>
+<script src="store.js?v=2026-12-19-1"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -778,13 +778,15 @@ const PAUSA_DEF=[{desde:'2026-12-25',hasta:'2027-01-10',motivo:'Viaje a Turquía
 const pausas=()=>{const p=(S.conf||{}).pausas;return Array.isArray(p)?p:PAUSA_DEF};
 const enPausa=date=>pausas().find(p=>p.desde&&p.hasta&&date>=p.desde&&date<=p.hasta)||null;
 const sinPausa=list=>list.filter(d=>!enPausa(d));
-const blockMin=(g,date)=>{if(date<ETAPA2)return blockLen(g);const w=(semana()[parse(date).getDay()]||{})[g]||{};return Math.round(Object.values(w).reduce((a,b)=>a+(Number(b)||0),0)*60)};
+const blockMin=(g,date)=>{if(g==='l')return blockMin('m',date)+blockMin('t',date);if(date<ETAPA2)return blockLen(g);const w=(semana()[parse(date).getDay()]||{})[g]||{};return Math.round(Object.values(w).reduce((a,b)=>a+(Number(b)||0),0)*60)};
+/* minutos de un paso; el bloque libre (l_) suma también lo registrado antes como m_ o t_ */
+const minsOf=(day,k)=>{const M=(day&&day.mins)||{};if(k&&k.startsWith('l_')){const a=k.slice(2);return (Number(M[k])||0)+(Number(M['m_'+a])||0)+(Number(M['t_'+a])||0)}return Number(M[k])||0};
 function stepsFor(date){if(date<ETAPA2)return stepsForV2(date);if(enPausa(date))return [];const dow=parse(date).getDay();if(dow===0)return [];
   const out=[];const fx=(s,g)=>({...s,id:s.toggle?0:ideal(s),grp:g,fixed:true,area:s.k==='escb'?'lectura':'hoy',h:HABITS.some(x=>x.k===s.k)?s.k:null});
   STEPS3.filter(s=>s.f==='m'&&!(s.lv&&dow===6)).forEach(s=>out.push(fx(s,'mf')));
-  const P=planDe(date);['m','t'].forEach(g=>{const len=blockMin(g,date);const H=P[g]||{};let used=0;
-    Object.keys(H).map(k=>ACTS2.find(a=>a[0]===k)).filter(Boolean).forEach(a=>{const h=Number(H[a[0]])||0;if(!h)return;used+=h*60;out.push({k:g+'_'+a[0],n:a[1],s:a[4],grp:g,id:Math.round(h*60),min:HMIN[a[2]]||30,fixed:false,area:a[3],h:a[2]})});
-    const rest=Math.round(len-used);if(rest>0)out.push({k:'pick_'+g,n:g==='m'?'Mañana libre':'Tarde libre',s:g==='m'?'Mañana libre':'Tarde libre',grp:g,pick:true,id:rest,fixed:false,area:'hoy'})});
+  const P=planDe(date);const H=planL(P);const len=blockMin('l',date);let used=0;
+    ACTS2.filter(a=>H[a[0]]).forEach(a=>{const h=H[a[0]];used+=h*60;out.push({k:'l_'+a[0],n:a[1],s:a[4],grp:'l',id:Math.round(h*60),min:HMIN[a[2]]||30,fixed:false,area:a[3],h:a[2]})});
+    const rest=Math.round(len-used);if(rest>0)out.push({k:'pick_l',n:'Horas libres sin asignar',s:'Sin asignar',grp:'l',pick:true,id:rest,fixed:false,area:'hoy'});
   STEPS3.filter(s=>s.f==='n').forEach(s=>out.push(fx(s,'nf')));return out}
 const hFmt=v=>String(Math.round(v*10)/10).replace('.',',')+' h';
 const activeSteps=()=>stepsFor(today());
@@ -851,15 +853,17 @@ const gastosMes=ym=>S.gastos.filter(g=>(g.date||'').slice(0,7)===ym).sort((a,b)=
 const areaOf=cat=>CAT_FOTO.includes(cat)?'foto':'personal';
 const catColor=cat=>{let i=CAT_FOTO.indexOf(cat);if(i>=0)return FOTO_C[i%FOTO_C.length];i=CAT_PER.indexOf(cat);return PER_C[(i<0?0:i)%PER_C.length]};
 function monthPct(ym){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const t=today();const ds=[...Array(n)].map((_,i)=>ym+'-'+pad(i+1)).filter(x=>x<=t&&!enPausa(x));const r={};HABITS.forEach(h=>{r[h.k]=ds.length?Math.round(ds.filter(x=>hv(dayOf(x),h.k)).length/ds.length*100):0});return r}
-function dayProgress(date){const day=dayOf(date),mins=day.mins||{};let got=0,tot=0;stepsFor(date).forEach(s=>{const id=s.toggle?30:s.id;if(!id)return;tot+=id;got+=s.toggle?(day[s.k]?30:0):Math.min(Number(mins[s.k])||0,id)});return tot?Math.round(got/tot*100):0}
-const stepPct=(s,day)=>s.pick?0:s.toggle?(day[s.k]?100:0):(s.id?Math.min(100,Math.round((Number((day.mins||{})[s.k])||0)/s.id*100)):0);
+function dayProgress(date){const day=dayOf(date),mins=day.mins||{};let got=0,tot=0;stepsFor(date).forEach(s=>{const id=s.toggle?30:s.id;if(!id)return;tot+=id;got+=s.toggle?(day[s.k]?30:0):Math.min(minsOf(day,s.k),id)});return tot?Math.round(got/tot*100):0}
+const stepPct=(s,day)=>s.pick?0:s.toggle?(day[s.k]?100:0):(s.id?Math.min(100,Math.round(minsOf(day,s.k)/s.id*100)):0);
+/* plan del bloque libre: horas de la mañana + la tarde por actividad */
+const planL=P=>{const o={};['m','t'].forEach(g=>{const H=(P&&P[g]&&!Array.isArray(P[g]))?P[g]:{};Object.keys(H).forEach(k=>{const v=Number(H[k])||0;if(v)o[k]=(o[k]||0)+v})});return o};
 
 /* ---------- escrituras ---------- */
 function setLog(m,doc){S.logs[m]=doc;if(S.db)write(()=>S.db.doc('log/'+m).set(doc))}
 function editDay(date,fn){const m=date.slice(0,7);const doc=structuredClone(S.logs[m]||{days:{}});doc.days=doc.days||{};const day=doc.days[date]||{};fn(day);doc.days[date]=day;setLog(m,doc);render(true)}
 function toggle(date,k){editDay(date,day=>{const v=day[k];if(v==='full')day[k]='min';else if(v==='min')delete day[k];else day[k]='full'})}
-function setMins(date,k,v){const ST=stepsFor(date);const s=ST.find(x=>x.k===k);if(!s||s.pick)return;editDay(date,day=>{day.mins=day.mins||{};v=Math.max(0,Math.round(v));if(v)day.mins[k]=v;else delete day.mins[k];
-  const h=s.h;if(!h||!HABITS.some(x=>x.k===h))return;const grp=ST.filter(x=>x.h===h&&!x.pick&&!x.toggle);const got=grp.reduce((t,x)=>t+(Number(day.mins[x.k])||0),0),tot=grp.reduce((t,x)=>t+x.id,0),mn=date>=ETAPA2&&HMIN[h]?HMIN[h]:s.fixed?(s.min||0):45;
+function setMins(date,k,v){const ST=stepsFor(date);const s=ST.find(x=>x.k===k);if(!s||s.pick)return;editDay(date,day=>{day.mins=day.mins||{};v=Math.max(0,Math.round(v));if(k.startsWith('l_')){delete day.mins['m_'+k.slice(2)];delete day.mins['t_'+k.slice(2)]}if(v)day.mins[k]=v;else delete day.mins[k];
+  const h=s.h;if(!h||!HABITS.some(x=>x.k===h))return;const grp=ST.filter(x=>x.h===h&&!x.pick&&!x.toggle);const got=grp.reduce((t,x)=>t+minsOf(day,x.k),0),tot=grp.reduce((t,x)=>t+x.id,0),mn=date>=ETAPA2&&HMIN[h]?HMIN[h]:s.fixed?(s.min||0):45;
   if(tot&&got>=tot)day[h]='full';else if(mn&&got>=mn)day[h]='min';else delete day[h]})}
 let noteTimer=null;
 function saveNote(date,text){const m=date.slice(0,7);const doc=structuredClone(S.logs[m]||{days:{}});doc.days=doc.days||{};const day=doc.days[date]||{};if(text)day.nota=text;else delete day.nota;doc.days[date]=day;S.logs[m]=doc;
@@ -959,7 +963,7 @@ function perf(area,date){const day=dayOf(date),mins=day.mins||{};const st=k=>STE
   const rat=k=>{const s=st(k),id=s?ideal(s):0;return Math.max(mk(day[k]),id?Math.min(1,(Number(mins[k])||0)/id):0)};
   if(area==='hoy')return dayProgress(date)/100;
   if(area==='habitos')return HABITS.reduce((t,h)=>t+mk(hv(day,h.k)),0)/HABITS.length;
-  const gr=ar=>{const L=stepsFor(date).filter(x=>x.area===ar&&!x.pick&&!x.toggle);const tot=L.reduce((t,x)=>t+x.id,0);return tot?Math.min(1,L.reduce((t,x)=>t+(Number(mins[x.k])||0),0)/tot):0};
+  const gr=ar=>{const L=stepsFor(date).filter(x=>x.area===ar&&!x.pick&&!x.toggle);const tot=L.reduce((t,x)=>t+x.id,0);return tot?Math.min(1,L.reduce((t,x)=>t+minsOf(dayOf(date),x.k),0)/tot):0};
   if(area==='arte')return Math.min(1,Math.max(mk(day.foto),gr('arte'))+0.25*(A.a[date]||0));
   if(area==='lectura')return Math.min(1,(rat('lit')+Math.max(mk(day.est),gr('lectura')))/2+(A.b[date]?0.5:0));
   if(area==='finanzas')return Math.min(1,Math.max(mk(day.emp),gr('finanzas'))*0.7+(A.g[date]?0.3:0));
@@ -1138,8 +1142,8 @@ function convBody(series){const F=S.cf||{};const all=items('conv');
    <div class="cfr"><label class="fx" style="border:0;padding:0"><input type="checkbox" data-act="cclosed"${F.closed?' checked':''}><span>Mostrar las que ya cerraron</span><span></span></label>${up.length?`<button class="btn ghost small" data-act="icsall">📅 ${up.length===1?'Agregar la abierta':'Agregar las '+up.length+' abiertas'} al Calendario</button>`:''}</div></div>
   ${list.length?`<div class="scroll"><table class="ctable"><thead><tr><th>Cierre</th><th>Convocatoria</th><th>Tipo</th><th>Costo</th><th>Premio</th><th>Proyecto</th><th>Estado</th><th></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`:'<div class="empty">No hay convocatorias con estos filtros.</div>'}
   ${D?'':`<details><summary>Agregar una convocatoria a mano</summary>${form(null)}</details>`}`}
-function hourPicker(g,P,date){const dd=date?` data-date="${date}"`:'';const dte=date||today();const et=dte>=ETAPA2;const H=(P[g]&&!Array.isArray(P[g]))?P[g]:{};const min=et?blockMin(g,dte)/60:Math.round(blockLen(g)/60);const used=ACTS2.reduce((t,a)=>t+(Number(H[a[0]])||0),0);const dw=parse(dte).getDay();
-  return `<div class="pg">${et&&g==='m'&&dw>=1&&dw<=5?trabajoNota(dte):''}<p><b>${g==='m'?'Mañana libre':'Tarde libre'}</b> · llevas <b style="color:var(--ink)">${hFmt(used)}</b> · ${!min?'sin bloque planeado hoy':used>=min?'✓ cumple el plan de '+hFmt(min):'plan: '+hFmt(min)}</p><div class="hpick">${CATS.filter(c=>c.k!=='bien').map(cat=>`<div class="hcat" style="--k:${cat.c}"><span class="hcn">${cat.n}</span>${ACTS2.filter(a=>cat.h.includes(a[2])).map(a=>{const v=Number(H[a[0]])||0;const C=ACOL[a[3]];
+function hourPicker(g,P,date){const dd=date?` data-date="${date}"`:'';const dte=date||today();const et=dte>=ETAPA2;const H=g==='l'?planL(P):(P[g]&&!Array.isArray(P[g]))?P[g]:{};const min=et?blockMin(g,dte)/60:Math.round(blockLen(g)/60);const used=ACTS2.reduce((t,a)=>t+(Number(H[a[0]])||0),0);const dw=parse(dte).getDay();
+  return `<div class="pg">${et&&(g==='m'||g==='l')&&dw>=1&&dw<=5?trabajoNota(dte):''}<p><b>${g==='l'?'Horas libres':g==='m'?'Mañana libre':'Tarde libre'}</b> · llevas <b style="color:var(--ink)">${hFmt(used)}</b> · ${!min?'sin bloque planeado hoy':used>=min?'✓ cumple el plan de '+hFmt(min):'plan: '+hFmt(min)}</p><div class="hpick">${CATS.filter(c=>c.k!=='bien').map(cat=>`<div class="hcat" style="--k:${cat.c}"><span class="hcn">${cat.n}</span>${ACTS2.filter(a=>cat.h.includes(a[2])).map(a=>{const v=Number(H[a[0]])||0;const C=ACOL[a[3]];
     return `<div class="hrow${v?' on':''}" style="--c:${C.m};--cd:${C.d}"><span class="hn"><i></i>${esc(a[1])}</span><span class="hb"><button data-act="hplan"${dd} data-g="${g}" data-k="${a[0]}" data-d="-1" aria-label="Quitar ${et?'media hora':'una hora'} a ${esc(a[1])}"${v?'':' disabled'}>−</button><b>${v?hFmt(v):'—'}</b><button data-act="hplan"${dd} data-g="${g}" data-k="${a[0]}" data-d="1" aria-label="Sumar ${et?'media hora':'una hora'} a ${esc(a[1])}">+</button></span></div>`}).join('')}</div>`).join('')}</div></div>`}
 /* Hoy: montaña del día con curvas de nivel */
 function dayMountain(ST,day){const small=innerWidth<640;const W=900,H=430,base=392,top=58,cx=470,wl=360,wr=330;const hy=h=>base-(base-top)*h;
@@ -1194,7 +1198,7 @@ function hoyLists(t,day){const T=items('tarea');const tm=tomorrow();
   <section class="tmw">${sec(3,'Prepara mañana · '+cap(DIAS[dn.getDay()])+' '+dn.getDate()+' de '+MESES[dn.getMonth()])}
    <p class="muted" style="margin:-4px 0 14px;font-size:15px">Antes de dormir, deja lista la lista de mañana y cómo repartirás tus horas libres. Mañana la encuentras arriba, lista para chequear.</p>
    <div class="grid2"><div><div class="tlist">${man.length?man.map(x=>taskRow(x,t,true)).join(''):'<div class="empty">Aún no hay nada para mañana.</div>'}</div>${taskForm(tm,'Algo que harás mañana')}</div>
-   <div><p class="kicker" style="margin:0 0 10px">Horas libres de mañana</p>${hourPicker('m',P2,tm)}${hourPicker('t',P2,tm)}</div></div></section>`}
+   <div><p class="kicker" style="margin:0 0 10px">Horas libres de mañana</p>${tm>=ETAPA2?hourPicker('l',P2,tm):hourPicker('m',P2,tm)+hourPicker('t',P2,tm)}</div></div></section>`}
 /* Semana tipo: rotación de los proyectos en mañanas y tardes libres */
 const SEMANA_V2={1:{m:{escb:2,jardin:1},t:{arq:3}},2:{m:{escb:2,jardin:1},t:{foto:3}},3:{m:{escb:2,jardin:1},t:{arq:2,trab:2}},4:{m:{escb:2,jardin:1},t:{arq:3}},5:{m:{escb:2,jardin:1},t:{arq:2,trab:2}},6:{m:{foto:3},t:{foto:2,jardin:1}},0:{m:{escb:1,jardin:1,foto:1},t:{arq:3}}};
 const SEMANA_BASE={1:{m:{trab:4},t:{foto:1.5,lect:1.5}},2:{m:{trab:4},t:{foto:1.5,lect:1.5}},3:{m:{trab:4},t:{foto:1.5,lect:1.5}},4:{m:{trab:4},t:{foto:1.5,lect:1.5}},5:{m:{trab:4},t:{foto:1.5,lect:1.5}},6:{m:{foto:3},t:{}},0:{m:{},t:{}}};
@@ -1330,14 +1334,14 @@ function vPausa(t,p,day){return `${etapaBanner()}<div class="pausadia"><p class=
   <p class="muted" style="font-size:13px">Este día no cuenta en tus porcentajes ni rompe tus rachas.</p></div>${pausasEditor()}`}
 /* Hoy en escritorio: cada franja con su panel al lado, a la misma altura */
 function hoyList(ST,day,P,panelFor){
-  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana fija','',1],['d','Día','',0],['nf','Noche fija','',1]]:[['mf','Mañana fija','6:00 – 7:30',1],['m','Mañana libre','8:00 – 12:00',0],['t','Tarde libre','14:00 – 17:00',0],['nf','Noche fija','',1]];
+  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana fija','',1],['d','Día','',0],['nf','Noche fija','',1]]:[['mf','Mañana fija','6:00 – 7:30',1],['m','Mañana libre','8:00 – 12:00',0],['t','Tarde libre','14:00 – 17:00',0],['l','Horas libres','mañana o tarde · tú decides cuándo',0],['nf','Noche fija','',1]];
   const cur=ST.find(s=>!s.pick&&stepPct(s,day)<100);const selK=S.step&&ST.some(s=>s.k===S.step&&!s.pick)?S.step:(cur?cur.k:null);
   return `<div class="hlist">${GL.map(([g,n,h,fx])=>{const L=ST.filter(s=>s.grp===g);if(!L.length)return '';
-    const rows=L.filter(s=>!s.pick).map(s=>{const A={m:(catOfH(hOfMinKey(s.k,today()))||{}).c||'var(--hot)'};const pc=stepPct(s,day);const mins=Number((day.mins||{})[s.k])||0;const on=s.k===selK;
+    const rows=L.filter(s=>!s.pick).map(s=>{const A={m:(catOfH(hOfMinKey(s.k,today()))||{}).c||'var(--hot)'};const pc=stepPct(s,day);const mins=minsOf(day,s.k);const on=s.k===selK;
       return `<button class="hrow2${on?' on':''}" data-act="step" data-k="${s.k}" aria-expanded="${on}" style="--c:${A.m}"><i></i><span class="nm">${esc(s.n)}</span><span class="mt">${s.toggle?(day[s.k]?'Hecho':'Pendiente'):esc(hm(mins))+' / '+esc(hm(s.id))}</span><span class="pc">${pc}%</span><span class="bar2"><b style="width:${pc}%"></b></span></button>${on?panelFor(s):''}`}).join('');
-    return `<section class="hband"><div class="hh2"><b>${n}</b>${h?`<span>${h}</span>`:''}<span class="fx2">${fx?'Fijo':'Tú eliges'}</span></div>${(g==='m'||g==='t')?hourPicker(g,P):''}${rows}</section>`}).join('')}</div>`}
+    return `<section class="hband"><div class="hh2"><b>${n}</b>${h?`<span>${h}</span>`:''}<span class="fx2">${fx?'Fijo':'Tú eliges'}</span></div>${(g==='m'||g==='t'||g==='l')?hourPicker(g,P):''}${rows}</section>`}).join('')}</div>`}
 function hoyBands(ST,day,P,sal,chip,panelFor){const W=900,mx=24,fs=19;const t=today();
-  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:(t>=ETAPA2?[['mf','Mañana fija · 6:00 a 7:30',1],['m','Mañana libre · 8:00 a 12:00',0],['t','Tarde libre · 14:00 a 17:00',0],['nf','Noche fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]]);
+  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:(t>=ETAPA2?[['mf','Mañana fija · 6:00 a 7:30',1],['m','Mañana libre · 8:00 a 12:00',0],['t','Tarde libre · 14:00 a 17:00',0],['l','Horas libres · mañana o tarde',0],['nf','Noche fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]]);
   const bands=GL.map(([g,l,fx])=>({g,l,fx,steps:ST.map((s,i)=>({s,i})).filter(o=>o.s.grp===g)})).filter(b=>b.steps.length);
   const cur=ST.findIndex(s=>!s.pick&&stepPct(s,day)<100);let inX=null,inCol=null,html='';
   bands.forEach((b,bi)=>{const n=b.steps.length;const rOf=s=>s.fixed?Math.min(54,(W-2*mx)/n*0.3):Math.min(112,46+Math.sqrt(s.id||0)*3.9);
@@ -1382,7 +1386,7 @@ function vHoy(){
     if(parse(t).getDay()===0)return `${etapaBanner()}<div class="descanso"><p class="kicker">Domingo</p><h2>Descanso.</h2><p class="lead">Hoy solo toca la revisión de la semana. Lo demás espera al lunes.</p></div>${revisionBlock(t)}${hoyLists(t,day)}${vSemana(t)}${pausasEditor()}`}const ST=stepsFor(t);const P=planDe(t);const sal=Array.isArray(P.m)&&P.m.includes('salida');
   const bm=blockLen('m'),bt=blockLen('t');const small=innerWidth<640;const W=small?600:900,m=small?16:24,mx=small?78:24;
   // filas: franjas fijas y libres, en zigzag
-  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:(t>=ETAPA2?[['mf','Mañana fija · 6:00 a 7:30',1],['m','Mañana libre · 8:00 a 12:00',0],['t','Tarde libre · 14:00 a 17:00',0],['nf','Noche fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]]);
+  const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:(t>=ETAPA2?[['mf','Mañana fija · 6:00 a 7:30',1],['m','Mañana libre · 8:00 a 12:00',0],['t','Tarde libre · 14:00 a 17:00',0],['l','Horas libres · mañana o tarde',0],['nf','Noche fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]]);
   const per=small?3:6;const rows=[];GL.forEach(([g,l,fx])=>{const L=ST.map((s,i)=>({s,i})).filter(o=>o.s.grp===g);for(let q=0;q<L.length;q+=per)rows.push({g,l:q?'':l,fx,steps:L.slice(q,q+per)})});
   const rOf=s=>s.fixed?Math.min(small?52:54,(W-2*m)/(rows.find(r=>r.steps.some(o=>o.s===s)).steps.length)*0.3):Math.min(small?96:112,(small?40:46)+Math.sqrt(s.id||0)*(small?3.4:3.9));
   let y=0;const pts=[];const heads=[];
@@ -1409,8 +1413,8 @@ function vHoy(){
   const hits=ST.map((s,i)=>{const p=pts[i];return `<button class="hit" data-act="step" data-k="${s.k}" aria-pressed="${S.step===s.k}" aria-label="${esc(s.n)}" style="left:${(p.x-p.r)/W*100}%;top:${(p.y-p.r)/H*100}%;width:${2*p.r/W*100}%;height:${2*p.r/H*100}%"></button>`}).join('');
   // panel: elegir el día + detalle del paso
   const chip=(g,a)=>{const on=(P[g]||[]).includes(a[0]);return `<button data-act="plan" data-g="${g}" data-k="${a[0]}" aria-pressed="${on}" style="--c:${ACOL[a[3]].m};--cd:${ACOL[a[3]].d}">${esc(a[1])}</button>`};
-  const plan=`<div class="dayplan"><p class="kicker" style="margin:0 0 10px">Tu día</p>${hourPicker('m',P)}${hourPicker('t',P)}</div>`;
-  const panelFor=ss=>{const si=ST.indexOf(ss);const sm=Number((day.mins||{})[ss.k])||0;const SA=ACOL[ss.area];const act=S.step===ss.k?'':` data-k="${ss.k}"`;
+  const plan=`<div class="dayplan"><p class="kicker" style="margin:0 0 10px">Tu día</p>${t>=ETAPA2?hourPicker('l',P):hourPicker('m',P)+hourPicker('t',P)}</div>`;
+  const panelFor=ss=>{const si=ST.indexOf(ss);const sm=minsOf(day,ss.k);const SA=ACOL[ss.area];const act=S.step===ss.k?'':` data-k="${ss.k}"`;
   const pst=`style="--red:${SA.d};--bluesoft:color-mix(in srgb,${SA.l} 40%,transparent)"`;
   const p=ss.pick?`<div class="steppanel" ${pst}><div style="font-size:20px;font-weight:700">${esc(ss.n)}</div><p class="muted" style="margin:4px 0 0">Elige arriba qué harás en este bloque.</p></div>`
    :ss.toggle?`<div class="steppanel" ${pst}><div class="muted" style="font-weight:700">${pad(si+1)} · ${ss.fixed?'fijo':'libre'}</div><div style="font-size:22px;font-weight:700">${esc(ss.n)}</div><div class="btns"><button class="btn ${day[ss.k]?'ghost':'red'}" data-act="togstep" data-k="${ss.k}">${day[ss.k]?'Desmarcar':'Lo logré'}</button></div></div>`
@@ -1421,7 +1425,7 @@ function vHoy(){
   const nx=ST.find(x=>!x.pick&&stepPct(x,day)<100);const pk=ST.some(x=>x.pick);
   const dd=parse(t),hrs=Object.values(day.mins||{}).reduce((a,v)=>a+(Number(v)||0),0)/60,spx=sprintDe(t),nA=Math.max(0,dDiff(APLICAR,t));
   return `${poster({l:dayProgress(t)+PCT,lh:true,lk:dd.getDate()+' de '+esc(MESES[dd.getMonth()])+' de '+dd.getFullYear(),t:esc(DIAS[dd.getDay()]),r:hFmt(hrs).replace(' h','<small style="display:inline;font-size:.4em;letter-spacing:0;margin:0 0 0 4px">h</small>'),rk:'registradas hoy',
-    chart:dialSvg(ST,day,t),cw:600,sl:'Fijo · libre · libre · fijo',sr:'Reloj de 24 horas',
+    chart:capsSvg(ST,day),cw:680,sl:'Fijo · libre · fijo',sr:'Avance por actividad',
     fl:dayProgress(t)>=100?'<strong>Llegaste a la cima del día.</strong>':nx?`Siguiente: <strong>${esc(nx.n)}</strong>${pk?' · <em>aún hay horas por elegir</em>':''}`:'',
     fr:spx?`${spx.cur?'Sprint':'Próximo'}: <strong>${esc(spx.s.n)}</strong> · <em>${nA} días</em> para aplicar`:''})}${weekRings(t)}
   ${hoyList(ST,day,P,panelFor)}
@@ -1900,13 +1904,37 @@ function orbitSvg(mp){const W=720,C=360,N=HABITS.length;const R=i=>128+i*44;cons
 
 /* Hoy: reloj de 24 horas con las franjas del día */
 const BANDH={mf:[6,7.5,'Mañana fija'],m:[8,12,'Mañana libre'],t:[14,17,'Tarde libre'],nf:[21,22,'Noche'],d:[8,17,'Día']};
+/* Hoy: una cápsula por actividad que se llena a medida que avanzas */
+const CAPN={ej:'Ejercicio',escb:'Libro',cel:'Sin celular',lit:'Lectura',cie:'Cierre',trab:'Portafolio',foto:'Bogotá 2D',lect:'Arte Joven'};
+function capsSvg(ST,day){const L=ST.filter(s=>!s.pick);if(!L.length)return '';
+  const GN={mf:'MAÑANA',m:'MAÑANA LIBRE',t:'TARDE LIBRE',l:'MAÑANA O TARDE',nf:'NOCHE',d:'DÍA'};
+  const groups=[];L.forEach(s=>{const g=groups[groups.length-1];if(g&&g.g===s.grp)g.L.push(s);else groups.push({g:s.grp,L:[s]})});
+  const sm=innerWidth<640;const W=sm?440:680,gap=sm?18:34,n=L.length,slot=Math.min(96,(W-gap*(groups.length-1))/n),cw=Math.min(56,slot*0.62);
+  const used=slot*n+gap*(groups.length-1);let x=(W-used)/2;const top=sm?84:96,ch=sm?200:236,H=top+ch+(sm?118:92);
+  const nx=L.find(s=>stepPct(s,day)<100);let out='',heads='';
+  groups.forEach(G=>{const x0=x;G.L.forEach(s=>{const cx=x+slot/2;const pc=stepPct(s,day);const col=(catOfH(hOfMinKey(s.k,today()))||{}).c||'var(--hot)';
+      const fh=ch*pc/100,x1=cx-cw/2,r=cw/2;const id='cp'+s.k.replace(/\W/g,'');const done=pc>=100,isNx=nx&&nx.k===s.k;
+      const mins=minsOf(day,s.k);const cm=v=>v<60?v+' min':(Math.round(v/6)/10+'').replace('.',',')+' h';const sub=s.toggle?(day[s.k]?'hecho':'pendiente'):(done?cm(s.id):cm(mins)+' de '+cm(s.id));
+      const nm=CAPN[s.k.startsWith('l_')?s.k.slice(2):s.k]||s.s||s.n;
+      out+=`<g data-act="step" data-k="${s.k}" style="cursor:pointer" role="button" aria-label="${esc(s.n)}: ${pc}%">
+        <clipPath id="${id}"><rect x="${x1}" y="${top}" width="${cw}" height="${ch}" rx="${r}"/></clipPath>
+        <rect x="${x-2}" y="${top-50}" width="${slot+4}" height="${ch+130}" fill="transparent"/>
+        <rect x="${x1}" y="${top}" width="${cw}" height="${ch}" rx="${r}" fill="var(--dot)" opacity=".75"/>
+        ${pc?`<rect x="${x1}" y="${top+ch-fh}" width="${cw}" height="${fh}" fill="${col}" clip-path="url(#${id})"/>`:''}
+        ${isNx?`<rect x="${x1-6}" y="${top-6}" width="${cw+12}" height="${ch+12}" rx="${r+6}" fill="none" stroke="var(--hot)" stroke-width="3"/>`:''}
+        ${done?`<path d="M${cx-10} ${top+r} l7 7 l13 -14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+        <text x="${cx}" y="${top-16}" text-anchor="middle" font-size="${sm?19:24}" font-weight="800" fill="${isNx?'var(--hot)':'var(--ink)'}">${pc}<tspan font-size="${sm?11:14}">%</tspan></text>
+        ${sm?`<text transform="translate(${cx+6} ${top+ch+16}) rotate(-90)" text-anchor="end" font-size="17" font-weight="700" fill="var(--ink)">${esc(nm)}</text>`:`<text x="${cx}" y="${top+ch+32}" text-anchor="middle" font-size="${slot<80?15:17}" font-weight="700" fill="var(--ink)">${esc(nm)}</text>
+        <text x="${cx}" y="${top+ch+56}" text-anchor="middle" font-size="13" fill="var(--soft)">${esc(sub.split(' de ')[0])}</text>${sub.includes(' de ')?`<text x="${cx}" y="${top+ch+74}" text-anchor="middle" font-size="13" fill="var(--soft)">de ${esc(sub.split(' de ')[1])}</text>`:''}`}</g>`;x+=slot});
+    heads+=`<line x1="${x0+6}" x2="${x-6}" y1="${sm?14:22}" y2="${sm?14:22}" stroke="var(--ink)" stroke-width="${G.g==='l'?1.5:2}"${G.g==='l'?' stroke-dasharray="4 5"':''}/><text x="${x0+(sm?2:6)}" y="${sm?34:44}" font-size="${sm?12:13}" font-weight="800" letter-spacing="${sm?.6:1.6}" fill="var(--soft)">${sm?({mf:'MAÑANA',l:'MAÑANA O TARDE',nf:'NOCHE'})[G.g]||GN[G.g]||'':GN[G.g]||''}</text>`;x+=gap});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Avance de cada actividad de hoy" style="width:100%;height:auto">${heads}${out}</svg>`}
 function dialSvg(ST,day,t){const W=720,C=360,R=236,th=40;const ang=h=>-90+h*15;const rad=h=>ang(h)*Math.PI/180;const mins=day.mins||{};
   let g=SVGDEFS+`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="var(--ink)" stroke-opacity=".14"/>`;
   g+=`<path d="${arcPath(C,C,R+th/2+10,ang(22.5),ang(29.5))}" fill="none" stroke="var(--navy)" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 6"/>${T(C+Math.cos(rad(2))*(R-th),C+Math.sin(rad(2))*(R-th)+4,'DORMIR',{a:'middle',fs:11})}`;
   for(let h=0;h<24;h++){const a=rad(h),r1=R+th/2+3,r2=r1+(h%6?5:11);g+=`<line x1="${C+r1*Math.cos(a)}" y1="${C+r1*Math.sin(a)}" x2="${C+r2*Math.cos(a)}" y2="${C+r2*Math.sin(a)}" stroke="var(--ink)" stroke-opacity="${h%6?.25:.6}"/>`;
     if(!(h%6)){const r3=R+th/2+36;g+=T(C+r3*Math.cos(a),C+r3*Math.sin(a)+4,h+':00',{a:'middle',fs:12})}}
   Object.keys(BANDH).filter(k=>ST.some(s=>s.grp===k)).forEach(k=>{const [h0,h1,nm]=BANDH[k];const L=ST.filter(s=>s.grp===k);let got=0,tot=0;
-    L.forEach(s=>{const id=s.toggle?30:s.id;if(!id)return;tot+=id;got+=s.toggle?(day[s.k]?30:0):Math.min(Number(mins[s.k])||0,id)});const p=tot?got/tot:0;
+    L.forEach(s=>{const id=s.toggle?30:s.id;if(!id)return;tot+=id;got+=s.toggle?(day[s.k]?30:0):Math.min(minsOf(day,s.k),id)});const p=tot?got/tot:0;
     const dom=L.filter(s=>!s.toggle).sort((a,b)=>(b.id||0)-(a.id||0))[0]||L[0];const K=catOfH(dom.pick?(dom.k==='pick_m'?'emp':'foto'):hOfMinKey(dom.k,t))||CATS[0];const A={l:K.l,m:K.c};
     const q0=ang(h0)+4.2,q1=Math.max(q0+.1,ang(h1)-4.2);g+=`<path d="${arcPath(C,C,R,q0,q1)}" fill="none" stroke="${A.l}" stroke-width="${th}" stroke-linecap="round"/>`;
     if(p>0)g+=`<path d="${arcPath(C,C,R,q0,q0+.1+(q1-q0-.1)*p)}" fill="none" stroke="${A.m}" stroke-width="${th}" stroke-linecap="round"/>`;
@@ -1984,7 +2012,7 @@ function diaTipo(dw){const W=semana()[dw]||{m:{},t:{}};const B=[];
   B.push({h0:6,h1:6.5,n:'Ejercicio',c:catC('ej'),a:'Bienestar · mínimo 15 min'});
   if(dw>=1&&dw<=5)B.push({h0:6.5,h1:6.75,n:'Escritura del libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'});
   B.push({h0:6,h1:7,n:'Primera hora sin celular',c:'var(--hot)',a:'Interruptor, no cuenta como hábito',line:true});
-  [['m',8],['t',14]].forEach(([g,h])=>{let x=h;ORDEN_PROY.filter(k=>Number((W[g]||{})[k])).forEach(k=>{const a=actOf(k),v=Number(W[g][k]);B.push({h0:x,h1:x+v,n:a[1],c:catC(a[2]),a:(catOfH(a[2])||{n:''}).n+' · '+hFmt(v)});x+=v})});
+  [['m',8],['t',14]].forEach(([g,h])=>{let x=h;ORDEN_PROY.filter(k=>Number((W[g]||{})[k])).forEach(k=>{const a=actOf(k),v=Number(W[g][k]);B.push({h0:x,h1:x+v,n:a[1],c:catC(a[2]),a:(catOfH(a[2])||{n:''}).n+' · '+hFmt(v)+' · mañana o tarde, como te funcione'});x+=v})});
   B.push({h0:PLAN_NOCHE,h1:PLAN_NOCHE+.5,n:'Lectura de literatura',c:catC('lit'),a:'Bienestar · mínimo 10 min'});
   B.push({h0:PLAN_NOCHE+.5,h1:PLAN_NOCHE+2/3,n:'Cierre del día · prepara mañana',c:'var(--ink)',a:'10 min: lista de mañana'});
   return B}
@@ -2022,7 +2050,7 @@ function vPlan(){const t=today();const W=semana();const nA=Math.max(0,dDiff(APLI
   const fin=nvFin(t,Math.max(0,NV_TOTAL-Object.keys(S.nov||{}).reduce((s,k)=>s+nvW(k),0)),NV_DAY);
   return `${poster({l:String(nA),lh:nA<=14,t:'Plan',r:String(lab),lk:'días para aplicar · 1 de marzo',rk:'días de trabajo',chart:`<div class="ptipos">${tipos.map(tipoHtml).join('')}</div>`,cw:980,
      fl:`Quedan <strong>${hFmt(hT)}</strong> de portafolio y <strong>${hFmt(hA)}</strong> de arte antes de aplicar`,fr:`<button class="btn small" data-act="icsplan">Pasar todo a mi calendario</button>`})}
-  <p class="note">El botón descarga un archivo .ics: en el iPhone ábrelo y elige «Agregar todo». Trae los bloques de cada tipo de día hasta el 1 de marzo (sin los días de viaje), los sprints, la pausa y el día de aplicar. Si cambias la semana tipo en Hoy, vuelve a descargarlo.</p>
+  <p class="note">El botón descarga un archivo .ics: en el iPhone ábrelo y elige «Agregar todo». Trae los bloques de cada tipo de día hasta el 1 de marzo (sin los días de viaje), los sprints, la pausa y el día de aplicar. Las horas de Portafolio y Arte son flexibles: el calendario las ubica en un horario sugerido, pero puedes hacerlas en la mañana o en la tarde y registrarlas igual en Hoy. Si cambias la semana tipo en Hoy, vuelve a descargarlo.</p>
   ${sec(1,'Metas de la etapa')}<div class="stats">
    ${HABITS.map(h=>`<a class="stat" href="#habitos"><b>${habMeta(h.k)}${PCT}</b><span><i style="background:${catC(h.k)}"></i>${esc(h.n)}<small>de los días del mes · cuenta desde ${esc(hm(HMIN[h.k]))}</small></span></a>`).join('')}
    <a class="stat" href="#trabajo"><b>${SPRINTS.filter(s=>!s.opt).reduce((a,s)=>a+s.e.length,0)}</b><span>entregables del portafolio<small>listos antes del 28 de febrero, en ${SPRINTS.filter(s=>s.d1&&!s.opt).length} sprints</small></span></a>
@@ -2086,14 +2114,14 @@ document.addEventListener('click',e=>{
   else if(a==='rjump'){e.preventDefault();const el=[...app.querySelectorAll('.rgroup')].find(x=>x.dataset.g===b.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})}
   else if(a==='rtag'){const r=byId(id);if(r){const f=b.dataset.f,v=b.dataset.v;const cur=[...(r[f]||[])];const i=cur.indexOf(v);if(i>=0)cur.splice(i,1);else cur.push(v);patch(id,{[f]:cur});render(true)}}
   else if(a==='step'){S.step=b.dataset.k;render(true);if(innerWidth<860){const el=app.querySelector('.steppanel');if(el)el.scrollIntoView({block:'center'})}}
-  else if(a==='mins'||a==='minsfull'||a==='minszero'){const day=dayOf(t);const AS=activeSteps();const cur=AS.findIndex(s=>!s.pick&&stepPct(s,day)<100);const k=b.dataset.k||S.step||(cur>=0?AS[cur].k:AS[0].k);const s=AS.find(x=>x.k===k);if(!s||s.pick)return;const m=Number((day.mins||{})[k])||0;
+  else if(a==='mins'||a==='minsfull'||a==='minszero'){const day=dayOf(t);const AS=activeSteps();const cur=AS.findIndex(s=>!s.pick&&stepPct(s,day)<100);const k=b.dataset.k||S.step||(cur>=0?AS[cur].k:AS[0].k);const s=AS.find(x=>x.k===k);if(!s||s.pick)return;const m=minsOf(day,k);
     setMins(t,k,a==='minsfull'?Math.max(m,s.id):a==='minszero'?0:m+Number(b.dataset.v))}
   else if(a==='tchk'){const it=byId(id);if(it){patch(id,it.done?{done:false,doneAt:''}:{done:true,doneAt:new Date().toISOString()});render(true)}}
   else if(a==='tact'){S.tact={...(S.tact||{}),[b.dataset.date]:b.dataset.k};b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
   else if(a==='icsweek'){icsSemana()}
   else if(a==='icsplan'){planIcs()}
   else if(a==='pzdel'){const c=structuredClone(S.conf||{});const P=pausas().slice();P.splice(Number(b.dataset.i),1);c.pausas=P;saveConf(c)}
-  else if(a==='hplan'){const g=b.dataset.g,k=b.dataset.k,d=Number(b.dataset.d);const dte=b.dataset.date||t;editDay(dte,day=>{let P=day.plan;if(!P||isOldPlan(P))P=planDe(dte);if(isOldPlan(P))P={m:{},t:{}};const H={...(P[g]||{})};const v=Math.max(0,Math.min(12,(Number(H[k])||0)+d*(dte>=ETAPA2?0.5:1)));if(v)H[k]=v;else delete H[k];P={...P,[g]:H};day.plan=P});S.step=null}
+  else if(a==='hplan'){const g=b.dataset.g,k=b.dataset.k,d=Number(b.dataset.d);const dte=b.dataset.date||t;editDay(dte,day=>{let P=day.plan;if(!P||isOldPlan(P))P=planDe(dte);if(isOldPlan(P))P={m:{},t:{}};if(g==='l'){const Mh={...(P.m||{})},Th={...(P.t||{})};const st=0.5;if(d>0){if((Number(Mh[k])||0)+(Number(Th[k])||0)<12)Mh[k]=(Number(Mh[k])||0)+st}else{if(Number(Th[k])>0){Th[k]=Number(Th[k])-st;if(Th[k]<=0)delete Th[k]}else if(Number(Mh[k])>0){Mh[k]=Number(Mh[k])-st;if(Mh[k]<=0)delete Mh[k]}}P={...P,m:Mh,t:Th};day.plan=P;return}const H={...(P[g]||{})};const v=Math.max(0,Math.min(12,(Number(H[k])||0)+d*(dte>=ETAPA2?0.5:1)));if(v)H[k]=v;else delete H[k];P={...P,[g]:H};day.plan=P});S.step=null}
   else if(a==='plan'){const g=b.dataset.g,k=b.dataset.k;editDay(t,day=>{const P=day.plan||{m:[],t:[]};let L=[...(P[g]||[])];if(L.includes(k))L=L.filter(x=>x!==k);else if(k==='salida')L=['salida'];else{L=L.filter(x=>x!=='salida');L.push(k);if(L.length>2)L.shift()}P[g]=L;day.plan=P});S.step=null}
   else if(a==='togstep'){const k=b.dataset.k||'cel';editDay(t,day=>{if(day[k])delete day[k];else day[k]='full'})}
   else if(a==='nday'){S.nday=b.dataset.v;render(true);const el=app.querySelector('[data-form=novela]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
