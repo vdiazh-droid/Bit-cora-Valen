@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-19-1">
+<meta name="app-version" content="2026-12-19-2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -694,6 +694,49 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 .pwh{font-size:13px;color:var(--soft);text-align:right;line-height:1.5}.pwh b{color:var(--ink);font-weight:600}
 @media(max-width:700px){.pwk{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px}.pdots{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(7,minmax(0,1fr))}.pdots i{width:100%;height:auto;aspect-ratio:1}.prow2{grid-template-columns:100px minmax(0,1fr);gap:10px}.pbar .tk:nth-of-type(even){display:none}}
 @media(max-width:600px){nav{grid-template-columns:repeat(5,auto)!important}}
+
+/* Plan · calendario en columnas */
+.pcal{display:grid;grid-template-columns:44px repeat(3,1fr);gap:0 8px;text-align:left}
+.pcax{position:relative;margin-top:34px}.pcax span{position:absolute;right:2px;transform:translateY(-6px);font:500 12px/1 var(--mono);color:var(--soft)}
+.pchd{height:34px;font:800 14px/1 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.pcbody{position:relative}.pcbody>i{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.pcb{position:absolute;left:0;right:0;border-radius:10px;background:var(--c);color:#161616;padding:0 8px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:12px}
+.pcb b{font:700 13px/1.05 'Inter Tight',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcb span{font:500 12px/1.2 'Inter Tight',sans-serif;opacity:.75}
+.pcb.fl{background:repeating-linear-gradient(135deg,var(--c) 0 9px,color-mix(in srgb,var(--c) 72%,var(--bg)) 9px 14px)}
+.pcb.dk{color:var(--bg)}
+.pcleg{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--soft)}.pcleg i{display:inline-block;width:16px;height:12px;border-radius:4px;background:var(--ink);vertical-align:-1px;margin-right:6px}
+.pcleg i.fl{background:repeating-linear-gradient(135deg,var(--soft) 0 4px,transparent 4px 7px)}
+@media(max-width:640px){.pcal{grid-template-columns:38px repeat(3,1fr);gap:0 5px}.pcb{padding:1px 5px;border-radius:7px}.pcb b{font-size:12px}.pcb span{font-size:11px}.pchd{font-size:12px}}
+
+/* Inicio · aspectos ordenados de mejor a peor */
+.asp{display:flex;flex-direction:column;gap:26px;text-align:left}
+.asr{display:block;color:inherit;text-decoration:none}
+.ash{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.asn{font:800 clamp(20px,4.6vw,30px)/1 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.asn em{font:700 12px/1 'Inter Tight',sans-serif;font-style:normal;text-transform:none;letter-spacing:0;background:var(--hot);color:#fff;border-radius:99px;padding:6px 10px}
+.ash b{font:800 clamp(40px,9vw,64px)/.9 'Inter Tight',sans-serif;letter-spacing:-.04em;color:var(--ink)}.ash b small{font-size:.42em;letter-spacing:0;margin-left:2px}
+.asr:not(.top) .ash b{color:var(--soft)}
+.asb{position:relative;height:30px;border-radius:99px;background:var(--dot);margin-top:10px;overflow:visible}
+.asb u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--c)}
+.asb s,.asleg s{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.ass{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--soft)}.ass b{color:var(--ink);font-weight:700}.ass .up{color:var(--ink)}.ass .dn{color:var(--hot)}
+.asleg{position:relative;margin:0;padding-left:16px;font-size:13px;color:var(--soft)}.asleg s{top:1px;bottom:1px;left:2px}
+
+/* Lectura · libros por año */
+.lyrs{display:flex;flex-direction:column;gap:10px;text-align:left}
+.lyr{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.lyr>span{font:600 15px/1 'Inter Tight',sans-serif;color:var(--soft)}.lyr>b{font:800 22px/1 'Inter Tight',sans-serif;text-align:right}
+.lyb{position:relative;height:22px}.lyb u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--m,#9a7bff)}
+.lyb s{position:absolute;right:8%;top:-3px;bottom:-3px;width:10px;background:var(--bg);transform:skewX(-20deg)}
+.lyb em{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.lyr.cur>span,.lyr.cur>b{color:var(--hot)}.lyr.cur .lyb u{background:var(--hot)}
+.lmeta{max-width:620px;margin:0 auto 22px;text-align:left}.lmb{position:relative;height:26px;border-radius:99px;background:var(--dot)}.lmb u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--hot)}
+.lmb s{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}.lmeta p{font-size:14px;color:var(--soft);margin:10px 0 0}.lmeta p b{color:var(--ink)}
+.lylist details{border-top:1px solid var(--line)}.lylist summary{display:flex;justify-content:space-between;gap:12px;padding:14px 0;cursor:pointer;list-style:none}
+.lylist summary b{font:800 20px/1 'Inter Tight',sans-serif}.lylist summary span{color:var(--soft);font-size:14px}
+.lylist ol{margin:0 0 16px;padding-left:26px}.lylist li{padding:5px 0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.lylist .lt{font-weight:600}.lylist .la{font-size:13px;color:var(--soft)}.lfav{font-style:normal;color:var(--hot)}
+@media(max-width:640px){.lyr{grid-template-columns:96px 1fr 34px;gap:8px}.lyr>span{font-size:13px}.lyr>b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -717,8 +760,8 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-19-1"></script>
-<script src="store.js?v=2026-12-19-1"></script>
+<script src="config.js?v=2026-12-19-2"></script>
+<script src="store.js?v=2026-12-19-2"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -732,7 +775,7 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 /* ---------- datos fijos ---------- */
 const HABITS=[
 {k:'ej',n:'Ejercicio'},{k:'lit',n:'Lectura de literatura'},
-{k:'emp',n:'Portafolio y empleo'},{k:'foto',n:'Arte'},{k:'escb',n:'Escritura del libro'}];
+{k:'emp',n:'Portafolio y empleo'},{k:'foto',n:'Arte'},{k:'escb',n:'Escritura del libro'},{k:'med',n:'Meditación'}];
 const FRANJAS={m:'Mañana · fija',d:'Día · flexible',n:'Noche · fija'};
 const STEPS=[
 {k:'ej',f:'m',n:'Ejercicio',s:'Ejercicio',ideal:30,min:15},
@@ -769,10 +812,12 @@ const ETAPA2='2026-12-18',APLICAR='2027-03-01';
 const STEPS3=[
 {k:'ej',f:'m',n:'Ejercicio',s:'Ejercicio',ideal:30,min:15},
 {k:'escb',f:'m',n:'Escritura del libro',s:'Escritura libro',ideal:15,min:15,lv:true},
-{k:'cel',f:'m',n:'Primera hora sin celular',s:'Sin celular',toggle:true},
+{k:'med',f:'m',n:'Meditación',s:'Meditación',ideal:10,min:5},
 {k:'lit',f:'n',n:'Lectura de literatura',s:'Lectura de literatura',ideal:30,min:10},
 {k:'cie',f:'n',n:'Cierre del día · prepara mañana',s:'Cierre del día',ideal:10,min:5}];
-const HMIN={ej:15,escb:15,lit:10,emp:60,foto:60};
+const HMIN={ej:15,escb:15,lit:10,emp:60,foto:60,med:5};
+/* hábitos que vuelven a contar desde una fecha: los días anteriores no los bajan */
+const HSTART={med:'2026-12-19'};const hDesde=(L,k)=>HSTART[k]?L.filter(x=>x>=HSTART[k]):L;
 const hv=(day,k)=>day[k]||(k==='escb'&&!day.escb?day.esc:undefined);
 const PAUSA_DEF=[{desde:'2026-12-25',hasta:'2027-01-10',motivo:'Viaje a Turquía'}];
 const pausas=()=>{const p=(S.conf||{}).pausas;return Array.isArray(p)?p:PAUSA_DEF};
@@ -852,7 +897,7 @@ const sum=a=>a.reduce((s,g)=>s+(Number(g.amount)||0),0);
 const gastosMes=ym=>S.gastos.filter(g=>(g.date||'').slice(0,7)===ym).sort((a,b)=>a.date<b.date?1:-1);
 const areaOf=cat=>CAT_FOTO.includes(cat)?'foto':'personal';
 const catColor=cat=>{let i=CAT_FOTO.indexOf(cat);if(i>=0)return FOTO_C[i%FOTO_C.length];i=CAT_PER.indexOf(cat);return PER_C[(i<0?0:i)%PER_C.length]};
-function monthPct(ym){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const t=today();const ds=[...Array(n)].map((_,i)=>ym+'-'+pad(i+1)).filter(x=>x<=t&&!enPausa(x));const r={};HABITS.forEach(h=>{r[h.k]=ds.length?Math.round(ds.filter(x=>hv(dayOf(x),h.k)).length/ds.length*100):0});return r}
+function monthPct(ym){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const t=today();const ds=[...Array(n)].map((_,i)=>ym+'-'+pad(i+1)).filter(x=>x<=t&&!enPausa(x));const r={};HABITS.forEach(h=>{const D=hDesde(ds,h.k);r[h.k]=D.length?Math.round(D.filter(x=>hv(dayOf(x),h.k)).length/D.length*100):0});return r}
 function dayProgress(date){const day=dayOf(date),mins=day.mins||{};let got=0,tot=0;stepsFor(date).forEach(s=>{const id=s.toggle?30:s.id;if(!id)return;tot+=id;got+=s.toggle?(day[s.k]?30:0):Math.min(minsOf(day,s.k),id)});return tot?Math.round(got/tot*100):0}
 const stepPct=(s,day)=>s.pick?0:s.toggle?(day[s.k]?100:0):(s.id?Math.min(100,Math.round(minsOf(day,s.k)/s.id*100)):0);
 /* plan del bloque libre: horas de la mañana + la tarde por actividad */
@@ -1241,7 +1286,7 @@ function icsSemana(){const W=semana();const hmz=(S.conf||{}).hm||'08:00',htz=(S.
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='mi-semana.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 /* Aspectos de la vida: bienestar, productividad y pasión */
-const CATS=[{k:'bien',n:'Bienestar',c:'#4d8bff',l:'#c4d9ff',h:['ej','lit']},{k:'prod',n:'Productividad',c:'#ffb02e',l:'#ffe3ad',h:['emp']},{k:'pas',n:'Pasión',c:'#ff5fa8',l:'#ffc9e2',h:['foto','escb']}];
+const CATS=[{k:'bien',n:'Bienestar',c:'#4d8bff',l:'#c4d9ff',h:['ej','lit','med']},{k:'prod',n:'Productividad',c:'#ffb02e',l:'#ffe3ad',h:['emp']},{k:'pas',n:'Pasión',c:'#ff5fa8',l:'#ffc9e2',h:['foto','escb']}];
 const catOfH=h=>CATS.find(c=>c.h.includes(h));
 const hOfMinKey=(k,date)=>{if(k.includes('_')){const L=date&&date<ETAPA2?ACTS2_V2:ACTS2;const a=L.find(x=>x[0]===k.split('_')[1]);return a?a[2]:null}return ({foto2:'foto',esc:'escb'})[k]||k};
 function catStats(ym){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const t=today();const mp=monthPct(ym);
@@ -1436,7 +1481,7 @@ function vHoy(){
 }
 
 /* Hábitos: radar con anillos de cota */
-const META_DEF={ej:60,escb:70,lit:70,emp:70,foto:70};
+const META_DEF={ej:60,escb:70,lit:70,emp:70,foto:70,med:60};
 const habMeta=k=>{const v=((S.conf||{}).meta||{})[k];return v===undefined?(META_DEF[k]||70):Math.max(0,Math.min(100,Number(v)||0))};
 function smoothClosed(P){const n=P.length;let d=`M ${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
   for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];const t=0.18;
@@ -1708,6 +1753,21 @@ function bookCard(b,num){
    <p style="margin:10px 0 0">${delBtn(b.id)}</p>`:`<div class="bquick">${b.status==='quiero'?`<button class="btn small ghost" data-act="bstart" data-id="${esc(b.id)}">Empezar</button>`:''}${b.status==='empezado'?`<button class="btn small red" data-act="bfinish" data-id="${esc(b.id)}">Lo terminé</button>`:''}</div>`}
   </div></div>`;
 }
+/* Libros leídos por año: la lista histórica + los que marcas como leídos en la app (sin duplicar) */
+const LHIST={"antes":[["Ghost Girl","Tonya Hurley"],["Ghost Girl el regreso","Tonya Hurley"],["Hush hush","Becca Fitzpatrick"],["Crescendo","Becca Fitzpatrick"],["Silencio","Becca Fitzpatrick"],["Finale","Becca Fitzpatrick"],["Bajo la misma estrella","Jhon Green"],["Buscando a Alaska","Jhon Green"],["Las ventajas de ser invisible","Stephen Chbosky"],["La broma","Mila Kundera"],["El resplandor","Stephen King"],["Doctor sueño","Stephen King"],["Misery","Stephen King"],["Carrie","Stephen King"],["La torre oscura","Stephen King"],["La milla verde","Stephen King"],["Mr mercedes","Stephen King"],["La tienda","Stephen King"],["Joyland","Stephen King"],["La expedición","Stephen King"],["Colorado kid","Stephen King"],["Blaze","Stephen King"],["Blockade Billy","Stephen King"],["Cujo","Stephen King"],["Cincuenta sombras de Grey","E.L James"],["Cincuenta sombras más oscuras","E.L James"],["Cincuenta sombras liberadas","E.L James"],["Lo mejor de mi","Nicholas Sparks"],["El cuaderno de Noah","Nicholas Sparks"],["Origen","Dan Brown"],["El código da vinci","Dan Brown"],["Inferno","Dan Brown"],["El símbolo perdido","Dan Brown"],["Scorpio city","Mario Mendoza"],["Diario del fin del mundo","Mario Mendoza"],["Lady masacre","Mario Mendoza"],["Relato de un asesino","Mario Mendoza"],["La ciudad de los umbrales","Mario Mendoza"],["Satanás","Mario Mendoza"],["La locura de nuestro tiempo","Mario Mendoza"],["La melancolía de los feos","Mario Mendoza"],["Cobro de sangre","Mario Mendoza"],["Buda blues","Mario Mendoza"],["El psicoanalista","Jhon Katzenbach"],["La historia del loco","Jhon Katzenbach"],["Juicio final","Jhon Katzenbach"],["La tregua","Mario Benedetti"],["El amor , las mujeres y la vida","Mario Benedetti"],["Molly ‘s game","Molly bloom"],["La metamorfosis","Kafka"],["El amor eh los tiempos del cólera","Gabriel García M"],["El Coronel no tiene quien le escriba","Gabriel García M"],["Cien años de soledad","Gabriel García M"],["La hojarasca","Gabriel García M"],["Del amor y otros demonios","Gabriel García M"],["Los divinos","Laura Restrepo"]],"2020":[["Pecado","Laura Restrepo"],["Akelarre","Mario Mendoza"],["Lolita","Vladimir Nabokov"],["Memoria de mis putas tristes","Gabriel García M."],["Mi lucha","Hitler"],["El caso de Charles Ward","Lovecraft"],["La sospecha","Fiona Barton"],["El diario de Ana Frank","Ana Frank"],["La mujer rota","Simone de Beauvoir"],["Travesuras de la niña mala","Mario Vargas Llosa"],["Pulp","Charles Bukowski"],["Cuentos de amor de locura y de muerte","Horacio Quiroga"],["Siddhartha","Herman Hesse"],["Mujeres","Charles Bukowski"],["Los miserables","Víctor Hugo"],["Hollywood","Charles Bukowski"],["La insoportable levedad del ser","Milan Kundera"],["Cartero","Charles Bukowski"]],"2021":[["Las intermitencias de la muerte","José Saramago"],["La ciudad y los perros","Mario Vargas Llosa"],["Doce cuentos peregrinos","Gabriel García Márquez"],["El poder del ahora","Eckhart Tolle"],["Ficciones","Jorge Luis Borges"],["Las inseparables","Simone de Beauvoir"],["Bestiario","Julio Cortázar"],["Notre-Dame de París","Víctor Hugo"],["Egon Schiele","Reinhard Steiner"],["La trilogía de Nueva York","Paul Auster"],["Final del juego","Julio Cortázar"],["Lo-TEK","Radical Indigenism"],["La casa verde","Mario Vargas Llosa"],["El túnel","Ernesto Sábato"],["Bhagavad Gita",""],["Cuándo vivir duele","Lina Saldarriaga y Diana Agudelo"],["Rayuela","Julio Cortázar"],["¿Cuánta casa necesitamos?","URS Peter Flueckiger"],["Tótem y tabú","Sigmund Freud"],["Frankenstein","Mary Shelly"],["20 poemas de amor y una canción desesperada","Pablo Neruda"],["Opio en las nubes","Rafael Chaparro Madiedo"]],"2022":[["Narraciones y poemas","Julio Cortázar"],["La familia pascual Duarte","Celis"],["La Virgen de los sicarios","Fernando Vallejo"],["Dejemos hablar al viento","Juan Carlos Onetti"],["Noches blancas (ese cuento)","Fiódor Dostoyevski"]],"2023":[["1984","George Orwell"],["Nuestra parte de noche","Mariana Enríquez"],["Más allá del olvido","Patrick Modiano"],["La caída","Albert Camus"],["Al faro","Virginia Woolf"],["El principito","Antoine de Saint-Exupéry"],["La tía julia y el escribidor","Mario Vargas Llosa"],["Paraíso","Abdulrazak Gurnah"],["El extranjero","Albert Camus"],["El cuento de la criada","Margaret Atwood"],["Violeta","Isabel Allende"],["Pura pasión","Annie Ernaux"],["Cumbre borrascosas","Emily Brontë"],["Las malas","Camila Sosa Villada"],["La invitada","Simone De Beauvoir"]],"2024":[["Los mandarines","Simone De Beavoir"],["El viejo y el mar","Ernest Hemingway"],["Lo que no tiene nombre","Piedad Bonnett"],["Cartas Pizarnik","Ostrov"],["Días sin ti","Elvira Sastre"],["El peligro de estar cuerda","Rosa Montero"],["El ruido de las cosas al caer","Juan Gabriel Vásquez"],["Todo en otra parte","Carolina Sanin"],["Seda","Alessandro Baricco"],["El acontecimiento","Annie Ernaux"],["Alejandra Pizarnik Biografía de un mito","Cristina Piña y Patricia venti"],["Un cuarto propio","Virginia Woolf"],["En el café de la juventud perdida","Patrick Modiano"],["La Colmena","Camilo José Cela"],["Solo","August Strindberg"],["Bajar es lo peor","Mariana Enríquez"],["El amante","Marguerite Duras"],["Los suicidas del fin del mundo","Leila Guerrero"],["La biblioteca de la media noche","Matt Haig"],["El lugar","Annie Ernaux"],["Mi vida: el desafío de vivirla, el placer de agradecerla","Alexandra Carvajal Murcia"],["Tiempo muerto","Margarita García Robayo"],["Yoga","Emmanuel Carrere"],["Apegos feroces","Vivian Gornick"],["La vegetariana","Han Kang"]],"2025":[["Maldeniña","Lorena Salazar Masso"],["Está herida llena de peces","Lorena Salazar Masso",1],["Pedro Páramo","Juan Rulfo"],["Clara y confusa","Cynthia Rimsky"],["No es un río","Selva Almada"],["Los abismos","Pilar Quintana"],["2666","Roberto Bolaño"],["Delirio","Laura Restrepo"],["Primero estaba el mar","Tomás González"],["La perra","Pilar Quintana",1],["Mátate, amor","Ariana Harwiez"],["La cabeza de mi padre","Alma Delia Murillo"],["Noche negra","Pilar Quintana"],["Cómo desaparecer completamente","Mariana Enríquez"],["Distancia de rescate","Samantha Schweblin",1]],"2026":[["Río revuelto","Joan Didion"],["Tú, que deliras","Andrés Arias"],["Mujeres","Charles Bukowski"],["Cómo maté a mi padre","Sara Jaramillo"],["El buen mal","Samanta Schweblin"],["Sofoco","Laura Ortiz Gómez"],["Catalina","Elisa Mújica"],["El desbarrancadero","Fernando Vallejo"],["Un beso de dick","Fernando Molano",1],["Los adioses","Juan Carlos Onetti"],["El afuera","Margarita García Robayo",1],["After Dark","Haruki Murakami"],["Capitalismo y pulsión de muerte","Byung-Chul Han"],["Pan y afectos: la transformación de las familias","Elizabeth Jjelin"]]};
+const normT=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').slice(0,16);
+function librosAno(y){y=String(y);const H=(LHIST[y]||[]).map(b=>({t:b[0],a:b[1],fav:!!b[2],m:0}));
+  if(y!=='antes')leidos().filter(b=>(b.finishedAt||'').startsWith(y)).forEach(b=>{const k=normT(b.title);const h=H.find(x=>normT(x.t)===k);const m=Number(b.finishedAt.slice(5,7));if(h){h.m=m;return}H.push({t:b.title,a:b.author||'',fav:Number(b.rating)>=5,m,id:b.id})});
+  return H}
+function lYears(){const cy=Number(today().slice(0,4));const db=leidos().map(b=>Number((b.finishedAt||'').slice(0,4))).filter(Boolean);const top=Math.max(cy,...db);const Y=['antes'];for(let y=2020;y<=top;y++)Y.push(String(y));return Y}
+const lMeta=y=>librosAno(Number(y)-1).length;
+function yearsChart(){const Y=lYears(),cy=today().slice(0,4);const N=Y.map(y=>librosAno(y).length);const mx=Math.max(1,...N.filter((_,i)=>Y[i]!=='antes'));
+  return `<div class="lyrs">${Y.map((y,i)=>{const n=N[i],w=Math.min(100,n/mx*100);const over=n>mx;return `<a class="lyr${y===cy?' cur':''}" href="#lectura" data-act="lyear" data-v="${y}"><span>${y==='antes'?'Antes de 2020':y}</span><div class="lyb"><u style="width:${Math.max(w,n?2:0)}%"></u>${over?'<s></s>':''}${y===cy&&Number(cy)>=2027?`<em style="left:${Math.min(100,lMeta(cy)/mx*100)}%" title="Meta"></em>`:''}</div><b>${n}</b></a>`}).join('')}</div>`}
+function yearsList(){const Y=lYears().slice().reverse();return `<div class="lylist">${Y.map(y=>{const L=librosAno(y);if(!L.length)return '';const mm=L.filter(b=>b.m);
+  return `<details id="ly-${y}"${S.lyear===y?' open':''}><summary><b>${y==='antes'?'Antes de 2020':y}</b><span>${L.length} ${L.length===1?'libro':'libros'}${L.some(b=>b.fav)?` · ${L.filter(b=>b.fav).length} ★`:''}</span></summary>
+   <ol>${L.map(b=>`<li><span class="lt">${esc(b.t)}${b.fav?' <i class="lfav">★</i>':''}</span><span class="la">${esc(b.a)}${b.m?' · '+esc(MON[b.m-1].toLowerCase()):''}</span></li>`).join('')}</ol></details>`}).join('')}</div>`}
+function lectMeta(yr,cnt,meta){const cm=Number(today().slice(5,7));const esp=Math.round(meta*cm/12*10)/10;const p=meta?Math.min(100,cnt/meta*100):0;
+  return `<div class="lmeta"><div class="lmb"><u style="width:${p}%"></u><s style="left:${meta?Math.min(100,esp/meta*100):0}%"></s></div><p><b>${cnt} de ${meta}</b> · ${cnt>=meta?'¡Ya igualaste lo de '+(yr-1)+'!':cnt>=esp?'Vas al día':'Para ir al día te '+(Math.ceil(esp-cnt)===1?'falta 1 libro':'faltan '+Math.ceil(esp-cnt)+' libros')} · la raya marca dónde deberías ir este mes</p></div>`}
 function vLectura(){
   const L=libros(),R=leidos(),yr=today().slice(0,4),ry=R.filter(b=>(b.finishedAt||'').startsWith(yr)),E=lList('empezados');
   const addForm=st=>`<details${L.length?'':' open'}><summary>Agregar un libro</summary><form class="form" data-form="libro" style="margin-top:12px"><div class="row"><div><label>Título</label><input name="title" required></div><div><label>Autor/a</label><input name="author"></div><div><label>Estado</label><select name="status">${opts([['quiero','Quiero leer'],['empezado','Empezado'],['leido','Leído']],st||'quiero')}</select></div></div>
@@ -1716,12 +1776,15 @@ function vLectura(){
   if(!S.lview){
     const shelf=[...R.slice(-36),...E];
     const sh=b=>{let h=0;for(const ch of b.title)h=(h*31+ch.charCodeAt(0))>>>0;return h};
-    return `${poster({l:String(ry.length),lk:`${ry.length===1?'libro leído':'libros leídos'} en ${yr}`,t:'Lectura · '+yr,r:String(E.length),rk:'leyendo ahora',chart:lectSvg(R,E,yr),cw:1000,
-      fl:`<strong>${R.length}</strong> leídos en total`,fr:E.length?`Leyendo: <strong>${E.map(b=>esc(b.title)).join(', ')}</strong>`:'Punto lleno: terminado · punteado: en curso'})}
+    const cnt=librosAno(yr).length,meta=lMeta(yr),seg=Number(yr)>=2027,tot=lYears().reduce((t,y)=>t+librosAno(y).length,0);
+    return `${poster({l:String(cnt),lk:`${cnt===1?'libro leído':'libros leídos'} en ${yr}`,t:'Lectura · '+yr,r:seg?String(meta):String(tot),rk:seg?'tu meta: lo de '+(Number(yr)-1):'leídos desde siempre',
+      chart:seg?lectMeta(Number(yr),cnt,meta)+lectSvg(R,E,yr):yearsChart(),cw:seg?1000:760,
+      fl:seg?`<strong>${tot}</strong> leídos desde siempre`:`Desde enero de 2027 cuento cuántos terminas cada mes. Meta ${Number(yr)+1}: <strong>${cnt}</strong> o más (lo de ${yr})`,fr:E.length?`Leyendo: <strong>${E.map(b=>esc(b.title)).join(', ')}</strong>`:''})}
     <div class="shelf" role="img" aria-label="Estante con tus libros leídos y los que estás leyendo">${shelf.length?shelf.map(b=>{const h=sh(b);const cur=b.status==='empezado';return `<button class="spine${cur?' cur':''}" data-act="bjump" data-id="${esc(b.id)}" style="height:${120+h%70}px;width:${24+h%14}px;background:${cur?'var(--red)':['var(--blue)','var(--blue2)','var(--stone)','var(--mist)','var(--blue3)'][h%5]}" title="${esc(b.title)}"><span>${esc(b.title)}</span></button>`}).join(''):'<span class="muted" style="align-self:center;padding:0 10px">Tu estante se llena con cada libro que termines.</span>'}${E.length?`<span class="shelffig">${FIG(46)}</span>`:''}</div>
     ${E.length?`<div class="alert" style="background:var(--ink)"><b>${E.length}</b><span>Leyendo ahora: ${E.map(b=>`<strong>${esc(b.title)}</strong>`).join(', ')}</span></div>`:''}
     <div class="tiles">${LTABS.map(([k,n],i)=>`<button class="tile${k==='empezados'&&E.length?' hot':''}" data-act="lgo" data-v="${k}"><span class="sq"></span><b>${pad(i+1)}</b><span class="nm">${esc(n)}</span><span class="st">${lList(k).length} libro${lList(k).length===1?'':'s'}</span></button>`).join('')}</div>
-    ${addForm()}`;
+    ${addForm()}
+    ${sec(2,'Libros por año')}${Number(yr)>=2027?yearsChart():''}<p class="muted" style="font-size:14px;margin:6px 0 12px">Cuando termines un libro, márcalo como «Leído» con la fecha: cuenta en su mes y en su año. ★ = tus favoritos.</p>${yearsList()}`;
   }
   const li=LTABS.findIndex(x=>x[0]===S.lview);const list=lList(S.lview);const n=R.length;
   return `${back('lhome','Lectura')}<p class="kicker">${pad(li+1)}</p><h2 style="margin-top:2px">${esc(LTABS[li][1])}</h2>
@@ -1814,7 +1877,7 @@ const SVGDEFS=`<defs><radialGradient id="pglow"><stop offset="0" stop-color="#ff
 <pattern id="pht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="var(--navy)" fill-opacity=".55"/></pattern></defs>`;
 const glow=(x,y,s=1)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${15*s}" fill="var(--bg)" fill-opacity=".6" stroke="#ff5a1f" stroke-opacity=".45" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${7*s}" fill="#ff5a1f"/></g>`;const glowOld=(x,y,s=1)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${46*s}" fill="url(#pglow)"/><line x1="${x-32*s}" x2="${x+32*s}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".9"/><line x1="${x}" x2="${x}" y1="${y-22*s}" y2="${y+22*s}" stroke="#fff" stroke-opacity=".75"/><circle cx="${x}" cy="${y}" r="${3.4*s}" fill="#fff"/></g>`;
 const MON=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
-const HSHORT={ej:'Ejercicio',lit:'Literatura',emp:'Portafolio',foto:'Arte',escb:'Libro'};
+const HSHORT={ej:'Ejercicio',lit:'Literatura',emp:'Portafolio',foto:'Arte',escb:'Libro',med:'Meditación'};
 function poster(o){return `<section class="poster" aria-label="${esc(o.aria||'Resumen')}"><div class="ph"><div class="pbig${o.lh?' hot':''}">${o.l}</div>
 <div class="prow"><b>${o.t}</b><b class="pr${o.rh?' hot':''}">${o.r}</b></div><div class="prow sub"><span>${o.lk||''}</span><span>${o.rk||''}</span></div></div>
 ${o.co?`<p class="pco">${o.co}</p>`:''}<div class="pchart"${o.cw?` style="max-width:${o.cw}px"`:''}>${o.chart}</div>
@@ -1834,7 +1897,7 @@ function streakBlock(){const t=today();const ok=k=>okDay(k)>=3;let d=parse(t);if
   const mon=parse(t);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
   const wk=[...Array(7)].map((_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const k=iso(x);const st=k>t?'fut':enPausa(k)?'off':ok(k)?'ok':k===t?'now':'';
     return `<div><i class="${st}">${st==='ok'?'<svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i><span${k===t?' class="td"':''}>${'LMMJVSD'[i]}</span></div>`}).join('');
-  return `<section class="streak"><p class="kicker">Tu racha</p><div class="sbig">${n}<span>${n===1?'día':'días'}</span></div><div class="swk">${wk}</div><p class="slead">Un día cuenta cuando cumples al menos 3 de tus 5 hábitos. ${n?'Sigue así.':'Hoy puede ser el primero.'}</p></section>`}
+  return `<section class="streak"><p class="kicker">Tu racha</p><div class="sbig">${n}<span>${n===1?'día':'días'}</span></div><div class="swk">${wk}</div><p class="slead">Un día cuenta cuando cumples al menos 3 de tus ${HABITS.length} hábitos. ${n?'Sigue así.':'Hoy puede ser el primero.'}</p></section>`}
 function dotsPort(t){const C=portChk();const sp=sprintDe(t);let h='';
   SPRINTS.filter(s=>!s.opt&&s.e.length).forEach(s=>{const cur=sp&&sp.cur&&sp.s.k===s.k;const late=s.d1&&t>s.d1;s.e.forEach((e,i)=>{const ok=C[s.k+'-'+i];h+=`<i class="${ok?'ok':late?'late':cur?'cur':''}" title="${esc(s.n)}: ${esc(e)}"></i>`})});
   return `<div class="dmat">${h}</div><div class="dleg"><span><i class="ok"></i>Hecho</span><span><i class="cur"></i>Sprint de ahora</span><span><i class="late"></i>Atrasado</span><span><i></i>Por hacer</span></div>`}
@@ -1842,9 +1905,9 @@ const T=(x,y,s,o={})=>`<text x="${x}" y="${y}"${o.a?` text-anchor="${o.a}"`:''} 
 
 /* Inicio: anillo de tinta. La tinta se carga hacia los hábitos que más estás haciendo (últimos 30 días). */
 function inkData(){const ds=sinPausa(datesBack(30)),pv=sinPausa(datesBack(30,30));
-  const pc=(L,k)=>L.length?L.filter(x=>hv(dayOf(x),k)).length/L.length:0;
-  const H=HABITS.map(h=>({k:h.k,n:HSHORT[h.k]||h.n,p:pc(ds,h.k),d:Math.round((pc(ds,h.k)-pc(pv,h.k))*100),cat:catOfH(h.k)}));
-  return {H,gen:avg(H.map(h=>h.p)),pgen:avg(HABITS.map(h=>pc(pv,h.k))),n:ds.length}}
+  const pc=(L0,k)=>{const L=hDesde(L0,k);return L.length?L.filter(x=>hv(dayOf(x),k)).length/L.length:0};
+  const av=(L,k)=>hDesde(L,k).length>0;const H=HABITS.map(h=>({k:h.k,n:HSHORT[h.k]||h.n,p:pc(ds,h.k),d:av(pv,h.k)?Math.round((pc(ds,h.k)-pc(pv,h.k))*100):0,cat:catOfH(h.k),ok:av(ds,h.k)}));
+  return {H,gen:avg(H.filter(h=>h.ok).map(h=>h.p)),pgen:avg(HABITS.filter(h=>av(pv,h.k)).map(h=>pc(pv,h.k))),n:ds.length}}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function inkDraw(){const box=document.getElementById('ink');if(!box||!S.ink)return;const cv=box.querySelector('canvas');const W=box.clientWidth;if(!W)return;
   const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr);const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,W);
@@ -1878,13 +1941,15 @@ function vInicio(){const t=today(),d=parse(t);const I=inkData();
   const lab=(h,i)=>{const a=(-90+i*360/N)*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a);const x=50+cx*44,y=50+sy*44;
     const tr=Math.abs(cx)<.3?'translate(-50%,'+(sy<0?'-100%':'0')+')':cx>0?'translate(0,-50%)':'translate(-100%,-50%)';const al=Math.abs(cx)<.3?'center':cx>0?'left':'right';
     return `<a class="inkl${i===I.low?' low':''}" href="#habitos" style="left:${x}%;top:${y}%;transform:${tr};text-align:${al}"><b>${Math.round(h.p*100)}%</b><i style="background:${h.cat.c}"></i>${esc(h.n)}${h.d?` <span style="color:${h.d>0?'var(--ink)':'var(--hot)'}">${h.d>0?'▲':'▼'}${Math.abs(h.d)}</span>`:''}</a>`};
-  const chart=`<div class="inkbox${anim?' anim':''}" id="ink" role="img" aria-label="Anillo de tinta: ${I.H.map(h=>esc(h.n)+' '+Math.round(h.p*100)+'%').join(', ')}"><canvas></canvas>
-    <div class="inkc"><b>${Math.round(I.gen*100)}<sup>%</sup></b><span>Cómo voy · últimos 30 días</span></div>${I.H.map(lab).join('')}</div>
-    <div class="inkleg">${I.H.map((h,i)=>`<a href="#habitos"${i===I.low?' class="low"':''}><i style="background:${h.cat.c}"></i>${esc(h.n)} <b>${Math.round(h.p*100)}%</b></a>`).join('')}</div>`;
+  const AS=CATS.map(c=>{const L=I.H.filter(h=>h.cat&&h.cat.k===c.k);const LO=L.filter(h=>h.ok);const p=LO.length?Math.round(LO.reduce((a,h)=>a+h.p,0)/LO.length*100):0;const d=LO.length?Math.round(LO.reduce((a,h)=>a+h.d,0)/LO.length):0;const m=L.length?Math.round(L.reduce((a,h)=>a+habMeta(h.k),0)/L.length):70;return {...c,L,p,d,m}}).sort((a,b)=>b.p-a.p);
+  const chart=`<div class="asp" role="img" aria-label="Cómo voy por aspecto: ${AS.map(a=>esc(a.n)+' '+a.p+'%').join(', ')}">${AS.map((a,i)=>`<a class="asr${i===0&&a.p>0?' top':''}" href="#habitos" style="--c:${a.c}">
+     <div class="ash"><span class="asn">${esc(a.n)}${i===0&&a.p>0&&a.p>AS[1].p?'<em>Vas mejor aquí</em>':''}</span><b>${a.p}<small>%</small></b></div>
+     <div class="asb"><u style="width:${Math.max(a.p,2)}%"></u><s style="left:${a.m}%" title="Meta ${a.m}%"></s></div>
+     <div class="ass">${a.L.map(h=>`<span>${esc(h.n)} <b>${h.ok?Math.round(h.p*100)+'%':'desde hoy'}</b></span>`).join('')}${a.d?`<span class="${a.d>0?'up':'dn'}">${a.d>0?'▲':'▼'} ${Math.abs(a.d)} vs. mes anterior</span>`:''}</div></a>`).join('')}
+     <p class="asleg"><s></s> meta de cada aspecto</p></div>`;
   const st=catStats(t.slice(0,7));const dg=Math.round((I.gen-I.pgen)*100);
-  return `${poster({l:String(d.getDate()),lh:true,t:esc(MESES[d.getMonth()]),r:esc(cap(DIAS[d.getDay()]).slice(0,3)),lk:String(d.getFullYear()),rk:'Mi bitácora',chart,cw:720})}
-  <p class="note">${dg?`${dg>0?'Subiste':'Bajaste'} <strong${dg>0?'':' class="hot"'}>${Math.abs(dg)} ${Math.abs(dg)===1?'punto':'puntos'}</strong> frente a los 30 días anteriores. `:''}El cuadro naranja marca el hábito más lejos de su meta: <strong class="hot">${esc(I.H[I.low].n)}</strong>.</p>
-  ${sec(1,'Por aspecto')}<div class="stats">${st.map(c=>`<a class="stat" href="#habitos"><b>${c.pct}${PCT}</b><span><i style="background:${c.c}"></i>${esc(c.n)}<small>${esc(c.h.map(k=>HSHORT[k]).join(' y '))} · ${esc(hm(c.min))} este mes</small></span></a>`).join('')}</div>
+  return `${poster({l:Math.round(I.gen*100)+PCT,t:'Cómo voy',r:esc(cap(DIAS[d.getDay()]).slice(0,3))+' '+d.getDate(),lk:'en tus hábitos · últimos 30 días',rk:esc(MESES[d.getMonth()])+' '+d.getFullYear(),chart,cw:720})}
+  <p class="note">${dg?`${dg>0?'Subiste':'Bajaste'} <strong${dg>0?'':' class="hot"'}>${Math.abs(dg)} ${Math.abs(dg)===1?'punto':'puntos'}</strong> frente a los 30 días anteriores. `:''}El hábito más lejos de su meta: <strong class="hot">${esc(I.H[I.low].n)}</strong>.</p>
   ${sec(2,'Constancia de '+MESES[d.getMonth()])}${dotCal(t.slice(0,7),inicioState)}<div class="dleg"><span><i class="ok"></i>3 o más hábitos</span><span><i class="part"></i>Algunos</span><span><i></i>Ninguno o por venir</span><span><i class="today"></i>Hoy</span><span><i class="off"></i>Pausa</span></div>
   ${sec(3,'Rumbo al empleo')}<div class="stats"><a class="stat" href="#trabajo"><b${nA<=14?' class="hot"':''}>${nA}</b><span>días para aplicar<small>${sp?(sp.cur?'Sprint de ahora: ':'Próximo sprint: ')+esc(sp.s.n):''}</small></span></a><a class="stat" href="#trabajo"><b>${nEnv}</b><span>${nEnv===1?'aplicación enviada':'aplicaciones enviadas'}<small>${nEnt} ${nEnt===1?'entrevista':'entrevistas'}</small></span></a></div>
   <div class="below">${enPausaBlock()}</div>`}
@@ -1905,7 +1970,7 @@ function orbitSvg(mp){const W=720,C=360,N=HABITS.length;const R=i=>128+i*44;cons
 /* Hoy: reloj de 24 horas con las franjas del día */
 const BANDH={mf:[6,7.5,'Mañana fija'],m:[8,12,'Mañana libre'],t:[14,17,'Tarde libre'],nf:[21,22,'Noche'],d:[8,17,'Día']};
 /* Hoy: una cápsula por actividad que se llena a medida que avanzas */
-const CAPN={ej:'Ejercicio',escb:'Libro',cel:'Sin celular',lit:'Lectura',cie:'Cierre',trab:'Portafolio',foto:'Bogotá 2D',lect:'Arte Joven'};
+const CAPN={ej:'Ejercicio',escb:'Libro',med:'Meditar',lit:'Lectura',cie:'Cierre',trab:'Portafolio',foto:'Bogotá 2D',lect:'Arte Joven'};
 function capsSvg(ST,day){const L=ST.filter(s=>!s.pick);if(!L.length)return '';
   const GN={mf:'MAÑANA',m:'MAÑANA LIBRE',t:'TARDE LIBRE',l:'MAÑANA O TARDE',nf:'NOCHE',d:'DÍA'};
   const groups=[];L.forEach(s=>{const g=groups[groups.length-1];if(g&&g.g===s.grp)g.L.push(s);else groups.push({g:s.grp,L:[s]})});
@@ -2008,13 +2073,13 @@ const PLAN_NOCHE=21;
 const hhmm=h=>Math.floor(h)+':'+pad(Math.round((h%1)*60));
 const catC=h=>(catOfH(h)||{c:'var(--soft)'}).c;
 function diaTipo(dw){const W=semana()[dw]||{m:{},t:{}};const B=[];
-  if(dw===0)return [{h0:10,h1:10.5,n:'Descanso: nada planeado',c:'var(--dot)',a:'Libre'},{h0:18,h1:18.5,n:'Revisión de la semana',c:'var(--ink)',a:'3 preguntas en Hábitos'}];
-  B.push({h0:6,h1:6.5,n:'Ejercicio',c:catC('ej'),a:'Bienestar · mínimo 15 min'});
-  if(dw>=1&&dw<=5)B.push({h0:6.5,h1:6.75,n:'Escritura del libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'});
-  B.push({h0:6,h1:7,n:'Primera hora sin celular',c:'var(--hot)',a:'Interruptor, no cuenta como hábito',line:true});
-  [['m',8],['t',14]].forEach(([g,h])=>{let x=h;ORDEN_PROY.filter(k=>Number((W[g]||{})[k])).forEach(k=>{const a=actOf(k),v=Number(W[g][k]);B.push({h0:x,h1:x+v,n:a[1],c:catC(a[2]),a:(catOfH(a[2])||{n:''}).n+' · '+hFmt(v)+' · mañana o tarde, como te funcione'});x+=v})});
-  B.push({h0:PLAN_NOCHE,h1:PLAN_NOCHE+.5,n:'Lectura de literatura',c:catC('lit'),a:'Bienestar · mínimo 10 min'});
-  B.push({h0:PLAN_NOCHE+.5,h1:PLAN_NOCHE+2/3,n:'Cierre del día · prepara mañana',c:'var(--ink)',a:'10 min: lista de mañana'});
+  if(dw===0)return [{h0:10,h1:10.5,n:'Descanso: nada planeado',sh:'Descanso',c:'var(--dot)',a:'Libre'},{h0:18,h1:18.5,n:'Revisión de la semana',sh:'Revisión',c:'var(--ink)',a:'3 preguntas en Hábitos',dk:1}];
+  B.push({h0:6,h1:6.5,n:'Ejercicio',sh:'Ejercicio',c:catC('ej'),a:'Bienestar · mínimo 15 min'});
+  const lv=dw>=1&&dw<=5;if(lv)B.push({h0:6.5,h1:6.75,n:'Escritura del libro',sh:'Libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'});
+  B.push({h0:lv?6.75:6.5,h1:lv?7:6.75,n:'Meditación',sh:'Meditar',c:catC('med'),a:'Bienestar · mínimo 5 min'});
+  [['m',8],['t',14]].forEach(([g,h])=>{let x=h;ORDEN_PROY.filter(k=>Number((W[g]||{})[k])).forEach(k=>{const a=actOf(k),v=Number(W[g][k]);B.push({h0:x,h1:x+v,n:a[1],sh:a[4],c:catC(a[2]),a:(catOfH(a[2])||{n:''}).n+' · '+hFmt(v)+' · mañana o tarde, como te funcione',fl:1});x+=v})});
+  B.push({h0:PLAN_NOCHE,h1:PLAN_NOCHE+.5,n:'Lectura de literatura',sh:'Lectura',c:catC('lit'),a:'Bienestar · mínimo 10 min'});
+  B.push({h0:PLAN_NOCHE+.5,h1:PLAN_NOCHE+2/3,n:'Cierre del día · prepara mañana',sh:'Cierre',dk:1,c:'var(--ink)',a:'10 min: lista de mañana'});
   return B}
 function diaBar(B){const X=h=>(h-5.5)/17*100;
   return `<div class="pbar">${[6,8,10,12,14,16,18,20,22].map(h=>`<span class="tk" style="left:${X(h)}%">${h}</span>`).join('')}
@@ -2031,11 +2096,21 @@ function planIcs(){const stamp=new Date().toISOString().replace(/[-:]/g,'').slic
   ev.push(['BEGIN:VEVENT','UID:aplicar@mi-bitacora','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ad(APLICAR),'DTEND;VALUE=DATE:'+nx(APLICAR),'SUMMARY:Empiezo a aplicar a empleos','END:VEVENT'].join('\r\n'));
   const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mi bitacora//ES','X-WR-CALNAME:Mi bitácora · Plan',...ev,'END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='mi-plan.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+/* Plan: calendario de la semana tipo en columnas; las horas vacías se comprimen */
+function planCal(tipos){const T=tipos.map(([dw,n])=>({dw,n,B:diaTipo(dw).filter(b=>!b.line).sort((a,b)=>a.h0-b.h0)}));
+  const H0=6,H1=22,q=.25;const act=[];for(let h=H0;h<H1;h+=q){const L=T.flatMap(t=>t.B.filter(b=>b.h0<h+q-1e-6&&b.h1>h+1e-6));act.push(!L.length?2.5:L.some(b=>b.h1-b.h0<.5)?28:18)}
+  const Y=h=>{let y=0;for(let i=0;i<act.length;i++){const a=H0+i*q;if(h<=a)break;y+=act[i]*Math.min(1,(h-a)/q)}return y};const tot=Y(H1);
+  const marks=[...new Set(T.flatMap(t=>t.B.map(b=>b.h0)))].sort((a,b)=>a-b);
+  const blk=b=>{const y=Y(b.h0),h=Math.max(26,Y(b.h1)-y);const dur=b.h1-b.h0;const d=dur>=1?hFmt(dur):Math.round(dur*60)+' min';
+    return `<div class="pcb${b.fl?' fl':''}${b.dk?' dk':''}" style="top:${y}px;height:${h-2}px;--c:${b.c}" title="${esc(b.n)} · ${hhmm(b.h0)}–${hhmm(b.h1)}"><b>${esc(b.sh||b.n)}</b>${h>=40?`<span>${d}</span>`:''}</div>`};
+  return `<div class="pcal"><div class="pcax" style="height:${tot}px">${marks.map(h=>`<span style="top:${Y(h)}px">${hhmm(h)}</span>`).join('')}</div>
+   ${T.map(t=>`<div class="pccol"><div class="pchd">${esc(t.n)}</div><div class="pcbody" style="height:${tot}px">${marks.map(h=>`<i style="top:${Y(h)}px"></i>`).join('')}${t.B.map(blk).join('')}</div></div>`).join('')}</div>
+   <div class="pcleg"><span><i></i>Hora fija</span><span><i class="fl"></i>Mañana o tarde, cuando te funcione</span></div>`}
 function vPlan(){const t=today();const W=semana();const nA=Math.max(0,dDiff(APLICAR,t));
   // días de trabajo que quedan (lunes a viernes, sin pausas)
   let lab=0,hT=0,hA=0;for(let d=parse(t);iso(d)<APLICAR;d.setDate(d.getDate()+1)){const k=iso(d),dw=d.getDay();if(enPausa(k))continue;const w=W[dw]||{};
     const s=g=>Object.entries(w[g]||{});[...s('m'),...s('t')].forEach(([k2,v])=>{const a=actOf(k2);if(!a)return;if(a[2]==='emp')hT+=Number(v)||0;else hA+=Number(v)||0});if(dw>=1&&dw<=5)lab++}
-  const tipos=[[1,'Lunes a viernes','Trabajo en la mañana, arte en la tarde'],[6,'Sábado','Línea A en la mañana, tarde libre'],[0,'Domingo','Descanso y revisión']];
+  const tipos=[[1,'Lun – Vie'],[6,'Sábado'],[0,'Domingo']];
   const tipoHtml=([dw,n,sub])=>{const B=diaTipo(dw).sort((a,b)=>a.h0-b.h0);return `<section class="ptipo"><div class="pth"><b>${n}</b><span>${sub}</span></div>${diaBar(B)}
     <div class="prows">${B.map(b=>`<div class="prow2"><span class="ph2">${hhmm(b.h0)} – ${hhmm(b.h1)}</span><span class="pn"><i style="background:${b.c}"></i>${esc(b.n)}<small>${esc(b.a)}</small></span></div>`).join('')}</div></section>`};
   // semanas
@@ -2048,7 +2123,7 @@ function vPlan(){const t=today();const W=semana();const nA=Math.max(0,dDiff(APLI
     rows.push(`<div class="pwk${cur?' cur':''}${past?' past':''}"><div class="pwl"><b>${days[0].getDate()} ${esc(MON[days[0].getMonth()].toLowerCase())} – ${days[6].getDate()} ${esc(MON[days[6].getMonth()].toLowerCase())}</b><span>${ks.includes(APLICAR)?'<em>Empiezas a aplicar</em>':pz&&!sp.length?'Viaje · pausa':sp.length?esc(sp.join(' → ')):'Aplicaciones'}${late.length?` · <em>cierra ${esc(late.join(', '))}</em>`:''}</span></div>
       <div class="pdots">${ks.map(dot).join('')}</div><div class="pwh">${th||ah?`<b>${hFmt(th)}</b> trabajo<br><b>${hFmt(ah)}</b> arte`:'—'}</div></div>`)}
   const fin=nvFin(t,Math.max(0,NV_TOTAL-Object.keys(S.nov||{}).reduce((s,k)=>s+nvW(k),0)),NV_DAY);
-  return `${poster({l:String(nA),lh:nA<=14,t:'Plan',r:String(lab),lk:'días para aplicar · 1 de marzo',rk:'días de trabajo',chart:`<div class="ptipos">${tipos.map(tipoHtml).join('')}</div>`,cw:980,
+  return `${poster({l:String(nA),lh:nA<=14,t:'Plan',r:String(lab),lk:'días para aplicar · 1 de marzo',rk:'días de trabajo',chart:planCal(tipos),cw:760,
      fl:`Quedan <strong>${hFmt(hT)}</strong> de portafolio y <strong>${hFmt(hA)}</strong> de arte antes de aplicar`,fr:`<button class="btn small" data-act="icsplan">Pasar todo a mi calendario</button>`})}
   <p class="note">El botón descarga un archivo .ics: en el iPhone ábrelo y elige «Agregar todo». Trae los bloques de cada tipo de día hasta el 1 de marzo (sin los días de viaje), los sprints, la pausa y el día de aplicar. Las horas de Portafolio y Arte son flexibles: el calendario las ubica en un horario sugerido, pero puedes hacerlas en la mañana o en la tarde y registrarlas igual en Hoy. Si cambias la semana tipo en Hoy, vuelve a descargarlo.</p>
   ${sec(1,'Metas de la etapa')}<div class="stats">
@@ -2066,7 +2141,6 @@ function render(force){
   S.pending=false;
   const open=[...app.querySelectorAll('details[open] summary')].map(s=>s.textContent);
   app.innerHTML=v==='hoy'?vHoy():v==='habitos'?vHabitos():v==='arte'?vFoto():v==='lectura'?vLectura():v==='finanzas'?vFin():v==='novela'?vNovela():v==='trabajo'?vTrabajo():v==='plan'?vPlan():vInicio();
-  if(v==='inicio')mountInk();
   app.querySelectorAll('details summary').forEach(s=>{if(open.includes(s.textContent))s.parentElement.open=true});
   const lf=S.lightbox&&byId(S.lightbox);
   lb.innerHTML=lf&&blob(lf.asset)?`<div class="light" role="dialog" aria-label="Foto"><img src="${blob(lf.asset)}" alt=""><button class="btn" data-act="lbclose">Cerrar</button></div>`:'';
@@ -2113,6 +2187,7 @@ document.addEventListener('click',e=>{
   else if(a==='refby'){S.refBy=b.dataset.k;render(true)}
   else if(a==='rjump'){e.preventDefault();const el=[...app.querySelectorAll('.rgroup')].find(x=>x.dataset.g===b.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})}
   else if(a==='rtag'){const r=byId(id);if(r){const f=b.dataset.f,v=b.dataset.v;const cur=[...(r[f]||[])];const i=cur.indexOf(v);if(i>=0)cur.splice(i,1);else cur.push(v);patch(id,{[f]:cur});render(true)}}
+  else if(a==='lyear'){e.preventDefault();S.lyear=b.dataset.v;render(true);const el=document.getElementById('ly-'+b.dataset.v);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='step'){S.step=b.dataset.k;render(true);if(innerWidth<860){const el=app.querySelector('.steppanel');if(el)el.scrollIntoView({block:'center'})}}
   else if(a==='mins'||a==='minsfull'||a==='minszero'){const day=dayOf(t);const AS=activeSteps();const cur=AS.findIndex(s=>!s.pick&&stepPct(s,day)<100);const k=b.dataset.k||S.step||(cur>=0?AS[cur].k:AS[0].k);const s=AS.find(x=>x.k===k);if(!s||s.pick)return;const m=minsOf(day,k);
     setMins(t,k,a==='minsfull'?Math.max(m,s.id):a==='minszero'?0:m+Number(b.dataset.v))}
