@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-20-1">
+<meta name="app-version" content="2026-12-20-2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -737,6 +737,8 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 .lylist ol{margin:0 0 16px;padding-left:26px}.lylist li{padding:5px 0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
 .lylist .lt{font-weight:600}.lylist .la{font-size:13px;color:var(--soft)}.lfav{font-style:normal;color:var(--hot)}
 @media(max-width:640px){.lyr{grid-template-columns:96px 1fr 34px;gap:8px}.lyr>span{font-size:13px}.lyr>b{font-size:18px}}
+
+.hdesc{font-size:14px;color:var(--soft);margin:12px 0 0}.hdesc .link{font-size:14px}.hdesc.on{padding:12px 0;border-top:1px solid var(--line);margin:0;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -760,8 +762,8 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-20-1"></script>
-<script src="store.js?v=2026-12-20-1"></script>
+<script src="config.js?v=2026-12-20-2"></script>
+<script src="store.js?v=2026-12-20-2"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -817,7 +819,13 @@ const STEPS3=[
 {k:'cie',f:'n',n:'Cierre del día · prepara mañana',s:'Cierre del día',ideal:10,min:5}];
 const HMIN={ej:15,escb:15,lit:10,emp:60,foto:60,med:5};
 /* hábitos que vuelven a contar desde una fecha: los días anteriores no los bajan */
-const HSTART={med:'2026-12-19'};const hDesde=(L,k)=>HSTART[k]?L.filter(x=>x>=HSTART[k]):L;
+const HSTART={med:'2026-12-19'};
+/* un día de descanso a la semana para ejercicio y meditación: ese día no cuenta para el hábito */
+const DESC_K={ej:'ejercicio',med:'meditación'};
+const descansoDe=date=>(dayOf(date).descanso)||{};
+const semanaDe=date=>{const d=parse(date);d.setDate(d.getDate()-((d.getDay()+6)%7));return [...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return iso(x)})};
+const descUsado=(date,k)=>semanaDe(date).find(x=>x!==date&&descansoDe(x)[k])||'';
+const hDesde=(L,k)=>(HSTART[k]?L.filter(x=>x>=HSTART[k]):L).filter(x=>!descansoDe(x)[k]);
 const hv=(day,k)=>day[k]||(k==='escb'&&!day.escb?day.esc:undefined);
 const PAUSA_DEF=[{desde:'2026-12-25',hasta:'2027-01-10',motivo:'Viaje a Turquía'}];
 const pausas=()=>{const p=(S.conf||{}).pausas;return Array.isArray(p)?p:PAUSA_DEF};
@@ -827,12 +835,12 @@ const blockMin=(g,date)=>{if(g==='l')return blockMin('m',date)+blockMin('t',date
 /* minutos de un paso; el bloque libre (l_) suma también lo registrado antes como m_ o t_ */
 const minsOf=(day,k)=>{const M=(day&&day.mins)||{};if(k&&k.startsWith('l_')){const a=k.slice(2);return (Number(M[k])||0)+(Number(M['m_'+a])||0)+(Number(M['t_'+a])||0)}return Number(M[k])||0};
 function stepsFor(date){if(date<ETAPA2)return stepsForV2(date);if(enPausa(date))return [];const dow=parse(date).getDay();
-  const out=[];const fx=(s,g)=>({...s,id:s.toggle?0:ideal(s),grp:g,fixed:true,area:s.k==='escb'?'lectura':'hoy',h:HABITS.some(x=>x.k===s.k)?s.k:null});if(dow===0)return [fx(STEPS3.find(s=>s.k==='escb'),'mf')];
+  const out=[];const fx=(s,g)=>({...s,id:s.toggle?0:ideal(s),grp:g,fixed:true,area:s.k==='escb'?'lectura':'hoy',h:HABITS.some(x=>x.k===s.k)?s.k:null});
   STEPS3.filter(s=>s.f==='m'&&!(s.lv&&dow===6)).forEach(s=>out.push(fx(s,'mf')));
-  const P=planDe(date);const H=planL(P);const len=blockMin('l',date);let used=0;
+  const P=dow===0?{m:{},t:{}}:planDe(date);const H=planL(P);const len=dow===0?0:blockMin('l',date);let used=0;
     ACTS2.filter(a=>H[a[0]]).forEach(a=>{const h=H[a[0]];used+=h*60;out.push({k:'l_'+a[0],n:a[1],s:a[4],grp:'l',id:Math.round(h*60),min:HMIN[a[2]]||30,fixed:false,area:a[3],h:a[2]})});
     const rest=Math.round(len-used);if(rest>0)out.push({k:'pick_l',n:'Horas libres sin asignar',s:'Sin asignar',grp:'l',pick:true,id:rest,fixed:false,area:'hoy'});
-  STEPS3.filter(s=>s.f==='n').forEach(s=>out.push(fx(s,'nf')));return out}
+  STEPS3.filter(s=>s.f==='n').forEach(s=>out.push(fx(s,'nf')));const R=descansoDe(date);return out.filter(s=>!R[s.k])}
 const hFmt=v=>String(Math.round(v*10)/10).replace('.',',')+' h';
 const activeSteps=()=>stepsFor(today());
 const FOCO=['Descanso y revisión semanal','Planear: convocatorias y metas','Producción: salir a tomar fotos','Edición: escanear y seleccionar','Producción: salir a tomar fotos','Investigación: referentes','Salida larga o exposiciones'];
@@ -886,7 +894,7 @@ const write=fn=>{chain=chain.then(fn).catch(e=>say(e&&e.code==='quota_exceeded'?
 const VIEWS=['inicio','hoy','plan','habitos','trabajo','arte','lectura','finanzas','novela'];
 const view=()=>{const h=location.hash.slice(1)==='fotografia'?'arte':location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'};
 const dayOf=date=>((S.logs[date.slice(0,7)]||{}).days||{})[date]||{};
-function streak(k){let d=new Date();const ok=x=>hv(dayOf(iso(x)),k);if(!ok(d))d.setDate(d.getDate()-1);let n=0;for(let g=0;g<800;g++){const k2=iso(d);if(enPausa(k2)){d.setDate(d.getDate()-1);continue}if(!ok(d))break;n++;d.setDate(d.getDate()-1)}return n}
+function streak(k){let d=new Date();const ok=x=>hv(dayOf(iso(x)),k);if(!ok(d))d.setDate(d.getDate()-1);let n=0;for(let g=0;g<800;g++){const k2=iso(d);if(enPausa(k2)||descansoDe(k2)[k]){d.setDate(d.getDate()-1);continue}if(!ok(d))break;n++;d.setDate(d.getDate()-1)}return n}
 const items=kind=>S.items.filter(i=>i.kind===kind);
 const byId=id=>S.items.find(i=>i.id===id);
 const cfg=()=>S.cfg||{fijos:[],ahorro:0,arte:0};
@@ -1261,8 +1269,8 @@ function vSemana(t){const W=semana();const dias=[1,2,3,4,5,6,0];const N=['Lun','
   const cell=(d,g)=>{const H=(W[d]||{})[g]||{};const s_=Object.values(H).reduce((a,b)=>a+Number(b),0);
     return `<div class="wcell">${Object.entries(H).map(([k,h])=>{const a=actOf(k);const C=ACOL[a[3]];return `<div class="wblk" style="--c:${C.m};--l:${C.l};flex-grow:${h}"><b>${esc(a[4])}</b><span>${hFmt(h)}</span></div>`}).join('')||`<div class="wblk" style="--c:var(--line);--l:transparent"><span>${d===0?'descanso':'libre'}</span></div>`}<small>${s_?hFmt(s_):''}</small></div>`};
   const NT=NOTAS_PROY(t);
-  // horas fijas por aspecto: ejercicio y lectura de lunes a sábado, escritura del libro todos los días
-  const fijo=k=>{const st=STEPS3.find(x=>x.k===k);return st?ideal(st)/60:0};const bien=fijo('ej')*6+fijo('lit')*6,libro=fijo('escb')*7;
+  // horas fijas por aspecto: ejercicio y meditación 6 días, lectura todos los días, escritura del libro todos los días
+  const fijo=k=>{const st=STEPS3.find(x=>x.k===k);return st?ideal(st)/60:0};const bien=fijo('ej')*6+fijo('lit')*7+fijo('med')*6,libro=fijo('escb')*7;
   const filas=ks=>ks.map(k=>{const a=actOf(k);const C=ACOL[a[3]];return `<div class="wtr" style="--c:${C.m};--l:${C.l}"><span class="wn">${esc(a[1])}</span><span class="wb"><i style="width:${(tot[k]||0)/mx*100}%"></i></span><b>${hFmt(tot[k]||0)}</b><p>${esc(NT[k]||'')}</p></div>`}).join('');
   const grupo=(cat,sum,body)=>`<div class="wcatg" style="--k:${cat.c}"><div class="wch"><b>${cat.n}</b><span>${hFmt(sum)} a la semana</span></div>${body}</div>`;
   const C_=k=>CATS.find(c=>c.k===k);
@@ -1270,7 +1278,7 @@ function vSemana(t){const W=semana();const dias=[1,2,3,4,5,6,0];const N=['Lun','
    <div class="scroll"><div class="wgrid"><div></div>${dias.map((d,i)=>`<div class="wh${d===hoyD?' now':''}">${N[i]}</div>`).join('')}
     <div class="wl">Mañana<br><small>8:00 – 12:00</small></div>${dias.map(d=>cell(d,'m')).join('')}<div class="wl">Tarde<br><small>14:00 – 17:00</small></div>${dias.map(d=>cell(d,'t')).join('')}</div></div>
    <div class="wtot">
-    ${grupo(C_('bien'),bien,`<p class="muted" style="font-size:13px;margin:4px 0 8px">Ejercicio (6:00) y lectura de literatura (noche), de lunes a sábado.</p>`)}
+    ${grupo(C_('bien'),bien,`<p class="muted" style="font-size:13px;margin:4px 0 8px">Ejercicio y meditación (mañana) y lectura de literatura (noche), todos los días; un día a la semana descansas de ejercicio y de meditación.</p>`)}
     ${grupo(C_('prod'),tot.trab||0,filas(['trab']))}
     ${grupo(C_('pas'),(tot.foto||0)+(tot.lect||0)+libro,filas(['foto','lect'])+`<div class="wtr" style="--c:${ACOL.lectura.m};--l:${ACOL.lectura.l}"><span class="wn">Escritura del libro</span><span class="wb"><i style="width:${libro/mx*100}%"></i></span><b>${hFmt(libro)}</b><p>${esc(NT.escb)}</p></div>`)}
    </div>
@@ -1378,13 +1386,16 @@ function vPausa(t,p,day){return `${etapaBanner()}<div class="pausadia"><p class=
   <p class="lead">Si te llega una idea para Arte Joven, anótala aquí.</p><textarea id="nota" data-date="${t}" aria-label="Nota del día" placeholder="Una idea, una imagen, una frase…">${esc(day.nota||'')}</textarea>
   <p class="muted" style="font-size:13px">Este día no cuenta en tus porcentajes ni rompe tus rachas.</p></div>${pausasEditor()}`}
 /* Hoy en escritorio: cada franja con su panel al lado, a la misma altura */
+function descBtn(k,date){if(!DESC_K[k])return '';const u=descUsado(date,k);
+  return `<p class="hdesc">${u?`Ya tomaste tu descanso de ${DESC_K[k]} esta semana (${esc(DIAS[parse(u).getDay()])}).`:`¿Hoy no toca? <button class="link" data-act="hdesc" data-k="${k}">Tomar hoy mi día de descanso de ${DESC_K[k]}</button> · uno por semana, no cuenta en tu porcentaje.`}</p>`}
+function descRows(date){const R=descansoDe(date);return Object.keys(DESC_K).filter(k=>R[k]).map(k=>`<p class="hdesc on">Hoy descansas de ${DESC_K[k]}. <button class="link" data-act="hdesc" data-k="${k}">Deshacer</button></p>`).join('')}
 function hoyList(ST,day,P,panelFor){
   const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana fija','',1],['d','Día','',0],['nf','Noche fija','',1]]:[['mf','Mañana fija','6:00 – 7:30',1],['m','Mañana libre','8:00 – 12:00',0],['t','Tarde libre','14:00 – 17:00',0],['l','Horas libres','mañana o tarde · tú decides cuándo',0],['nf','Noche fija','',1]];
   const cur=ST.find(s=>!s.pick&&stepPct(s,day)<100);const selK=S.step&&ST.some(s=>s.k===S.step&&!s.pick)?S.step:(cur?cur.k:null);
   return `<div class="hlist">${GL.map(([g,n,h,fx])=>{const L=ST.filter(s=>s.grp===g);if(!L.length)return '';
     const rows=L.filter(s=>!s.pick).map(s=>{const A={m:(catOfH(hOfMinKey(s.k,today()))||{}).c||'var(--hot)'};const pc=stepPct(s,day);const mins=minsOf(day,s.k);const on=s.k===selK;
       return `<button class="hrow2${on?' on':''}" data-act="step" data-k="${s.k}" aria-expanded="${on}" style="--c:${A.m}"><i></i><span class="nm">${esc(s.n)}</span><span class="mt">${s.toggle?(day[s.k]?'Hecho':'Pendiente'):esc(hm(mins))+' / '+esc(hm(s.id))}</span><span class="pc">${pc}%</span><span class="bar2"><b style="width:${pc}%"></b></span></button>${on?panelFor(s):''}`}).join('');
-    return `<section class="hband"><div class="hh2"><b>${n}</b>${h?`<span>${h}</span>`:''}<span class="fx2">${fx?'Fijo':'Tú eliges'}</span></div>${(g==='m'||g==='t'||g==='l')?hourPicker(g,P):''}${rows}</section>`}).join('')}</div>`}
+    return `<section class="hband"><div class="hh2"><b>${n}</b>${h?`<span>${h}</span>`:''}<span class="fx2">${fx?'Fijo':'Tú eliges'}</span></div>${(g==='m'||g==='t'||g==='l')?hourPicker(g,P):''}${rows}${g==='mf'?descRows(today()):''}</section>`}).join('')}</div>`}
 function hoyBands(ST,day,P,sal,chip,panelFor){const W=900,mx=24,fs=19;const t=today();
   const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:(t>=ETAPA2?[['mf','Mañana fija · 6:00 a 7:30',1],['m','Mañana libre · 8:00 a 12:00',0],['t','Tarde libre · 14:00 a 17:00',0],['l','Horas libres · mañana o tarde',0],['nf','Noche fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]]);
   const bands=GL.map(([g,l,fx])=>({g,l,fx,steps:ST.map((s,i)=>({s,i})).filter(o=>o.s.grp===g)})).filter(b=>b.steps.length);
@@ -1464,7 +1475,7 @@ function vHoy(){
   const p=ss.pick?`<div class="steppanel" ${pst}><div style="font-size:20px;font-weight:700">${esc(ss.n)}</div><p class="muted" style="margin:4px 0 0">Elige arriba qué harás en este bloque.</p></div>`
    :ss.toggle?`<div class="steppanel" ${pst}><div class="muted" style="font-weight:700">${pad(si+1)} · ${ss.fixed?'fijo':'libre'}</div><div style="font-size:22px;font-weight:700">${esc(ss.n)}</div><div class="btns"><button class="btn ${day[ss.k]?'ghost':'red'}" data-act="togstep" data-k="${ss.k}">${day[ss.k]?'Desmarcar':'Lo logré'}</button></div></div>`
    :`<div class="steppanel" ${pst}><div class="muted" style="font-weight:700">${pad(si+1)} · ${ss.fixed?'fijo':'libre'}</div><div style="font-size:22px;font-weight:700">${esc(ss.n)}</div><div style="font-size:15px;margin-top:4px">${esc(hm(sm))} de ${esc(hm(ss.id))}${ss.min?` · mínimo ${esc(hm(ss.min))}`:''}</div><div class="meter"><i style="width:${stepPct(ss,day)}%;background:${SA.m}"></i></div>
-   <div class="btns">${[[5,'+5 min'],[10,'+10 min'],[15,'+15 min'],[30,'+30 min'],[45,'+45 min'],[60,'+1 h']].map(([v,n])=>`<button class="btn ghost small" data-act="mins"${act} data-v="${v}">${n}</button>`).join('')}<button class="btn red small" data-act="minsfull"${act}>Completo</button>${sm?`<button class="link" data-act="minszero"${act}>Reiniciar</button>`:''}</div></div>`;return p};
+   <div class="btns">${[[5,'+5 min'],[10,'+10 min'],[15,'+15 min'],[30,'+30 min'],[45,'+45 min'],[60,'+1 h']].map(([v,n])=>`<button class="btn ghost small" data-act="mins"${act} data-v="${v}">${n}</button>`).join('')}<button class="btn red small" data-act="minsfull"${act}>Completo</button>${sm?`<button class="link" data-act="minszero"${act}>Reiniciar</button>`:''}</div>${descBtn(ss.k,t)}</div>`;return p};
   const ss=ST.find(s=>s.k===(S.step||(cur>=0?ST[cur].k:ST[0].k)))||ST[0];const panel=panelFor(ss);
   const tasks=items('tarea').filter(x=>!x.done&&(!x.date||x.date<=t)).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
   const nx=ST.find(x=>!x.pick&&stepPct(x,day)<100);const pk=ST.some(x=>x.pick);
@@ -1473,7 +1484,7 @@ function vHoy(){
     chart:capsSvg(ST,day),cw:680,sl:'Fijo · libre · fijo',sr:'Avance por actividad',
     fl:dayProgress(t)>=100?'<strong>Llegaste a la cima del día.</strong>':nx?`Siguiente: <strong>${esc(nx.n)}</strong>${pk?' · <em>aún hay horas por elegir</em>':''}`:'',
     fr:spx?`${spx.cur?'Sprint':'Próximo'}: <strong>${esc(spx.s.n)}</strong> · <em>${nA} días</em> para aplicar`:''})}${weekRings(t)}
-  ${dom?'<p class="note"><strong>Domingo de descanso.</strong> Solo toca escribir el libro y la revisión de la semana.</p>':''}${hoyList(ST,day,P,panelFor)}
+  ${dom?'<p class="note"><strong>Domingo.</strong> Solo los bloques fijos y la revisión de la semana; sin bloques de trabajo ni de arte.</p>':''}${hoyList(ST,day,P,panelFor)}
   ${dom?revisionBlock(t):''}${hoyLists(t,day)}
   ${vSemana(t)}
   ${t>=ETAPA2?pausasEditor():`<details><summary>Mínimo de horas de los bloques libres</summary><p class="muted" style="font-size:14px">Las franjas fijas no se tocan. Si un día cambia tu rutina (por ejemplo, cuando consigas trabajo), ajusta aquí el mínimo de cada bloque libre (puedes pasarte cuanto quieras). Se guarda al salir del campo.</p>
@@ -2075,11 +2086,12 @@ const PLAN_NOCHE=21;
 const hhmm=h=>Math.floor(h)+':'+pad(Math.round((h%1)*60));
 const catC=h=>(catOfH(h)||{c:'var(--soft)'}).c;
 function diaTipo(dw){const W=semana()[dw]||{m:{},t:{}};const B=[];
-  if(dw===0)return [{h0:6.5,h1:6.75,n:'Escritura del libro',sh:'Libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'},{h0:10,h1:10.5,n:'Descanso: nada planeado',sh:'Descanso',c:'var(--dot)',a:'Libre'},{h0:18,h1:18.5,n:'Revisión de la semana',sh:'Revisión',c:'var(--ink)',a:'3 preguntas en Hábitos',dk:1}];
+  const dom=dw===0;
   B.push({h0:6,h1:6.5,n:'Ejercicio',sh:'Ejercicio',c:catC('ej'),a:'Bienestar · mínimo 15 min'});
   const lv=true;if(lv)B.push({h0:6.5,h1:6.75,n:'Escritura del libro',sh:'Libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'});
   B.push({h0:lv?6.75:6.5,h1:lv?7:6.75,n:'Meditación',sh:'Meditar',c:catC('med'),a:'Bienestar · mínimo 5 min'});
   [['m',8],['t',14]].forEach(([g,h])=>{let x=h;ORDEN_PROY.filter(k=>Number((W[g]||{})[k])).forEach(k=>{const a=actOf(k),v=Number(W[g][k]);B.push({h0:x,h1:x+v,n:a[1],sh:a[4],c:catC(a[2]),a:(catOfH(a[2])||{n:''}).n+' · '+hFmt(v)+' · mañana o tarde, como te funcione',fl:1});x+=v})});
+  if(dom)B.push({h0:18,h1:18.5,n:'Revisión de la semana',sh:'Revisión',c:'var(--ink)',a:'3 preguntas en Hábitos',dk:1});
   B.push({h0:PLAN_NOCHE,h1:PLAN_NOCHE+.5,n:'Lectura de literatura',sh:'Lectura',c:catC('lit'),a:'Bienestar · mínimo 10 min'});
   B.push({h0:PLAN_NOCHE+.5,h1:PLAN_NOCHE+2/3,n:'Cierre del día · prepara mañana',sh:'Cierre',dk:1,c:'var(--ink)',a:'10 min: lista de mañana'});
   return B}
@@ -2090,7 +2102,7 @@ function planIcs(){const stamp=new Date().toISOString().replace(/[-:]/g,'').slic
   const first=dw=>{const d=parse(ETAPA2>today()?ETAPA2:today());while(d.getDay()!==dw)d.setDate(d.getDate()+1);return d};
   const f=(d,h)=>iso(d).replace(/-/g,'')+'T'+pad(Math.floor(h))+pad(Math.round((h%1)*60))+'00';
   const pz=[];pausas().forEach(p=>{for(let d=parse(p.desde);iso(d)<=p.hasta;d.setDate(d.getDate()+1))pz.push(new Date(d))});
-  [0,1,2,3,4,5,6].forEach(dw=>{const d0=first(dw);diaTipo(dw).forEach((b,i)=>{if(dw===0&&i===0)return;const ex=pz.filter(x=>x.getDay()===dw).map(x=>f(x,b.h0));
+  [0,1,2,3,4,5,6].forEach(dw=>{const d0=first(dw);diaTipo(dw).forEach((b,i)=>{const ex=pz.filter(x=>x.getDay()===dw).map(x=>f(x,b.h0));
     ev.push(['BEGIN:VEVENT','UID:plan-'+dw+'-'+i+'@mi-bitacora','DTSTAMP:'+stamp,'DTSTART:'+f(d0,b.h0),'DTEND:'+f(d0,b.h1),'RRULE:FREQ=WEEKLY;BYDAY='+BY[dw]+';UNTIL=20270301T235959',...(ex.length?['EXDATE:'+ex.join(',')]:[]),'SUMMARY:'+b.n,'DESCRIPTION:'+b.a+' · Mi bitácora','END:VEVENT'].join('\r\n'))})});
   const ad=x=>x.replace(/-/g,'');const nx=x=>{const d=parse(x);d.setDate(d.getDate()+1);return iso(d).replace(/-/g,'')};
   SPRINTS.filter(s=>s.d1).forEach(s=>ev.push(['BEGIN:VEVENT','UID:sprint-'+s.k+'@mi-bitacora','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ad(s.d0),'DTEND;VALUE=DATE:'+nx(s.d1),'SUMMARY:Sprint: '+s.n,'DESCRIPTION:'+s.e.join(' · '),'TRANSP:TRANSPARENT','END:VEVENT'].join('\r\n')));
@@ -2107,7 +2119,7 @@ function planCal(tipos){const T=tipos.map(([dw,n])=>({dw,n,B:diaTipo(dw).filter(
     return `<div class="pcb${b.fl?' fl':''}${b.dk?' dk':''}" style="top:${y}px;height:${h-2}px;--c:${b.c}" title="${esc(b.n)} · ${hhmm(b.h0)}–${hhmm(b.h1)}"><b>${esc(b.sh||b.n)}</b>${h>=40?`<span>${d}</span>`:''}</div>`};
   return `<div class="pcal"><div class="pcax" style="height:${tot}px">${marks.map(h=>`<span style="top:${Y(h)}px">${hhmm(h)}</span>`).join('')}</div>
    ${T.map(t=>`<div class="pccol"><div class="pchd">${esc(t.n)}</div><div class="pcbody" style="height:${tot}px">${marks.map(h=>`<i style="top:${Y(h)}px"></i>`).join('')}${t.B.map(blk).join('')}</div></div>`).join('')}</div>
-   <div class="pcleg"><span><i></i>Hora fija</span><span><i class="fl"></i>Mañana o tarde, cuando te funcione</span></div>`}
+   <div class="pcleg"><span><i></i>Hora fija</span><span><i class="fl"></i>Mañana o tarde, cuando te funcione</span><span>Un día a la semana descansas de ejercicio y de meditación: lo eliges en Hoy</span></div>`}
 function vPlan(){const t=today();const W=semana();const nA=Math.max(0,dDiff(APLICAR,t));
   // días de trabajo que quedan (lunes a viernes, sin pausas)
   let lab=0,hT=0,hA=0;for(let d=parse(t);iso(d)<APLICAR;d.setDate(d.getDate()+1)){const k=iso(d),dw=d.getDay();if(enPausa(k))continue;const w=W[dw]||{};
@@ -2189,6 +2201,7 @@ document.addEventListener('click',e=>{
   else if(a==='refby'){S.refBy=b.dataset.k;render(true)}
   else if(a==='rjump'){e.preventDefault();const el=[...app.querySelectorAll('.rgroup')].find(x=>x.dataset.g===b.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})}
   else if(a==='rtag'){const r=byId(id);if(r){const f=b.dataset.f,v=b.dataset.v;const cur=[...(r[f]||[])];const i=cur.indexOf(v);if(i>=0)cur.splice(i,1);else cur.push(v);patch(id,{[f]:cur});render(true)}}
+  else if(a==='hdesc'){const k=b.dataset.k;editDay(t,day=>{const D={...(day.descanso||{})};if(D[k])delete D[k];else D[k]=true;if(Object.keys(D).length)day.descanso=D;else delete day.descanso});S.step=null}
   else if(a==='lyear'){e.preventDefault();S.lyear=b.dataset.v;render(true);const el=document.getElementById('ly-'+b.dataset.v);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='step'){S.step=b.dataset.k;render(true);if(innerWidth<860){const el=app.querySelector('.steppanel');if(el)el.scrollIntoView({block:'center'})}}
   else if(a==='mins'||a==='minsfull'||a==='minszero'){const day=dayOf(t);const AS=activeSteps();const cur=AS.findIndex(s=>!s.pick&&stepPct(s,day)<100);const k=b.dataset.k||S.step||(cur>=0?AS[cur].k:AS[0].k);const s=AS.find(x=>x.k===k);if(!s||s.pick)return;const m=minsOf(day,k);
