@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-19-2">
+<meta name="app-version" content="2026-12-20-1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -760,8 +760,8 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-19-2"></script>
-<script src="store.js?v=2026-12-19-2"></script>
+<script src="config.js?v=2026-12-20-1"></script>
+<script src="store.js?v=2026-12-20-1"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -811,7 +811,7 @@ function stepsForV2(date){const day=dayOf(date),mins=day.mins||{};
 const ETAPA2='2026-12-18',APLICAR='2027-03-01';
 const STEPS3=[
 {k:'ej',f:'m',n:'Ejercicio',s:'Ejercicio',ideal:30,min:15},
-{k:'escb',f:'m',n:'Escritura del libro',s:'Escritura libro',ideal:15,min:15,lv:true},
+{k:'escb',f:'m',n:'Escritura del libro',s:'Escritura libro',ideal:15,min:15},
 {k:'med',f:'m',n:'Meditación',s:'Meditación',ideal:10,min:5},
 {k:'lit',f:'n',n:'Lectura de literatura',s:'Lectura de literatura',ideal:30,min:10},
 {k:'cie',f:'n',n:'Cierre del día · prepara mañana',s:'Cierre del día',ideal:10,min:5}];
@@ -826,8 +826,8 @@ const sinPausa=list=>list.filter(d=>!enPausa(d));
 const blockMin=(g,date)=>{if(g==='l')return blockMin('m',date)+blockMin('t',date);if(date<ETAPA2)return blockLen(g);const w=(semana()[parse(date).getDay()]||{})[g]||{};return Math.round(Object.values(w).reduce((a,b)=>a+(Number(b)||0),0)*60)};
 /* minutos de un paso; el bloque libre (l_) suma también lo registrado antes como m_ o t_ */
 const minsOf=(day,k)=>{const M=(day&&day.mins)||{};if(k&&k.startsWith('l_')){const a=k.slice(2);return (Number(M[k])||0)+(Number(M['m_'+a])||0)+(Number(M['t_'+a])||0)}return Number(M[k])||0};
-function stepsFor(date){if(date<ETAPA2)return stepsForV2(date);if(enPausa(date))return [];const dow=parse(date).getDay();if(dow===0)return [];
-  const out=[];const fx=(s,g)=>({...s,id:s.toggle?0:ideal(s),grp:g,fixed:true,area:s.k==='escb'?'lectura':'hoy',h:HABITS.some(x=>x.k===s.k)?s.k:null});
+function stepsFor(date){if(date<ETAPA2)return stepsForV2(date);if(enPausa(date))return [];const dow=parse(date).getDay();
+  const out=[];const fx=(s,g)=>({...s,id:s.toggle?0:ideal(s),grp:g,fixed:true,area:s.k==='escb'?'lectura':'hoy',h:HABITS.some(x=>x.k===s.k)?s.k:null});if(dow===0)return [fx(STEPS3.find(s=>s.k==='escb'),'mf')];
   STEPS3.filter(s=>s.f==='m'&&!(s.lv&&dow===6)).forEach(s=>out.push(fx(s,'mf')));
   const P=planDe(date);const H=planL(P);const len=blockMin('l',date);let used=0;
     ACTS2.filter(a=>H[a[0]]).forEach(a=>{const h=H[a[0]];used+=h*60;out.push({k:'l_'+a[0],n:a[1],s:a[4],grp:'l',id:Math.round(h*60),min:HMIN[a[2]]||30,fixed:false,area:a[3],h:a[2]})});
@@ -1261,8 +1261,8 @@ function vSemana(t){const W=semana();const dias=[1,2,3,4,5,6,0];const N=['Lun','
   const cell=(d,g)=>{const H=(W[d]||{})[g]||{};const s_=Object.values(H).reduce((a,b)=>a+Number(b),0);
     return `<div class="wcell">${Object.entries(H).map(([k,h])=>{const a=actOf(k);const C=ACOL[a[3]];return `<div class="wblk" style="--c:${C.m};--l:${C.l};flex-grow:${h}"><b>${esc(a[4])}</b><span>${hFmt(h)}</span></div>`}).join('')||`<div class="wblk" style="--c:var(--line);--l:transparent"><span>${d===0?'descanso':'libre'}</span></div>`}<small>${s_?hFmt(s_):''}</small></div>`};
   const NT=NOTAS_PROY(t);
-  // horas fijas por aspecto: ejercicio y lectura de lunes a sábado, escritura del libro de lunes a viernes
-  const fijo=k=>{const st=STEPS3.find(x=>x.k===k);return st?ideal(st)/60:0};const bien=fijo('ej')*6+fijo('lit')*6,libro=fijo('escb')*5;
+  // horas fijas por aspecto: ejercicio y lectura de lunes a sábado, escritura del libro todos los días
+  const fijo=k=>{const st=STEPS3.find(x=>x.k===k);return st?ideal(st)/60:0};const bien=fijo('ej')*6+fijo('lit')*6,libro=fijo('escb')*7;
   const filas=ks=>ks.map(k=>{const a=actOf(k);const C=ACOL[a[3]];return `<div class="wtr" style="--c:${C.m};--l:${C.l}"><span class="wn">${esc(a[1])}</span><span class="wb"><i style="width:${(tot[k]||0)/mx*100}%"></i></span><b>${hFmt(tot[k]||0)}</b><p>${esc(NT[k]||'')}</p></div>`}).join('');
   const grupo=(cat,sum,body)=>`<div class="wcatg" style="--k:${cat.c}"><div class="wch"><b>${cat.n}</b><span>${hFmt(sum)} a la semana</span></div>${body}</div>`;
   const C_=k=>CATS.find(c=>c.k===k);
@@ -1428,7 +1428,7 @@ function stepCircle(s,i,x,y,r,day,fs){const A=ACOL[s.area],pc=s.pick?0:stepPct(s
 function vHoy(){
   const t=today(),day=dayOf(t);
   if(t>=ETAPA2){const pz=enPausa(t);if(pz)return vPausa(t,pz,day);
-    if(parse(t).getDay()===0)return `${etapaBanner()}<div class="descanso"><p class="kicker">Domingo</p><h2>Descanso.</h2><p class="lead">Hoy solo toca la revisión de la semana. Lo demás espera al lunes.</p></div>${revisionBlock(t)}${hoyLists(t,day)}${vSemana(t)}${pausasEditor()}`}const ST=stepsFor(t);const P=planDe(t);const sal=Array.isArray(P.m)&&P.m.includes('salida');
+    }const dom=parse(t).getDay()===0;const ST=stepsFor(t);const P=planDe(t);const sal=Array.isArray(P.m)&&P.m.includes('salida');
   const bm=blockLen('m'),bt=blockLen('t');const small=innerWidth<640;const W=small?600:900,m=small?16:24,mx=small?78:24;
   // filas: franjas fijas y libres, en zigzag
   const GL=ST.some(s=>s.grp==='d')?[['mf','Mañana · fija',1],['d','Día · flexible',0],['nf','Noche · fija',1]]:(t>=ETAPA2?[['mf','Mañana fija · 6:00 a 7:30',1],['m','Mañana libre · 8:00 a 12:00',0],['t','Tarde libre · 14:00 a 17:00',0],['l','Horas libres · mañana o tarde',0],['nf','Noche fija',1]]:[['mf','Mañana · Bienestar',1],['m',sal?'Día creativo · salida a tomar fotos':'Mañana · libre',0],['t','Tarde · libre',0],['nf','Noche · Bienestar',1]]);
@@ -1473,8 +1473,8 @@ function vHoy(){
     chart:capsSvg(ST,day),cw:680,sl:'Fijo · libre · fijo',sr:'Avance por actividad',
     fl:dayProgress(t)>=100?'<strong>Llegaste a la cima del día.</strong>':nx?`Siguiente: <strong>${esc(nx.n)}</strong>${pk?' · <em>aún hay horas por elegir</em>':''}`:'',
     fr:spx?`${spx.cur?'Sprint':'Próximo'}: <strong>${esc(spx.s.n)}</strong> · <em>${nA} días</em> para aplicar`:''})}${weekRings(t)}
-  ${hoyList(ST,day,P,panelFor)}
-  ${hoyLists(t,day)}
+  ${dom?'<p class="note"><strong>Domingo de descanso.</strong> Solo toca escribir el libro y la revisión de la semana.</p>':''}${hoyList(ST,day,P,panelFor)}
+  ${dom?revisionBlock(t):''}${hoyLists(t,day)}
   ${vSemana(t)}
   ${t>=ETAPA2?pausasEditor():`<details><summary>Mínimo de horas de los bloques libres</summary><p class="muted" style="font-size:14px">Las franjas fijas no se tocan. Si un día cambia tu rutina (por ejemplo, cuando consigas trabajo), ajusta aquí el mínimo de cada bloque libre (puedes pasarte cuanto quieras). Se guarda al salir del campo.</p>
   <div class="row"><div><label>Mañana creativa (min)</label><input type="number" min="0" step="15" data-act="blen" data-g="m" value="${bm}"></div><div><label>Tarde de trabajo (min)</label><input type="number" min="0" step="15" data-act="blen" data-g="t" value="${bt}"></div></div></details>`}`;
@@ -1832,8 +1832,10 @@ function vFin(){
 const NV_START=new Date(2026,11,14),NV_DAY=300,NV_MIN=15,NV_TOTAL=60000;
 const NV_OFF=new Set(['2026-12-14','2026-12-15','2026-12-24','2026-12-31','2027-01-01']);
 (()=>{const d=new Date(2026,11,25);while(iso(d)<='2027-01-10'){NV_OFF.add(iso(d));d.setDate(d.getDate()+1)}})();
-const NV_SEM=[[1,'LUN','Escritura del libro · 15 min · 300 palabras','var(--red)'],[2,'MAR','Escritura del libro · 15 min · 300 palabras','var(--red)'],[3,'MIÉ','Escritura del libro · 15 min · 300 palabras','var(--red)'],[4,'JUE','Escritura del libro · 15 min · 300 palabras','var(--red)'],[5,'VIE','Escritura del libro · 15 min · 300 palabras','var(--red)'],[6,'SÁB','Libre del libro','var(--stone)'],[0,'DOM','Descanso · revisión semanal','var(--ochre)']];
-const nvPlan=d=>{const wd=d.getDay(),k=iso(d);if(d<NV_START||wd===0||wd===6||NV_OFF.has(k)||enPausa(k))return 0;return NV_DAY};
+const NV_SEM=[[1,'LUN','Escritura del libro · 15 min · 300 palabras','var(--red)'],[2,'MAR','Escritura del libro · 15 min · 300 palabras','var(--red)'],[3,'MIÉ','Escritura del libro · 15 min · 300 palabras','var(--red)'],[4,'JUE','Escritura del libro · 15 min · 300 palabras','var(--red)'],[5,'VIE','Escritura del libro · 15 min · 300 palabras','var(--red)'],[6,'SÁB','Escritura del libro · 15 min · 300 palabras','var(--red)'],[0,'DOM','Escritura del libro · 15 min · y revisión semanal','var(--red)']];
+/* desde el 20 de diciembre de 2026 se escribe también sábado y domingo */
+const NV_DIARIO='2026-12-20';
+const nvPlan=d=>{const wd=d.getDay(),k=iso(d);if(d<NV_START||NV_OFF.has(k)||enPausa(k))return 0;if((wd===0||wd===6)&&k<NV_DIARIO)return 0;return NV_DAY};
 const nvW=k=>Math.max(0,Number((S.nov[k]||{}).palabras)||0);
 const nvM=k=>Math.max(0,Number((S.nov[k]||{}).min)||0);
 const nvOk=k=>nvW(k)>=NV_DAY||nvM(k)>=NV_MIN;
@@ -1862,12 +1864,12 @@ function vNovela(){
   const wd=td.getDay();
   return `${poster({l:Math.round(tot/NV_TOTAL*100)+PCT,lk:`${tot.toLocaleString('es-CO')} de 60.000 palabras`,t:'La llamarada',r:String(st),rk:st===1?'día de racha':'días de racha',
     chart:burnSvg(t,fin300,finReal),cw:1000,sl:'Primer borrador',sr:'Palabras acumuladas',fl:`Tu ritmo real: <strong>${ritmo?ritmo.toLocaleString('es-CO'):'—'}</strong> palabras por día`,fr:`Línea punteada: el plan de 300 por día`})}
-  <p class="muted" style="max-width:66ch;font-size:14px">300 palabras o 15 minutos al día, de lunes a viernes. Lo que pase de eso es bonus. El viaje (25 de diciembre al 10 de enero) no cuenta. <a href="https://claude.ai/artifact/KDCYefVCzwhffsobKe73aa" target="_blank" rel="noopener">Portada de la novela</a> · <a href="https://claude.ai/artifact/AkHpH56HRZFFXYc9Z4G13b" target="_blank" rel="noopener">Documento</a></p>
+  <p class="muted" style="max-width:66ch;font-size:14px">300 palabras o 15 minutos al día, todos los días. Lo que pase de eso es bonus. El viaje (25 de diciembre al 10 de enero) no cuenta. <a href="https://claude.ai/artifact/KDCYefVCzwhffsobKe73aa" target="_blank" rel="noopener">Portada de la novela</a> · <a href="https://claude.ai/artifact/AkHpH56HRZFFXYc9Z4G13b" target="_blank" rel="noopener">Documento</a></p>
   <div class="alert" style="background:var(--blue2)"><span>A este ritmo (300 palabras por día), el borrador de 60.000 palabras estaría para el <strong>${esc(nvFecha(fin300))}</strong>.${finReal?` Con tu ritmo real de ${ritmo.toLocaleString('es-CO')} palabras por día, para el <strong>${esc(nvFecha(finReal))}</strong>.`:''}</span></div>
   <div class="grid2" style="margin-top:24px"><section>${sec(1,'Tu semana')}<div class="nv-week">${NV_SEM.map(x=>`<div class="${x[0]===wd?'td':''}" style="--c:${x[3]}"><b>${x[1]}</b>${esc(x[2])}</div>`).join('')}</div>
   <p class="muted" style="font-size:14px;margin-top:12px">${esc(NOTA_LIBRO)}</p></section>
   <section>${sec(2,'Anotar el día')}<form class="form" data-form="novela"><div class="row"><div><label>Día</label><input name="date" type="date" value="${esc(sel)}" data-act="ndate"></div><div><label>Palabras</label><input name="palabras" inputmode="numeric" value="${nvW(sel)||''}" placeholder="${nvPlan(sd)?'300':'Día libre'}"></div><div><label>Minutos</label><input name="min" inputmode="numeric" value="${nvM(sel)||''}" placeholder="15"></div></div><div><label>Qué descubriste (opcional)</label><textarea name="nota" maxlength="500">${esc(sv.nota||'')}</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red">Guardar</button>${S.nov[sel]?`<button type="button" class="btn ghost" data-act="ndel" data-v="${esc(sel)}">Borrar el día</button>`:''}</div></form></section></div>
-  ${sec(3,'El borrador, semana por semana')}<p class="muted" style="font-size:14px">Toca un día para anotarlo. Rojo: meta cumplida (300 palabras o 15 minutos); ocre: por debajo; gris: sin escribir. Días apagados sin meta: sábados, domingos, festivos de fin de año y el viaje.</p>
+  ${sec(3,'El borrador, semana por semana')}<p class="muted" style="font-size:14px">Toca un día para anotarlo. Rojo: meta cumplida (300 palabras o 15 minutos); ocre: por debajo; gris: sin escribir. Días apagados sin meta: festivos de fin de año y el viaje.</p>
   <div style="border-top:2px solid var(--ink)">${rows.join('')}</div>`;
 }
 
@@ -2073,9 +2075,9 @@ const PLAN_NOCHE=21;
 const hhmm=h=>Math.floor(h)+':'+pad(Math.round((h%1)*60));
 const catC=h=>(catOfH(h)||{c:'var(--soft)'}).c;
 function diaTipo(dw){const W=semana()[dw]||{m:{},t:{}};const B=[];
-  if(dw===0)return [{h0:10,h1:10.5,n:'Descanso: nada planeado',sh:'Descanso',c:'var(--dot)',a:'Libre'},{h0:18,h1:18.5,n:'Revisión de la semana',sh:'Revisión',c:'var(--ink)',a:'3 preguntas en Hábitos',dk:1}];
+  if(dw===0)return [{h0:6.5,h1:6.75,n:'Escritura del libro',sh:'Libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'},{h0:10,h1:10.5,n:'Descanso: nada planeado',sh:'Descanso',c:'var(--dot)',a:'Libre'},{h0:18,h1:18.5,n:'Revisión de la semana',sh:'Revisión',c:'var(--ink)',a:'3 preguntas en Hábitos',dk:1}];
   B.push({h0:6,h1:6.5,n:'Ejercicio',sh:'Ejercicio',c:catC('ej'),a:'Bienestar · mínimo 15 min'});
-  const lv=dw>=1&&dw<=5;if(lv)B.push({h0:6.5,h1:6.75,n:'Escritura del libro',sh:'Libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'});
+  const lv=true;if(lv)B.push({h0:6.5,h1:6.75,n:'Escritura del libro',sh:'Libro',c:catC('escb'),a:'Pasión · 300 palabras o 15 min'});
   B.push({h0:lv?6.75:6.5,h1:lv?7:6.75,n:'Meditación',sh:'Meditar',c:catC('med'),a:'Bienestar · mínimo 5 min'});
   [['m',8],['t',14]].forEach(([g,h])=>{let x=h;ORDEN_PROY.filter(k=>Number((W[g]||{})[k])).forEach(k=>{const a=actOf(k),v=Number(W[g][k]);B.push({h0:x,h1:x+v,n:a[1],sh:a[4],c:catC(a[2]),a:(catOfH(a[2])||{n:''}).n+' · '+hFmt(v)+' · mañana o tarde, como te funcione',fl:1});x+=v})});
   B.push({h0:PLAN_NOCHE,h1:PLAN_NOCHE+.5,n:'Lectura de literatura',sh:'Lectura',c:catC('lit'),a:'Bienestar · mínimo 10 min'});
@@ -2129,7 +2131,7 @@ function vPlan(){const t=today();const W=semana();const nA=Math.max(0,dDiff(APLI
   ${sec(1,'Metas de la etapa')}<div class="stats">
    ${HABITS.map(h=>`<a class="stat" href="#habitos"><b>${habMeta(h.k)}${PCT}</b><span><i style="background:${catC(h.k)}"></i>${esc(h.n)}<small>de los días del mes · cuenta desde ${esc(hm(HMIN[h.k]))}</small></span></a>`).join('')}
    <a class="stat" href="#trabajo"><b>${SPRINTS.filter(s=>!s.opt).reduce((a,s)=>a+s.e.length,0)}</b><span>entregables del portafolio<small>listos antes del 28 de febrero, en ${SPRINTS.filter(s=>s.d1&&!s.opt).length} sprints</small></span></a>
-   <a class="stat" href="#novela"><b>300</b><span>palabras de lunes a viernes<small>o 15 minutos · borrador para el ${esc(nvFecha(fin))}</small></span></a></div>
+   <a class="stat" href="#novela"><b>300</b><span>palabras todos los días<small>o 15 minutos · borrador para el ${esc(nvFecha(fin))}</small></span></a></div>
   ${sec(2,'Semana a semana')}<div class="dleg" style="margin:0 0 14px"><span><i class="ok"></i>Lunes a viernes</span><span><i class="part"></i>Sábado</span><span><i class="off"></i>Domingo</span><span><i style="background:repeating-linear-gradient(45deg,var(--soft) 0 2px,transparent 2px 5px)"></i>Viaje</span><span><i class="today"></i>Hoy</span></div>
   <div class="pweeks">${rows.join('')}</div>`}
 
