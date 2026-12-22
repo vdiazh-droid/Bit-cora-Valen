@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-22-1">
+<meta name="app-version" content="2026-12-22-2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -779,8 +779,8 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-22-1"></script>
-<script src="store.js?v=2026-12-22-1"></script>
+<script src="config.js?v=2026-12-22-2"></script>
+<script src="store.js?v=2026-12-22-2"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -839,7 +839,7 @@ const HMIN={ej:15,escb:15,lit:10,emp:45,foto:60,med:5,neg:60};
 const ETAPA3='2026-12-21',ETAPA3_FIN='2027-06-30',CONGELADO='2027-03-31',NEG_META='2027-04-30';
 const ACTS3=[['libro','Libro «La llamarada»','escb','lectura','Libro'],['lect','Arte','foto','arte','Arte'],['foto','Bogotá en doble exposición','foto','arte','Bogotá 2D'],['neg','Negocio de herramientas de arquitectura','neg','trabajo','Negocio'],['trab','Empleo: aplicar y seguimiento','emp','trabajo','Empleo'],['port','Portafolio express','emp','trabajo','Portafolio']];
 const ORDEN3=['libro','lect','foto','neg','trab','port'];
-const SEMANA3={1:{m:{libro:2,lect:2},t:{neg:3},e:{trab:1}},2:{m:{libro:2,lect:2},t:{neg:3},e:{trab:1}},3:{m:{libro:2,lect:2},t:{neg:3},e:{trab:1}},4:{m:{libro:2,lect:2},t:{neg:3},e:{trab:1}},5:{m:{libro:2,lect:2},t:{neg:3},e:{trab:1}},6:{m:{foto:3},t:{}},0:{m:{},t:{}}};
+const SEMANA3={1:{m:{libro:2,lect:2},t:{neg:3}},2:{m:{libro:2,lect:2},t:{neg:3},e:{trab:1}},3:{m:{libro:2,lect:2},t:{neg:3}},4:{m:{libro:2,lect:2},t:{neg:3},e:{trab:1}},5:{m:{libro:2,lect:2},t:{neg:3}},6:{m:{foto:3},t:{}},0:{m:{},t:{}}};
 const PORT_EXP=['2027-01-11','2027-01-17'];
 const STEPS4=STEPS3.filter(s=>s.k!=='escb');
 /* lectura en la mañana fija; ejercicio, meditación y cierre en la noche fija */
@@ -854,7 +854,7 @@ const DESC_K={ej:'ejercicio',med:'meditación'};
 const descansoDe=date=>(dayOf(date).descanso)||{};
 const semanaDe=date=>{const d=parse(date);d.setDate(d.getDate()-((d.getDay()+6)%7));return [...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return iso(x)})};
 const descUsado=(date,k)=>semanaDe(date).find(x=>x!==date&&descansoDe(x)[k])||'';
-/* desde la etapa 3 un hábito solo cuenta los días en que está en el plan (p. ej. empleo de lunes a viernes) */
+/* desde la etapa 3 un hábito solo cuenta los días en que está en el plan (p. ej. empleo martes y jueves) */
 const hPlan=(x,k)=>x<ETAPA3||enPausa(x)||stepsFor(x).some(s=>s.h===k);
 const hDesde=(L,k)=>(HSTART[k]?L.filter(x=>x>=HSTART[k]):L).filter(x=>!descansoDe(x)[k]&&hPlan(x,k));
 const hv=(day,k)=>day[k]||(k==='escb'&&!day.escb?day.esc:undefined);
@@ -1316,7 +1316,7 @@ function vSemana(t){const W=semana();const e3=E3(t);const dias=[1,2,3,4,5,6,0];c
   const filas=ks=>ks.map(k=>{const a=actOf(k);const C=ACOL[a[3]];return `<div class="wtr" style="--c:${C.m};--l:${C.l}"><span class="wn">${esc(a[1])}</span><span class="wb"><i style="width:${(tot[k]||0)/mx*100}%"></i></span><b>${hFmt(tot[k]||0)}</b><p>${esc(NT[k]||'')}</p></div>`}).join('');
   const grupo=(cat,sum,body)=>`<div class="wcatg" style="--k:${cat.c}"><div class="wch"><b>${cat.n}</b><span>${hFmt(sum)} a la semana</span></div>${body}</div>`;
   const C_=k=>CATS.find(c=>c.k===k);
-  return `<section class="wk">${sec(4,'Tu semana')}<p class="muted" style="margin:-4px 0 14px;font-size:15px">${e3?'Lectura en la mañana fija, mañanas creativas con 2 horas de libro y 2 de arte, tardes densas de 3 horas para el negocio todos los días, empleo 1 hora desde las 18:00, ejercicio y meditación en la noche, sábado de salida a fotografiar y domingo de descanso. Del 11 al 17 de enero las tardes son de portafolio express.':'Etapa hasta conseguir empleo: mañanas para Trabajo, tardes para Arte, sábado de salida a fotografiar y domingo de descanso.'} Cada día se llena solo con este plan; si un día quieres cambiarlo, usa los contadores de ese día o «Prepara mañana».</p>
+  return `<section class="wk">${sec(4,'Tu semana')}<p class="muted" style="margin:-4px 0 14px;font-size:15px">${e3?'Lectura en la mañana fija, mañanas creativas con 2 horas de libro y 2 de arte, tardes densas de 3 horas para el negocio todos los días, empleo martes y jueves 1 hora desde las 18:00, ejercicio y meditación en la noche, sábado de salida a fotografiar y domingo de descanso. Del 11 al 17 de enero las tardes son de portafolio express.':'Etapa hasta conseguir empleo: mañanas para Trabajo, tardes para Arte, sábado de salida a fotografiar y domingo de descanso.'} Cada día se llena solo con este plan; si un día quieres cambiarlo, usa los contadores de ese día o «Prepara mañana».</p>
    <div class="scroll"><div class="wgrid"><div></div>${dias.map((d,i)=>`<div class="wh${d===hoyD?' now':''}">${N[i]}</div>`).join('')}
     <div class="wl">${e3?'Mañana creativa':'Mañana'}<br><small>8:00 – 12:00</small></div>${dias.map(d=>cell(d,'m')).join('')}<div class="wl">${e3?'Tarde densa':'Tarde'}<br><small>14:00 – 17:00</small></div>${dias.map(d=>cell(d,'t')).join('')}${e3?`<div class="wl">Empleo<br><small>18:00 – 19:00</small></div>${dias.map(d=>cell(d,'e')).join('')}`:''}</div></div>
    <div class="wtot">
@@ -1429,7 +1429,7 @@ function vTrabajo(){const t=today();const C=portChk();const req=SPRINTS.filter(s
   :`${poster({l:pc+PCT,lk:`${done} de ${tot} entregables`,t:'Portafolio',r:String(nA),rk:'días para aplicar · 1 de marzo',rh:nA<=14,
     chart:dotsPort(t),cw:720,fl:spNow?`${spNow.cur?'Ahora':'Próximo'}: <strong>${esc(spNow.s.n)}</strong>${spNow.cur&&spNow.semT>1?` · semana ${spNow.sem} de ${spNow.semT}`:''}`:'',fr:`<strong>${env}</strong> ${env===1?'enviada':'enviadas'} · <strong>${ent}</strong> ${ent===1?'entrevista':'entrevistas'}`})}
   ${sprintsHtml}`}
-  ${sec(2,'Aplicaciones a empleo')}${E3(t)?'<p class="muted" style="font-size:14px;margin:-4px 0 12px">De lunes a viernes, 1 hora desde las 18:00. Aplica, haz seguimiento y cierra.</p>':''}
+  ${sec(2,'Aplicaciones a empleo')}${E3(t)?'<p class="muted" style="font-size:14px;margin:-4px 0 12px">Martes y jueves, 1 hora desde las 18:00. Aplica, haz seguimiento y cierra.</p>':''}
   ${L.length?`<div class="scroll"><table class="ctable"><thead><tr><th>Empresa o entidad</th><th>Contacto</th><th>Envío</th><th>Próximo seguimiento</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:`<div class="empty">Aún no hay aplicaciones. ${E3(t)?'Anota aquí cada una que envíes.':'Desde el 1 de marzo, aquí llevas cada una.'}</div>`}
   <details${L.length?'':' open'}><summary>Agregar una aplicación</summary><form class="form" data-form="aplic" style="margin-top:12px">
    <div class="row"><div><label>Empresa o entidad</label><input name="title" required></div><div><label>Tipo</label><select name="tipo">${opts(APL_TIPO)}</select></div><div><label>Cargo</label><input name="cargo"></div></div>
@@ -1461,7 +1461,7 @@ const NEG_PASO0='Preguntar a 6 a 10 colegas, contar respuestas y decidir herrami
 const negPaso=()=>((S.conf||{}).negPaso)||NEG_PASO0;
 const NOTAS3=date=>({lect:date<='2027-03-31'?'Investigación y concepto: lecturas, referentes, pruebas de foto y video.':date<='2027-06-30'?'Serie sin caras para galerías (versión 1 del proyecto).':'Instalación foto + video y postulación al Premio Arte Joven.',
   libro:'Relee la última frase, escribe sin corregir y deja escrita la primera frase de mañana.',neg:'Paso actual: '+negPaso(),
-  trab:'1 hora desde las 18:00. Aplica, haz seguimiento y cierra. Anota cuántas enviaste.',port:'Versión 1, no perfecta. Usa el material que ya tienes.',
+  trab:'Martes y jueves, 1 hora desde las 18:00. Aplica, haz seguimiento y cierra. Anota cuántas enviaste.',port:'Versión 1, no perfecta. Usa el material que ya tienes.',
   foto:'Circular lo que ya existe: venta, convocatorias ligeras y Feria del Millón.'});
 function negBox(){const c=S.conf||{};return `<div class="negbox"><label>Paso actual del negocio<input data-act="negf" data-f="negPaso" value="${esc(negPaso())}"></label>
   <p>Criterio de éxito: <input data-act="negf" data-f="negCrit" value="${esc(c.negCrit||'')}" placeholder="escribe aquí tu criterio" aria-label="Criterio de éxito del negocio"> antes del 30 de abril. Si no llega, vuelvo a priorizar empleo sin culparme.</p></div>`}
@@ -2227,7 +2227,7 @@ function planCal(tipos){const T=tipos.map(([dw,n])=>({dw,n,B:diaTipo(dw).filter(
     return `<div class="pcb${b.fl?' fl':''}${b.dk?' dk':''}" style="top:${y}px;height:${h-2}px;--c:${b.c}" title="${esc(b.n)} · ${hhmm(b.h0)}–${hhmm(b.h1)}"><b>${esc(b.sh||b.n)}</b>${h>=40?`<span>${d}</span>`:''}</div>`};
   return `<div class="pcal" style="grid-template-columns:${innerWidth<640?34:44}px repeat(${T.length},1fr)"><div class="pcax" style="height:${tot}px">${marks.map(h=>`<span style="top:${Y(h)}px">${hhmm(h)}</span>`).join('')}</div>
    ${T.map(t=>`<div class="pccol"><div class="pchd">${esc(t.n)}</div><div class="pcbody" style="height:${tot}px">${marks.map(h=>`<i style="top:${Y(h)}px"></i>`).join('')}${t.B.map(blk).join('')}</div></div>`).join('')}</div>
-   <div class="pcleg">${E3()?'<span>Lectura 6:00 · mañana creativa 8:00 – 12:00 · tarde densa 14:00 – 17:00 · empleo 18:00 · ejercicio y meditación 19:00</span><span>Del 11 al 17 de enero las tardes son de portafolio express</span>':'<span><i></i>Hora fija</span><span><i class="fl"></i>Mañana o tarde, cuando te funcione</span>'}<span>Un día a la semana descansas de ejercicio y de meditación: lo eliges en Hoy</span></div>`}
+   <div class="pcleg">${E3()?'<span>Lectura 6:00 · mañana creativa 8:00 – 12:00 · tarde densa 14:00 – 17:00 · empleo mar y jue 18:00 · ejercicio y meditación 19:00</span><span>Del 11 al 17 de enero las tardes son de portafolio express</span>':'<span><i></i>Hora fija</span><span><i class="fl"></i>Mañana o tarde, cuando te funcione</span>'}<span>Un día a la semana descansas de ejercicio y de meditación: lo eliges en Hoy</span></div>`}
 /* ---------- Plan de la etapa «Arte + Negocio» ---------- */
 const refDia=dw=>{const d=parse('2027-02-01');d.setDate(d.getDate()+((dw+6)%7));return iso(d)};
 function diaTipo3(dw){const W=planBase(refDia(dw));const B=[];const dom=dw===0;
@@ -2241,7 +2241,7 @@ function diaTipo3(dw){const W=planBase(refDia(dw));const B=[];const dom=dw===0;
   return B}
 function vPlan3(){const t=today();const nC=Math.max(0,dDiff(CONGELADO,t)),nN=Math.max(0,dDiff(NEG_META,t));
   const hr={};for(let d=parse(t);iso(d)<=ETAPA3_FIN;d.setDate(d.getDate()+1)){const k=iso(d);if(enPausa(k))continue;const B=planBase(k);[...Object.entries(B.m||{}),...Object.entries(B.t||{}),...Object.entries(B.e||{})].forEach(([a,h])=>{hr[a]=(hr[a]||0)+Number(h)})}
-  const tipos=[[1,'Lunes a viernes'],[6,'Sábado'],[0,'Domingo']];
+  const tipos=[[1,'Lun · Mié · Vie'],[2,'Mar · Jue'],[6,'Sábado'],[0,'Domingo']];
   const mon=parse(ETAPA3);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const end=parse(ETAPA3_FIN);const rows=[];
   for(let w=new Date(mon);w<=end;w.setDate(w.getDate()+7)){const days=[...Array(7)].map((_,i)=>{const x=new Date(w);x.setDate(w.getDate()+i);return x});const ks=days.map(iso);
     let hm_=0,ht=0;ks.forEach(k=>{if(enPausa(k)||k<ETAPA3)return;const B=planBase(k);Object.values(B.m||{}).forEach(v=>hm_+=Number(v));Object.values(B.t||{}).forEach(v=>ht+=Number(v))});
@@ -2253,7 +2253,7 @@ function vPlan3(){const t=today();const nC=Math.max(0,dDiff(CONGELADO,t)),nN=Mat
   const fin=nvFin(t,Math.max(0,NV_TOTAL-Object.keys(S.nov||{}).reduce((a,k)=>a+nvW(k),0)),NV_DAY);
   return `${poster({l:String(nC),lh:nC<=14,t:'Plan',r:String(nN),lk:'días de plan congelado · hasta el 31 de marzo',rk:'días para el criterio del negocio',chart:planCal(tipos),cw:900,
      fl:`Hasta el 30 de junio: <strong>${hFmt(hr.lect||0)}</strong> de arte, <strong>${hFmt(hr.libro||0)}</strong> de libro, <strong>${hFmt(hr.neg||0)}</strong> de negocio y <strong>${hFmt(hr.trab||0)}</strong> de empleo`,fr:`<button class="btn small" data-act="icsplan">Pasar todo a mi calendario</button>`})}
-  <p class="note">Lo creativo va en la mañana, el negocio en la tarde y el empleo después de las 18:00. El botón descarga un archivo .ics: en el iPhone ábrelo y elige «Agregar todo». Trae los bloques de cada tipo de día hasta el 30 de junio (sin los días de viaje), la semana de portafolio express, el fin del plan congelado y la fecha del criterio del negocio.</p>
+  <p class="note">Lo creativo va en la mañana, el negocio en la tarde y el empleo martes y jueves después de las 18:00. El botón descarga un archivo .ics: en el iPhone ábrelo y elige «Agregar todo». Trae los bloques de cada tipo de día hasta el 30 de junio (sin los días de viaje), la semana de portafolio express, el fin del plan congelado y la fecha del criterio del negocio.</p>
   ${sec(1,'Metas de la etapa')}<div class="stats">
    ${HABITS.map(h=>`<a class="stat" href="#habitos"><b>${habMeta(h.k)}${PCT}</b><span><i style="background:${catC(h.k)}"></i>${esc(h.n)}<small>de los días en que está en el plan · cuenta desde ${esc(hm(HMIN[h.k]))}</small></span></a>`).join('')}
    <a class="stat" href="#novela"><b>800</b><span>palabras o 2 horas, de lunes a viernes<small>libro de 8:00 a 10:00 · borrador para el ${esc(nvFecha(fin))}</small></span></a>
