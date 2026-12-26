@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi bitácora</title>
 <meta name="theme-color" content="#f1eee8">
-<meta name="app-version" content="2026-12-22-3">
+<meta name="app-version" content="2026-12-26-1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -257,7 +257,7 @@ textarea{border:0;border-left:3px solid var(--bluetop);padding:8px 14px}
 :root[data-area=lectura]{--blue:#6b4cc2;--blue2:#331c70;--blue3:#5a3eaa;--bluetop:#cdb9f2;--red:#331c70;--red2:#21124a;--red3:#2a175c;--redtop:#6b4cc2}
 nav a::before{content:"";width:9px;height:9px;border-radius:50%;margin-right:7px;flex:none;background:var(--line)}
 nav a[data-nav=inicio]::before{background:conic-gradient(#4d8bff 0 34%,#ffb02e 0 56%,#ff5fa8 0)}
-nav a[data-nav=hoy]::before{background:#ff9447}nav a[data-nav=trabajo]::before{background:#ffb02e}nav a[data-nav=novela]::before{background:#4d8bff}nav a[data-nav=habitos]::before{background:#4d8bff}nav a[data-nav=arte]::before{background:#ff5fa8}nav a[data-nav=finanzas]::before{background:#33d39a}nav a[data-nav=lectura]::before{background:#9a7bff}
+nav a[data-nav=hoy]::before{background:#ff9447}nav a[data-nav=trabajo]::before{background:#ffb02e}nav a[data-nav=novela]::before{background:#4d8bff}nav a[data-nav=habitos]::before{background:#4d8bff}nav a[data-nav=arte]::before{background:#ff5fa8}nav a[data-nav=finanzas]::before{background:#33d39a}nav a[data-nav=lectura]::before{background:#9a7bff}nav a[data-nav=ameli]::before{background:#14a39a}
 .quick{background:transparent!important;color:var(--ink)!important;border-left:4px solid var(--blue);padding:4px 0 4px 18px!important}
 .quick label{color:var(--soft)!important}.quick textarea,.quick select{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
 .quick .chips button{border-color:var(--ink)!important;color:var(--ink)!important}.quick .chips button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
@@ -464,6 +464,13 @@ nav a[data-nav=hoy]::before{background:#ff9447}nav a[data-nav=trabajo]::before{b
 :root[data-area=finanzas]{--blue:#33d39a;--blue2:#138a5e;--blue3:#22b783;--bluetop:#bff3dc;--red:#f2602f;--red2:#c8461d;--red3:#e0552a;--redtop:#ff8a5c}
 :root[data-area=lectura]{--blue:#9a7bff;--blue2:#5236c9;--blue3:#8264f0;--bluetop:#ddd2ff;--red:#f2602f;--red2:#c8461d;--red3:#e0552a;--redtop:#ff8a5c}
 :root[data-area=novela]{--blue:#4d8bff;--blue2:#2449b8;--blue3:#3d74e0;--bluetop:#c4d9ff;--red:#f2602f}
+:root[data-area=ameli]{--blue:#14a39a;--blue2:#0b6e68;--blue3:#12908a;--bluetop:#b6ece7;--red:#f2602f;--red2:#c8461d;--red3:#e0552a;--redtop:#ff8a5c}
+.ambtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin:0 0 18px}
+.ambtn{display:grid;gap:4px;text-align:left;padding:16px 16px 14px;border:0;border-top:6px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);font:inherit;cursor:pointer;border-radius:0}
+.ambtn b{font-size:17px}.ambtn span{font-size:13px;color:var(--soft)}.ambtn:active{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.amstat b small{font-size:.32em;letter-spacing:0}.amhot{color:var(--hot);font-style:normal;font-weight:700}
+.amtos{display:flex;flex-wrap:wrap;gap:24px;margin:0 0 10px}.amtos div{display:grid}.amtos b{font-size:44px;font-weight:400;color:#f2602f;line-height:1}.amtos span{font-size:13px;color:var(--soft)}
+.amhist{border-top:1px solid var(--line)}.amrow{display:grid;grid-template-columns:12px 92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.amrow i{width:12px;height:12px;border-radius:50%;background:var(--c)}.amd{font-family:var(--mono);font-size:13px;color:var(--soft)}.amn small{display:block;color:var(--soft);font-size:13px}
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.28 0 0 0 0 0.25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1080px}
 header{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:18px 0 12px;border-bottom:1px solid var(--line)}
@@ -772,6 +779,7 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 <a href="#lectura" data-nav="lectura">Lectura</a>
 <a href="#finanzas" data-nav="finanzas">Finanzas</a>
 <a href="#novela" data-nav="novela">Novela</a>
+<a href="#ameli" data-nav="ameli">Amelí</a>
 </nav>
 </header>
 <div id="status" class="status" hidden></div>
@@ -779,8 +787,8 @@ nav a[data-nav=plan]::before{background:var(--ink)}
 </div>
 <div id="lb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=2026-12-22-3"></script>
-<script src="store.js?v=2026-12-22-3"></script>
+<script src="config.js?v=2026-12-26-1"></script>
+<script src="store.js?v=2026-12-26-1"></script>
 <script>
 /* Actualización automática: si hay una versión publicada más nueva, recarga la página */
 (function(){const cur=(document.querySelector('meta[name=app-version]')||{}).content;let busy=false;
@@ -933,7 +941,7 @@ const app=document.getElementById('app'),statusEl=document.getElementById('statu
 const say=t=>{statusEl.hidden=!t;statusEl.textContent=t||''};
 let chain=Promise.resolve();
 const write=fn=>{chain=chain.then(fn).catch(e=>say(e&&e.code==='quota_exceeded'?'Se llenó el espacio de la base de datos. Borra elementos viejos para seguir agregando.':'No se pudo guardar el último cambio. Revisa tu conexión e inténtalo de nuevo.'));return chain};
-const VIEWS=['inicio','hoy','plan','habitos','trabajo','arte','lectura','finanzas','novela'];
+const VIEWS=['inicio','hoy','plan','habitos','trabajo','arte','lectura','finanzas','novela','ameli'];
 const view=()=>{const h=location.hash.slice(1)==='fotografia'?'arte':location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'};
 const dayOf=date=>((S.logs[date.slice(0,7)]||{}).days||{})[date]||{};
 function streak(k){let d=new Date();const ok=x=>hv(dayOf(iso(x)),k);if(!ok(d))d.setDate(d.getDate()-1);let n=0;for(let g=0;g<800;g++){const k2=iso(d);if(enPausa(k2)||descansoDe(k2)[k]||!hPlan(k2,k)){d.setDate(d.getDate()-1);continue}if(!ok(d))break;n++;d.setDate(d.getDate()-1)}return n}
@@ -2303,6 +2311,44 @@ function vPlan(){if(E3())return vPlan3();const t=today();const W=semana();const 
   ${sec(2,'Semana a semana')}<div class="dleg" style="margin:0 0 14px"><span><i class="ok"></i>Lunes a viernes</span><span><i class="part"></i>Sábado</span><span><i class="off"></i>Domingo</span><span><i style="background:repeating-linear-gradient(45deg,var(--soft) 0 2px,transparent 2px 5px)"></i>Viaje</span><span><i class="today"></i>Hoy</span></div>
   <div class="pweeks">${rows.join('')}</div>`}
 
+/* ---------- Amelí: arenero, pipeta, arena, comida y tos ---------- */
+const AM=[['tos','Empezó a toser','Tos','#f2602f','posible inicio de una crisis de asma'],['arenero','Lavé el arenero','Arenero','#14a39a','lavado completo'],['pipeta','Pipeta Revolution','Pipeta','#4d8bff','se repite cada mes'],['arena','Arena nueva','Arena','#c99a1e','empecé una arena nueva'],['comida','Bolsa de comida nueva','Comida','#ff9447','empecé una bolsa nueva']];
+const AM_PIPETA=30;
+const amOf=k=>AM.find(a=>a[0]===k)||AM[0];
+const amList=k=>(S.ameli||[]).filter(e=>!k||e.tipo===k).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.created||'').localeCompare(a.created||''));
+function amAdd(tipo,fecha,nota){if(!need())return;const d={tipo,fecha:/^\d{4}-\d{2}-\d{2}$/.test(fecha||'')?fecha:today(),nota:(nota||'').slice(0,300),created:new Date().toISOString()};
+  const tmp={...d,id:'tmp'+Date.now()};S.ameli=[...(S.ameli||[]),tmp];render(true);write(()=>S.db.collection('ameli').add(d))}
+function amDel(id){if(!need())return;S.ameli=(S.ameli||[]).filter(e=>e.id!==id);render(true);write(()=>S.db.doc('ameli/'+id).delete())}
+const amHace=n=>n===0?'hoy':n===1?'ayer':'hace '+n+' días';
+function amStats(k){const L=amList(k);const last=L[0];const t=today();
+  const gaps=[];for(let i=0;i+1<L.length;i++){const g=dDiff(L[i].fecha,L[i+1].fecha);if(g>0)gaps.push(g)}
+  const prom=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):0;
+  return {L,last,n:last?dDiff(t,last.fecha):null,prom}}
+function amChart(){const t=today();const end=parse(t);const sm=innerWidth<640;const start=new Date(end);start.setMonth(start.getMonth()-(sm?5:11));start.setDate(1);
+  const W=sm?560:900,L=sm?118:120,R=16,top=sm?44:34,rh=sm?50:42,H=top+rh*AM.length+10;const span=(end-start)/864e5||1;const X=d=>L+(W-L-R)*((parse(d)-start)/864e5)/span;
+  let g='';for(let m=new Date(start);m<=end;m.setMonth(m.getMonth()+1)){const x=X(iso(m));g+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${H-6}" stroke="var(--ink)" stroke-opacity=".1"/><text x="${x+4}" y="${top-14}" font-size="${sm?20:12}" fill="var(--soft)">${esc(MESES[m.getMonth()].slice(0,3).toLowerCase())}</text>`}
+  AM.forEach((a,i)=>{const y=top+rh*i+rh/2;g+=`<text x="0" y="${y+5}" font-size="${sm?22:15}" font-weight="700" fill="var(--ink)">${esc(a[2])}</text><line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-opacity=".18"/>`;
+    amList(a[0]).filter(e=>e.fecha>=iso(start)&&e.fecha<=t).forEach(e=>{g+=`<circle cx="${X(e.fecha)}" cy="${y}" r="${sm?12:8}" fill="${a[3]}"><title>${esc(a[2]+' · '+fmt(e.fecha)+(e.nota?' · '+e.nota:''))}</title></circle>`})});
+  const xt=X(t);g+=`<line x1="${xt}" x2="${xt}" y1="${top-8}" y2="${H-6}" stroke="var(--hot)" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Registros de Amelí en los últimos meses" style="width:100%;height:auto">${g}</svg>`}
+function vAmeli(){const t=today();const T=amStats('tos'),A=amStats('arenero'),P=amStats('pipeta');const sel=S.amfecha||t;
+  const big=v=>v===null?'—':String(v);
+  const proxP=P.last?(()=>{const d=parse(P.last.fecha);d.setDate(d.getDate()+AM_PIPETA);return iso(d)})():null;
+  const card=a=>{const s=amStats(a[0]);let extra='';
+    if(a[0]==='pipeta'&&proxP){const f=dDiff(proxP,t);extra=f<0?`<em class="amhot">Le toca desde hace ${-f} días</em>`:f===0?'<em class="amhot">Le toca hoy</em>':`Próxima: ${esc(fmt(proxP))} (en ${f} días)`}
+    else if(s.prom)extra=`En promedio cada ${s.prom} días`;
+    return `<div class="stat amstat" style="--c:${a[3]}"><b>${s.last?big(s.n):'—'}${s.last?'<small> días</small>':''}</b><span><i style="background:${a[3]}"></i>${esc(a[1])}<small>${s.last?`Última vez: ${esc(fmt(s.last.fecha))} · ${amHace(s.n)}`:'Aún sin registros'}${extra?' · '+extra:''} · ${s.L.length} ${s.L.length===1?'registro':'registros'}</small></span></div>`};
+  const tosM={};amList('tos').forEach(e=>{const ym=e.fecha.slice(0,7);tosM[ym]=(tosM[ym]||0)+1});
+  const hist=amList();
+  return `${poster({l:big(T.n),lh:T.n!==null&&T.n<=3,t:'Amelí',r:big(A.n),lk:T.last?'días sin toser':'días sin toser · aún sin registros',rk:'días desde que lavaste el arenero',chart:amChart(),cw:900,
+      fl:T.prom?`Las toses llegan en promedio cada <strong>${T.prom} días</strong>`:'Cada punto es un registro; pasa el dedo o el ratón para ver la nota',fr:proxP?`Pipeta: <strong>${esc(fmt(proxP))}</strong>`:''})}
+   ${sec(1,'Anotar hoy')}<p class="muted" style="font-size:14px;margin:-4px 0 12px">Un toque guarda el registro con la fecha de abajo (hoy, si no la cambias).</p>
+   <div class="ambtns">${AM.map(a=>`<button class="ambtn" data-act="amadd" data-k="${a[0]}" style="--c:${a[3]}"><b>${esc(a[1])}</b><span>${esc(a[4])}</span></button>`).join('')}</div>
+   <form class="form" data-form="ameli"><div class="row"><div><label>Fecha</label><input name="fecha" type="date" value="${esc(sel)}" max="${t}" data-act="amfecha"></div><div><label>Qué pasó</label><select name="tipo">${AM.map(a=>`<option value="${a[0]}">${esc(a[1])}</option>`).join('')}</select></div></div>
+    <div><label>Nota (opcional)</label><input name="nota" maxlength="300" placeholder="Ej.: tos seca en la noche, le di su inhalador, marca de la arena…"></div><div><button class="btn red" type="submit">Guardar con nota</button></div></form>
+   ${sec(2,'Cada cosa')}<div class="stats">${AM.map(card).join('')}</div>
+   ${sec(3,'Toses y crisis de asma')}${Object.keys(tosM).length?`<div class="amtos">${Object.keys(tosM).sort().reverse().map(ym=>`<div><b>${tosM[ym]}</b><span>${esc(MESES[Number(ym.slice(5))-1])} ${ym.slice(0,4)}</span></div>`).join('')}</div>`:'<p class="muted">Aún no hay toses registradas. Cuando empiece a toser, toca «Empezó a toser» y anota cómo estaba.</p>'}
+   ${sec(4,'Historial')}${hist.length?`<div class="amhist">${hist.map(e=>{const a=amOf(e.tipo);return `<div class="amrow" style="--c:${a[3]}"><i></i><span class="amd">${esc(fmt(e.fecha))} ${e.fecha.slice(0,4)}</span><span class="amn"><b>${esc(a[1])}</b>${e.nota?`<small>${esc(e.nota)}</small>`:''}</span><button class="link" data-act="amdel" data-id="${esc(e.id)}" aria-label="Borrar">Borrar</button></div>`}).join('')}</div>`:'<p class="muted">Todavía no hay registros.</p>'}`}
 function render(force){
   const v=view();document.documentElement.dataset.area=v==='inicio'?'':v;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2310,7 +2356,7 @@ function render(force){
   if(!force&&(S.drag||(f&&app.contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&f.type!=='range'))){S.pending=true;return}
   S.pending=false;
   const open=[...app.querySelectorAll('details[open] summary')].map(s=>s.textContent);
-  app.innerHTML=v==='hoy'?vHoy():v==='habitos'?vHabitos():v==='arte'?vFoto():v==='lectura'?vLectura():v==='finanzas'?vFin():v==='novela'?vNovela():v==='trabajo'?vTrabajo():v==='plan'?vPlan():vInicio();
+  app.innerHTML=v==='hoy'?vHoy():v==='habitos'?vHabitos():v==='arte'?vFoto():v==='lectura'?vLectura():v==='finanzas'?vFin():v==='novela'?vNovela():v==='ameli'?vAmeli():v==='trabajo'?vTrabajo():v==='plan'?vPlan():vInicio();
   app.querySelectorAll('details summary').forEach(s=>{if(open.includes(s.textContent))s.parentElement.open=true});
   const lf=S.lightbox&&byId(S.lightbox);
   lb.innerHTML=lf&&blob(lf.asset)?`<div class="light" role="dialog" aria-label="Foto"><img src="${blob(lf.asset)}" alt=""><button class="btn" data-act="lbclose">Cerrar</button></div>`:'';
@@ -2330,6 +2376,8 @@ document.addEventListener('click',e=>{
   if(a==='tog')toggle(b.dataset.date,b.dataset.k);
   else if(a==='pick'){S.sel=id;render(true)}
   else if(a==='go')goArea(id);
+  else if(a==='amadd'){const f=app.querySelector('[data-form=ameli] [name=fecha]');amAdd(b.dataset.k,f?f.value:t,'')}
+  else if(a==='amdel'){if(confirm('¿Borrar este registro de Amelí?'))amDel(id)}
   else if(a==='range'){S.range=Number(b.dataset.v);render(true)}
   else if(a==='leerlink'){const inp=document.getElementById('curl');const u=(inp&&inp.value||'').trim();S.convUrl=u;if(!/^https?:\/\//i.test(u)){S.convMsg='Pega un enlace que empiece por https://';render(true);return}
     S.convMsg='Leyendo la página…';render(true);
@@ -2399,6 +2447,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.lightbox){S.lightbox=null;render(true)}});
 document.addEventListener('change',e=>{
+  if(e.target.dataset&&e.target.dataset.act==='amfecha'){S.amfecha=e.target.value;return}
   const el=e.target,a=el.dataset.act;if(!a)return;
   if(a==='done')patch(el.dataset.id,{done:el.checked});
   else if(a==='ifield'){const it=byId(el.dataset.id);const d={[el.dataset.f]:el.value};if(it&&it.kind==='libro'&&el.dataset.f==='status'){if(el.value==='leido'&&!it.finishedAt)d.finishedAt=today();if(el.value==='empezado'&&!it.startedAt)d.startedAt=today()}patch(el.dataset.id,d);if(['mark','status','finishedAt'].includes(el.dataset.f))render(true)}
@@ -2439,6 +2488,7 @@ document.addEventListener('submit',e=>{
     if(file)uploadOne(file).then(r=>{data.cover=r||'';addItem(data)});else addItem(data);return}
   if(kind==='compra'){if(!fd.title||!need())return;const file=f.querySelector('input[type=file]')?.files?.[0];const l=compras();const data={kind:'compra',title:fd.title,price:toNum(fd.price),saved:toNum(fd.saved),url:safeUrl(fd.url)||'',note:fd.note||'',img:'',done:false,rank:l.length?Math.max(...l.map(x=>x.rank||0))+1:0};f.reset();
     if(file)uploadOne(file).then(r=>{data.img=r||'';addItem(data)});else addItem(data);return}
+  if(kind==='ameli'){amAdd(fd.tipo,fd.fecha,fd.nota);f.reset();return}
   if(kind==='novela'){const k=/^\d{4}-\d{2}-\d{2}$/.test(fd.date)?fd.date:today();const n=toNum(fd.palabras),mn=toNum(fd.min),nota=(fd.nota||'').slice(0,500);saveNov(k,n||mn||nota?{palabras:n,min:mn,nota}:null);return}
   if(kind==='revision'){if(!need())return;const k=f.dataset.k;const old=(S.rev||{})[k]||{};const v={...old,r1:(fd.r1||'').slice(0,2000),r2:(fd.r2||'').slice(0,2000)};if('r3' in fd)v.r3=(fd.r3||'').slice(0,500);ENT.forEach(e=>{if(e[0] in fd)v[e[0]]=(fd[e[0]]||'').slice(0,200)});if(fd.r4)v.r4=Number(fd.r4);S.rev={...S.rev,[k]:v};write(()=>S.db.doc('revision/'+k).set(v));render(true);return}
   if(kind==='pausa'){if(!fd.desde||!fd.hasta)return;const a_=fd.desde<=fd.hasta?fd.desde:fd.hasta,b_=fd.desde<=fd.hasta?fd.hasta:fd.desde;const c=structuredClone(S.conf||{});c.pausas=[...pausas(),{desde:a_,hasta:b_,motivo:fd.motivo||'Pausa'}];saveConf(c);return}
@@ -2477,6 +2527,7 @@ render(true);
   db.doc('fin/config').onSnapshot(d=>{S.cfg=d.exists?d.data():null;ok('cfg')(d);render()},fail);
   db.doc('arte/linea').onSnapshot(d=>{S.arte=d.exists?d.data():null;ok('arte')(d);render()},fail);
   db.doc('conf/dia').onSnapshot(d=>{S.conf=d.exists?d.data():null;ok('conf')(d);render()},fail);
+  db.collection('ameli').onSnapshot(s=>{S.ameli=s.docs.map(d=>({...d.data(),id:d.id}));render()},fail);
   db.collection('novela').onSnapshot(s=>{const N={};s.docs.forEach(d=>{N[d.id]=d.data()||{}});S.nov=N;render()},fail);
   db.doc('trabajo/portafolio').onSnapshot(d=>{S.port=d.exists?d.data():null;render()},fail);
   db.collection('revision').onSnapshot(q=>{const R={};q.docs.forEach(d=>{R[d.id]=d.data()||{}});S.rev=R;render()},fail);
